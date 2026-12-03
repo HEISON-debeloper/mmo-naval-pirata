@@ -30,6 +30,16 @@ public class Buceo : MonoBehaviour
     FogMode nieblaModo;
     Color colorPuesto;   // el color que pusimos bajo el agua el cuadro anterior
     float tAvisoAire;
+    bool avisoPocoAire;   // el aviso de «poco aire» sale una vez por zambullida
+
+    // En el teléfono el aviso de aire también se siente: una vibración corta.
+    // En PC no hace nada.
+    static void Vibrar()
+    {
+#if UNITY_ANDROID || UNITY_IOS
+        if (Application.isMobilePlatform) Handheld.Vibrate();
+#endif
+    }
 
     void Awake() { I = this; }
     void OnDestroy() { if (I == this) { if (bajoAgua) RestaurarNiebla(); I = null; } }
@@ -45,16 +55,25 @@ public class Buceo : MonoBehaviour
         if (cabezaBajo)
         {
             float gasto = Pactos.Tiene("kraken") ? 1.25f : 1f;   // la Sed del Kraken también ahoga antes
+            bool teniaAire = Aire > 0f;
             Aire = Mathf.Max(0f, Aire - dt * gasto);
+            tAvisoAire -= dt;   // el reloj de avisos corre siempre que estás abajo
             if (Aire <= 0f)
             {
                 p.RecibirDano(DanoAhogo * dt);
-                tAvisoAire -= dt;
-                if (tAvisoAire <= 0f) { Notificaciones.Mostrar("¡Sin aire! Suelta Shift para subir", Notificaciones.Tipo.Peligro, 2.5f, "alerta"); tAvisoAire = 3f; }
+                // Al quedarte sin aire se avisa en el acto (antes esperaba lo que faltara del aviso de «poco aire»)
+                if (teniaAire || tAvisoAire <= 0f)
+                {
+                    Notificaciones.Mostrar("¡Sin aire! Suelta Shift para subir", Notificaciones.Tipo.Peligro, 2.5f, "alerta");
+                    Vibrar();
+                    tAvisoAire = 3f;
+                }
             }
-            else if (Aire < 8f && tAvisoAire <= 0f)
+            else if (Aire < 8f && !avisoPocoAire)
             {
                 Notificaciones.Mostrar("Te queda poco aire", Notificaciones.Tipo.Alerta, 2.5f, "alerta");
+                Vibrar();
+                avisoPocoAire = true;
                 tAvisoAire = 6f;
             }
         }
@@ -62,6 +81,7 @@ public class Buceo : MonoBehaviour
         {
             Aire = Mathf.Min(AireMaximo, Aire + dt * AireMaximo / 3f);   // en 3 s respiras de nuevo
             tAvisoAire = 0f;
+            if (Aire >= 8f) avisoPocoAire = false;
         }
 
         // F junto a un cofre en el fondo
