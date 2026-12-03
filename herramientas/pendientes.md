@@ -1,0 +1,22 @@
+# Pendientes
+
+Lista de arreglos y mejoras posibles, de lo más seguro y útil a lo más grande.
+La tarea automática de cada noche toma una por hora y la marca con [x] al subirla.
+
+## Arreglos (buceo 0.49.0)
+- [x] Cofres de pecios grandes enterrados dentro del casco inclinado (0.49.1).
+- [ ] Bajo el agua, la luz de la niebla se toma una sola vez al sumergirse: si pasas mucho rato abajo al atardecer no se oscurece. Tomar la luz del cielo cada cuadro.
+- [ ] Los pecios no tienen colisión: el buzo atraviesa el casco hundido. Poner una caja simple (solo para el personaje, no para barcos).
+- [ ] La barra de aire y el aviso «Sin aire» no suenan distinto en el celular: revisar vibración/sonido en Android.
+
+## Mejoras pequeñas
+- [ ] Peces y burbujas bajo el agua (partículas baratas, apagadas en perfil Bajo).
+- [ ] Instrumentos de navegación: catalejo (zoom con clic derecho al timón) y sextante/brújula en el inventario.
+- [ ] Escorbuto: si pasas muchos días sin fruta, la tripulación enferma (menos moral y vida); se cura comiendo fruta o cocos.
+- [ ] Rumores de taberna: el mercader cuenta dónde hay un pecio o un altar cercano (marca en la carta).
+
+## Mejoras grandes (varias horas)
+- [ ] Reputación con la Corona: hundir barcos mercantes sube la búsqueda; con mucha, aparecen armadas de la corona.
+- [ ] Criaturas marinas: tiburones bajo el agua y, en aguas lejanas, el kraken.
+- [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
+- [ ] Escalada: trepar acantilados y los palos del barco.

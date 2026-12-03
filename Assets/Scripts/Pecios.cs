@@ -15,11 +15,16 @@ public class Pecios : MonoBehaviour
     // ---------- Bajo el agua (buceo) ----------
     // El casco descansa en el fondo, más hondo cuanto más grande era el barco; el cofre va sobre su cubierta.
     public static float Profundidad(Pecio p) => Mathf.Min(Buceo.ProfundidadMaxima - 2f, 9f + Mathf.Clamp(p.largo, 4f, 60f) * 0.25f);
-    public static Vector3 PosCofre(Pecio p)
+    // El casco queda escorado y cabeceado: el cofre se apoya sobre su cubierta inclinada (antes, en los barcos grandes,
+    // quedaba enterrado dentro del casco porque no se tenía en cuenta la inclinación).
+    static readonly Quaternion RotCasco = Quaternion.Euler(4f, 0f, 18f);
+    // Posición y giro del cofre dentro del pecio (relativos a la raíz del pecio, que gira con el rumbo)
+    static Vector3 CofreLocal(Pecio p)
     {
         float k = Mathf.Clamp(p.largo / 30f, 0.5f, 1.6f);
-        return p.pos + Quaternion.Euler(0f, p.rumbo, 0f) * new Vector3(0f, 0f, -0.2f * p.largo) + Vector3.up * (-Profundidad(p) + 1.6f * k + 0.35f);
+        return new Vector3(0f, -Profundidad(p), 0f) + RotCasco * new Vector3(0f, 1.6f * k + 0.35f, -0.2f * p.largo);
     }
+    public static Vector3 PosCofre(Pecio p) => p.pos + Quaternion.Euler(0f, p.rumbo, 0f) * CofreLocal(p);
     // Vuelve a armar un pecio (por ejemplo al vaciar su cofre)
     public static void Rearmar(Pecio p) { if (I == null) return; I.Quitar(p); }
 
@@ -140,7 +145,7 @@ public class Pecios : MonoBehaviour
         var casco = Pieza(PrimitiveType.Cube, "Casco hundido", raiz, maderaFondo);
         casco.localScale = new Vector3(largo * 0.28f, 3.2f * k, largo);
         casco.localPosition = new Vector3(0f, -prof, 0f);
-        casco.localRotation = Quaternion.Euler(4f, 0f, 18f);   // escorado sobre la arena
+        casco.localRotation = RotCasco;   // escorado sobre la arena
         for (int i = -1; i <= 1; i += 2)
         {
             var tabla = Pieza(PrimitiveType.Cube, "Tablón suelto", raiz, maderaFondo);
@@ -149,13 +154,15 @@ public class Pecios : MonoBehaviour
             tabla.localRotation = Quaternion.Euler(0f, 25f * i, 6f);
         }
         if (p.saqueado) return;
-        Vector3 c = raiz.InverseTransformPoint(PosCofre(p));
+        Vector3 c = CofreLocal(p);   // ya inclinado como la cubierta del casco
         var cofre = Pieza(PrimitiveType.Cube, "Cofre", raiz, cofreMat);
         cofre.localScale = new Vector3(1.1f, 0.7f, 0.75f);
         cofre.localPosition = c;
+        cofre.localRotation = RotCasco;
         var oro = Pieza(PrimitiveType.Sphere, "Brillo del oro", raiz, oroMat);
         oro.localScale = new Vector3(0.8f, 0.25f, 0.5f);
-        oro.localPosition = c + Vector3.up * 0.38f;
+        oro.localPosition = c + RotCasco * Vector3.up * 0.38f;
+        oro.localRotation = RotCasco;
     }
 
     static Transform Pieza(PrimitiveType tipo, string nombre, Transform padre, Material m)

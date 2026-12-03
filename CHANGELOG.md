@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.49.1 — Cofres a la vista  (2026-12-02)
+- Pecios: en los barcos hundidos grandes el cofre quedaba enterrado dentro del casco (no se veía). Ahora se apoya sobre la cubierta inclinada del casco, ladeado igual que él.
+- El punto donde se abre el cofre con F coincide con donde se ve.
+
 ## 0.49.0 — Buceo  (2026-12-02)
 - Buceo: mientras nadas, mantén Correr (Shift) para sumergirte. Al soltarlo subes despacio; con Saltar (Espacio) subes rápido. Hasta 32 m de profundidad. En el celular, el botón Correr sirve igual.
 - Aire: 35 segundos bajo el agua (barra azul debajo de la sed). Con poco aire avisa; sin aire te ahogas poco a poco. En la superficie lo recuperas en 3 s. La Sed del Kraken gasta el aire más rápido.
