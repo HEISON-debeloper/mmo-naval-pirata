@@ -32,6 +32,10 @@ public class Buceo : MonoBehaviour
     float tAvisoAire;
     bool avisoPocoAire;   // el aviso de «poco aire» sale una vez por zambullida
 
+    // Burbujas que suelta el buzo al respirar (partículas baratas; apagadas en el perfil Bajo)
+    ParticleSystem burbujas;
+    float tSoplido = 1f;
+
     // En el teléfono el aviso de aire también se siente: una vibración corta.
     // En PC no hace nada.
     static void Vibrar()
@@ -84,12 +88,69 @@ public class Buceo : MonoBehaviour
             if (Aire >= 8f) avisoPocoAire = false;
         }
 
+        if (cabezaBajo) SoltarBurbujas(p, agua, dt);
+        else tSoplido = 0.6f;   // al zambullirte, el primer soplido sale enseguida
+
         // F junto a un cofre en el fondo
         if (p.Buceando && Teclas.Pulsada(Accion.Usar))
         {
             Pecios.Pecio c = CofreCercano(p.transform.position);
             if (c != null) Abrir(c, p);
         }
+    }
+
+    // ---------- Burbujas ----------
+    // Cada par de segundos el buzo suelta un soplido de burbujas que sube hacia la superficie.
+    // Sin aire salen más seguido y más grandes (te estás ahogando). Viven solo hasta llegar arriba.
+    void SoltarBurbujas(Personaje p, float agua, float dt)
+    {
+        if (PerfilGrafico.Actual == PerfilGrafico.Nivel.Bajo) return;
+        tSoplido -= dt;
+        if (tSoplido > 0f) return;
+        tSoplido = SinAire ? Random.Range(0.35f, 0.6f) : Random.Range(1.8f, 3f);
+        if (burbujas == null) CrearBurbujas();
+        if (burbujas == null) return;
+
+        Vector3 boca = p.transform.position + Vector3.up * 1.55f + p.transform.forward * 0.2f;
+        float hondo = agua - boca.y;
+        if (hondo < 0.3f) return;
+        const float subida = 1.4f;   // m/s
+        int n = Mathf.Max(2, Mathf.RoundToInt((SinAire ? 9 : 5) * PerfilGrafico.Ahora.particulas));
+        var ep = new ParticleSystem.EmitParams();
+        for (int i = 0; i < n; i++)
+        {
+            float vel = subida * Random.Range(0.8f, 1.25f);
+            ep.position = boca + Random.insideUnitSphere * 0.08f;
+            ep.velocity = new Vector3(Random.Range(-0.15f, 0.15f), vel, Random.Range(-0.15f, 0.15f));
+            ep.startSize = Random.Range(0.04f, SinAire ? 0.16f : 0.11f);
+            ep.startLifetime = Mathf.Min(4f, hondo / vel);   // se apaga al llegar a la superficie
+            ep.startColor = new Color(0.8f, 0.95f, 1f, Random.Range(0.45f, 0.75f));
+            burbujas.Emit(ep, 1);
+        }
+    }
+
+    void CrearBurbujas()
+    {
+        var g = new GameObject("Burbujas");
+        g.transform.SetParent(transform, false);
+        burbujas = g.AddComponent<ParticleSystem>();
+        burbujas.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = burbujas.main;
+        main.loop = true; main.playOnAwake = false;   // en bucle para que siga simulando lo que se emite
+        main.maxParticles = 120; main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.gravityModifier = 0f;
+        var em = burbujas.emission; em.enabled = false;   // solo salen con Emit
+        var forma = burbujas.shape; forma.enabled = false;
+        var r = g.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Billboard;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        Shader sh = Resources.Load<Shader>("Shaders/Lluvia");   // el mismo de la lluvia: transparente, sin luz, color por partícula
+        if (sh == null) sh = Shader.Find("Pirata/Lluvia");
+        if (sh == null) sh = Shader.Find("Sprites/Default");
+        if (sh == null) { Destroy(g); burbujas = null; return; }
+        r.sharedMaterial = new Material(sh);
+        burbujas.Play();
     }
 
     static Pecios.Pecio CofreCercano(Vector3 pos)

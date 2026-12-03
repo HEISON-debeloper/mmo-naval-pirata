@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.50.0 — Burbujas  (2026-12-03)
+- Buceo: bajo el agua sueltas burbujas al respirar, cada dos o tres segundos, que suben hasta la superficie.
+- Sin aire salen más seguido y más grandes: se ve que te estás ahogando.
+- En el perfil gráfico Bajo no hay burbujas (no gastan nada en teléfonos viejos); en Medio salen menos.
+
 ## 0.49.4 — Aviso de aire  (2026-12-03)
 - Buceo: el aviso «¡Sin aire!» sale en cuanto se acaba el aire. Antes podía tardar hasta 6 segundos (si ya había salido «Te queda poco aire»), mientras te ahogabas sin saberlo.
 - «Te queda poco aire» sale una vez por zambullida; vuelve a salir solo si respiraste bien arriba.
