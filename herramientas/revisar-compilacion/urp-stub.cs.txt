@@ -1,0 +1,8 @@
+namespace UnityEngine.Rendering.Universal {
+  public class UniversalRenderPipelineAsset : UnityEngine.Rendering.RenderPipelineAsset {
+    public bool supportsHDR {get;set;} public int maxAdditionalLightsCount {get;set;} public float shadowDistance {get;set;} public float renderScale {get;set;} public float shadowDepthBias {get;set;} public float shadowNormalBias {get;set;}
+    public int msaaSampleCount {get;set;} public bool supportsCameraDepthTexture {get;set;} public bool supportsCameraOpaqueTexture {get;set;} public int shadowCascadeCount {get;set;}
+    public bool supportsSoftShadows {get;set;} public int mainLightShadowmapResolution {get;set;} public int additionalLightsShadowmapResolution {get;set;}
+    protected override RenderPipeline CreatePipeline() => null;
+  }
+}
