@@ -6,6 +6,9 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.51.1 — Peces sin giros  (2026-12-03)
+- Buceo: los peces ya no dan un giro brusco cuando el mundo se reacomoda al alejarte mucho (el salto del origen flotante). Siguen nadando tranquilos.
+
 ## 0.51.0 — Peces  (2026-12-03)
 - Buceo: bajo el agua nadan cardúmenes de peces a tu alrededor (plateados, dorados o azules), dando vueltas sin rumbo.
 - Si hay un pecio cerca, un cardumen vive sobre su casco, junto al cofre.

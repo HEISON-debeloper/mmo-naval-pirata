@@ -34,8 +34,16 @@ public class Peces : MonoBehaviour
 
     void Awake() { I = this; OrigenFlotante.AlMover += Correr; }
     void OnDestroy() { if (I == this) I = null; OrigenFlotante.AlMover -= Correr; Quitar(); }
-    // Los objetos se corren solos (son del mundo); los puntos guardados hay que correrlos a mano
-    void Correr(Vector3 c) { foreach (Cardumen k in cardumenes) { k.sitio -= c; k.destino -= c; } }
+    // Los objetos se corren solos (son del mundo); los puntos guardados hay que correrlos a mano.
+    // También la última posición de cada pez: si no, al correrse el mundo creen que nadaron 1 km y giran de golpe.
+    void Correr(Vector3 c)
+    {
+        foreach (Cardumen k in cardumenes)
+        {
+            k.sitio -= c; k.destino -= c;
+            foreach (Pez f in k.peces) f.antes -= c;
+        }
+    }
 
     void Update()
     {
