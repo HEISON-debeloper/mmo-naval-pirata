@@ -6,6 +6,9 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.52.1 — Catalejo con un dedo  (2026-12-03)
+- Celular: con el mismo dedo que mantiene el botón «Catalejo» ya puedes arrastrar para mirar. Antes había que usar otro dedo en la pantalla, y arrastrar sobre el botón no movía nada.
+
 ## 0.52.0 — Catalejo  (2026-12-03)
 - Catalejo: mantén Ctrl para mirar por el catalejo desde los ojos de tu pirata, con 4 aumentos. Sirve al timón, a pie y nadando en la superficie.
 - El mouse mueve el catalejo, más despacio que la cámara normal para que no tiemble. Al soltar Ctrl, la cámara vuelve detrás de ti mirando hacia donde mirabas.

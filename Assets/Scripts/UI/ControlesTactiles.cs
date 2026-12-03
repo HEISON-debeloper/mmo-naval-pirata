@@ -15,6 +15,7 @@ public class ControlesTactiles : MonoBehaviour
     VisualElement raiz, palanca, perilla;
     Vector2 centro; int dedo = -1;
     const float RadioPalanca = 70f;
+    Vector2 ultimoBoton;   // última posición del dedo en un botón que también mueve la cámara
 
     void Update()
     {
@@ -75,7 +76,7 @@ public class ControlesTactiles : MonoBehaviour
         Boton("Estribor", "canon", Accion.DispararEstribor, 220f, 200f, 54f);
         Boton("Ancla", "ancla", Accion.Ancla, 300f, 140f, 50f);
         Boton("Correr", "velocidad", Accion.Correr, 130f, 330f, 50f, mantener: true);
-        Boton("Catalejo", "catalejo", Accion.Catalejo, 300f, 220f, 50f, mantener: true);   // mantener y arrastrar para mirar lejos
+        Boton("Catalejo", "catalejo", Accion.Catalejo, 300f, 220f, 50f, mantener: true, arrastraMira: true);   // mantener y arrastrar para mirar lejos
 
         // Ventanas (arriba a la derecha, debajo de la tarjeta del enemigo)
         var fila = Estilo.Fila(6f);
@@ -99,7 +100,8 @@ public class ControlesTactiles : MonoBehaviour
         raiz.Add(fila);
     }
 
-    void Boton(string texto, string icono, Accion a, float derecha, float abajo, float tam, bool mantener = false)
+    // arrastraMira: el mismo dedo que mantiene el botón, al arrastrarse, gira la cámara (para el catalejo)
+    void Boton(string texto, string icono, Accion a, float derecha, float abajo, float tam, bool mantener = false, bool arrastraMira = false)
     {
         var b = new VisualElement();
         b.style.position = Position.Absolute; b.style.right = derecha; b.style.bottom = abajo;
@@ -114,7 +116,15 @@ public class ControlesTactiles : MonoBehaviour
             b.CapturePointer(e.pointerId);
             b.style.backgroundColor = new Color(0.5f, 0.38f, 0.18f, 0.75f);
             Teclas.Tocar(a, true);
+            ultimoBoton = e.position;
         });
+        if (arrastraMira)
+            b.RegisterCallback<PointerMoveEvent>(e =>
+            {
+                if (!b.HasPointerCapture(e.pointerId)) return;
+                Vector2 d = (Vector2)e.position - ultimoBoton; ultimoBoton = e.position;
+                CamaraBarco.DeltaTactil += new Vector2(d.x, -d.y) * 1.6f;   // igual que la mitad derecha de la pantalla
+            });
         System.Action soltar = () => { b.style.backgroundColor = new Color(0.12f, 0.08f, 0.05f, 0.6f); Teclas.Tocar(a, false); };
         b.RegisterCallback<PointerUpEvent>(e => { b.ReleasePointer(e.pointerId); soltar(); });
         b.RegisterCallback<PointerCaptureOutEvent>(_ => soltar());
