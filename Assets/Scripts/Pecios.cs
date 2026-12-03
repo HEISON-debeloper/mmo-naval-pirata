@@ -146,6 +146,9 @@ public class Pecios : MonoBehaviour
         casco.localScale = new Vector3(largo * 0.28f, 3.2f * k, largo);
         casco.localPosition = new Vector3(0f, -prof, 0f);
         casco.localRotation = RotCasco;   // escorado sobre la arena
+        // Caja simple para que el buzo no atraviese el casco (puede pararse en la cubierta junto al cofre).
+        // Está a más de 9 m de hondo: los barcos a flote nunca la tocan.
+        casco.gameObject.AddComponent<BoxCollider>();
         for (int i = -1; i <= 1; i += 2)
         {
             var tabla = Pieza(PrimitiveType.Cube, "Tablón suelto", raiz, maderaFondo);

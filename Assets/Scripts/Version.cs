@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.49.2";
-    public const string Nombre = "Luz bajo el agua";
+    public const string Numero = "0.49.3";
+    public const string Nombre = "Pecios sólidos";
     public static string Texto => "v" + Numero;
 }

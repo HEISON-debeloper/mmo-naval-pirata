@@ -6,7 +6,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 ## Arreglos (buceo 0.49.0)
 - [x] Cofres de pecios grandes enterrados dentro del casco inclinado (0.49.1).
 - [x] (0.49.2) Bajo el agua, la luz de la niebla se toma una sola vez al sumergirse: si pasas mucho rato abajo al atardecer no se oscurece. Tomar la luz del cielo cada cuadro.
-- [ ] Los pecios no tienen colisión: el buzo atraviesa el casco hundido. Poner una caja simple (solo para el personaje, no para barcos).
+- [x] (0.49.3) Los pecios no tienen colisión: el buzo atraviesa el casco hundido. Poner una caja simple (solo para el personaje, no para barcos).
 - [ ] La barra de aire y el aviso «Sin aire» no suenan distinto en el celular: revisar vibración/sonido en Android.
 
 ## Mejoras pequeñas

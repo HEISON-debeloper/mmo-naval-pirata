@@ -6,6 +6,9 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.49.3 — Pecios sólidos  (2026-12-03)
+- Buceo: el casco hundido de los pecios ya no se atraviesa. Puedes chocar con él y pararte en su cubierta, junto al cofre.
+
 ## 0.49.2 — Luz bajo el agua  (2026-12-02)
 - Buceo: la luz bajo el agua sigue la hora y el clima mientras estás abajo. Antes se quedaba con la del momento en que te sumergías (si bajabas al atardecer, el fondo no se oscurecía al caer la noche).
 - Al salir del agua vuelve el cielo de ese momento, no el de cuando te sumergiste.
