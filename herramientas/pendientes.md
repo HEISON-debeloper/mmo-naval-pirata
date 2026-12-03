@@ -11,7 +11,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 
 ## Mejoras pequeñas
 - [x] (0.50.0) Burbujas del buzo bajo el agua (apagadas en perfil Bajo).
-- [ ] Peces bajo el agua (cardúmenes simples cerca de las islas y pecios; apagados en perfil Bajo).
+- [x] (0.51.0) Peces bajo el agua (cardúmenes simples cerca de las islas y pecios; apagados en perfil Bajo).
 - [ ] Instrumentos de navegación: catalejo (zoom con clic derecho al timón) y sextante/brújula en el inventario.
 - [ ] Escorbuto: si pasas muchos días sin fruta, la tripulación enferma (menos moral y vida); se cura comiendo fruta o cocos.
 - [ ] Rumores de taberna: el mercader cuenta dónde hay un pecio o un altar cercano (marca en la carta).
