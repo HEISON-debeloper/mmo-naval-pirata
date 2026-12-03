@@ -19,7 +19,7 @@ public class HudNuevo : MonoBehaviour
     VisualElement raiz;
     // Estado del jugador
     VisualElement tarjetaEstado, creativo;
-    Componentes.BarraEstado vida, hambre, sed;
+    Componentes.BarraEstado vida, hambre, sed, aire;
     Label modo;
     // Brújula
     Brujula brujula;
@@ -88,6 +88,11 @@ public class HudNuevo : MonoBehaviour
         sed = new Componentes.BarraEstado("Sed: los cocos quitan mucha sed", "sed", Estilo.ColSed, 226f, 14f);
         vida.style.marginBottom = hambre.style.marginBottom = 5f;
         tarjetaEstado.Add(vida); tarjetaEstado.Add(hambre); tarjetaEstado.Add(sed);
+        // Aire: solo se ve buceando o mientras se recupera
+        aire = new Componentes.BarraEstado("Aire: suelta Shift para subir a respirar", "sed", new Color(0.55f, 0.86f, 1f), 226f, 14f);
+        aire.style.marginTop = 5f;
+        aire.style.display = DisplayStyle.None;
+        tarjetaEstado.Add(aire);
         modo = Estilo.Pequena("");
         modo.style.marginTop = 4f; modo.pickingMode = PickingMode.Ignore;
         tarjetaEstado.Add(modo);
@@ -286,6 +291,9 @@ public class HudNuevo : MonoBehaviour
         Supervivencia s = p.GetComponent<Supervivencia>();
         vida.Fijar(p.Vida, p.vidaMaxima);
         if (s != null) { hambre.Fijar(s.Hambre, 100f, s.Hambre <= 0f ? "¡Come algo!" : null); sed.Fijar(s.Sed, 100f, s.Sed <= 0f ? "¡Bebe agua de coco!" : null); }
+        bool verAire = p.Buceando || Buceo.Aire < Buceo.AireMaximo - 0.05f;
+        aire.style.display = verAire ? DisplayStyle.Flex : DisplayStyle.None;
+        if (verAire) { aire.Fijar(Buceo.Aire, Buceo.AireMaximo, Buceo.SinAire ? "¡Sin aire!" : null); aire.Animar(); }
         vida.Animar(); hambre.Animar(); sed.Animar();
         vineta.style.opacity = p.Golpe;
 

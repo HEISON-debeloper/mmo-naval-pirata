@@ -6,6 +6,14 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.49.0 — Buceo  (2026-12-02)
+- Buceo: mientras nadas, mantén Correr (Shift) para sumergirte. Al soltarlo subes despacio; con Saltar (Espacio) subes rápido. Hasta 32 m de profundidad. En el celular, el botón Correr sirve igual.
+- Aire: 35 segundos bajo el agua (barra azul debajo de la sed). Con poco aire avisa; sin aire te ahogas poco a poco. En la superficie lo recuperas en 3 s. La Sed del Kraken gasta el aire más rápido.
+- Pecios en el fondo: cada barco hundido tiene ahora su casco escorado en el fondo (más hondo cuanto más grande era), con tablones sueltos y un cofre con brillo de oro.
+- Cofres: F junto al cofre lo abre: oro según el tamaño del barco, a veces lingotes de hierro y, en los barcos grandes, un cañón. El Oro Maldito duplica el oro. Cada cofre se abre una sola vez y queda vacío para siempre (se guarda con la partida).
+- Bajo el agua la niebla es verde azulada y se oscurece con la profundidad (y de noche); al salir vuelve la de arriba.
+- La ayuda de abajo y la de F1 explican cómo bucear; el estado dice «Buceando a N m».
+
 ## 0.48.2 — Bot de prueba más cuidadoso  (2026-11-11)
 - Bot de prueba: la copia de tu partida (partida.antes-del-bot.json) se hace una sola vez y ya no se pisa en cada prueba; los pecios ya no salen como posible fuga (quedan a propósito).
 

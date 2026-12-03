@@ -295,7 +295,12 @@ public class CamaraBarco : MonoBehaviour
             posDeseada = Vector3.Lerp(posDeseada, posApunte, k);
             mirarDeseado = Vector3.Lerp(mirarDeseado, mirar, k);
         }
-        posDeseada.y = Mathf.Max(posDeseada.y, Olas.Altura(posDeseada) + 1f);
+        // Buceando, la cámara baja contigo y se queda bajo la superficie (no se asoma por encima del agua)
+        Personaje buzo = Personaje.Instancia;
+        if (buzo != null && buzo.Buceando && buzo.transform == objetivo && buzo.Profundidad > 1.2f)
+            posDeseada.y = Mathf.Min(posDeseada.y, Olas.Altura(posDeseada) - 0.6f);
+        else
+            posDeseada.y = Mathf.Max(posDeseada.y, Olas.Altura(posDeseada) + 1f);
 
         // No atravesar paredes: el casco y el castillo de tu barco, y las islas
         bool tapado = false;

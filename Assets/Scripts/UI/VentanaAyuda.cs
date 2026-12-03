@@ -26,7 +26,7 @@ public class VentanaAyuda : Ventana
         string K(string s) => Estilo.Col(s, Estilo.OroVivo);
 
         Grupo("A pie", "persona",
-            T(Accion.Adelante) + " " + T(Accion.Izquierda) + " " + T(Accion.Atras) + " " + T(Accion.Derecha) + " caminar o nadar · " + T(Accion.Correr) + " correr · " + T(Accion.Saltar) + " saltar · " +
+            T(Accion.Adelante) + " " + T(Accion.Izquierda) + " " + T(Accion.Atras) + " " + T(Accion.Derecha) + " caminar o nadar · " + T(Accion.Correr) + " correr (en el agua: bucear) · " + T(Accion.Saltar) + " saltar · " +
             T(Accion.Usar) + " recoger a mano (fibra, ramas, piedras, frutas) · " + K("Clic") + " golpear con hacha o pico · " + T(Accion.Comer) + " comer · " + T(Accion.Usar) + " subir al barco / tomar el timón");
         Grupo("Al timón", "timon",
             T(Accion.Adelante) + " / " + T(Accion.Atras) + " subir o bajar velas (bajar del todo: reversa) · " + T(Accion.Izquierda) + " / " + T(Accion.Derecha) + " timón · " + T(Accion.Ancla) + " ancla · " + T(Accion.Usar) + " soltar");

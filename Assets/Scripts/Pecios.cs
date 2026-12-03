@@ -10,7 +10,18 @@ public class Pecios : MonoBehaviour
     internal static void Crear() { if (I == null) new GameObject("Pecios").AddComponent<Pecios>(); }
 
     [System.Serializable]
-    public class Pecio { public string nombre; public Vector3 pos; public float largo, rumbo; public int dia; }
+    public class Pecio { public string nombre; public Vector3 pos; public float largo, rumbo; public int dia; public bool saqueado; }
+
+    // ---------- Bajo el agua (buceo) ----------
+    // El casco descansa en el fondo, más hondo cuanto más grande era el barco; el cofre va sobre su cubierta.
+    public static float Profundidad(Pecio p) => Mathf.Min(Buceo.ProfundidadMaxima - 2f, 9f + Mathf.Clamp(p.largo, 4f, 60f) * 0.25f);
+    public static Vector3 PosCofre(Pecio p)
+    {
+        float k = Mathf.Clamp(p.largo / 30f, 0.5f, 1.6f);
+        return p.pos + Quaternion.Euler(0f, p.rumbo, 0f) * new Vector3(0f, 0f, -0.2f * p.largo) + Vector3.up * (-Profundidad(p) + 1.6f * k + 0.35f);
+    }
+    // Vuelve a armar un pecio (por ejemplo al vaciar su cofre)
+    public static void Rearmar(Pecio p) { if (I == null) return; I.Quitar(p); }
 
     public static Pecios I { get; private set; }
     public static readonly List<Pecio> Todos = new List<Pecio>();
@@ -108,7 +119,43 @@ public class Pecios : MonoBehaviour
             jiron.localRotation = verga.localRotation * Quaternion.Euler(0f, 90f, 90f + i * 25f);
             jiron.localPosition = verga.localPosition + palo.localRotation * new Vector3((i == 0 ? 0.6f : -0.9f) * k, -0.9f * k, 0.1f);
         }
+        ArmarFondo(p, raiz.transform, k);
         return raiz;
+    }
+
+    static Material maderaFondo, cofreMat, oroMat;
+    // El casco hundido en el fondo, escorado, con el cofre sobre la cubierta (si nadie lo ha vaciado)
+    void ArmarFondo(Pecio p, Transform raiz, float k)
+    {
+        if (maderaFondo == null)
+        {
+            Shader sh = Shader.Find("Universal Render Pipeline/Lit");
+            maderaFondo = new Material(sh) { name = "Casco hundido", color = new Color(0.10f, 0.12f, 0.10f) };
+            cofreMat = new Material(sh) { name = "Cofre", color = new Color(0.30f, 0.19f, 0.09f) };
+            oroMat = new Material(sh) { name = "Oro del cofre", color = new Color(0.95f, 0.76f, 0.25f) };
+            if (oroMat.HasProperty("_EmissionColor")) { oroMat.EnableKeyword("_EMISSION"); oroMat.SetColor("_EmissionColor", new Color(0.6f, 0.45f, 0.1f)); }
+        }
+        float prof = Profundidad(p);
+        float largo = Mathf.Max(4f, p.largo) * 0.85f;
+        var casco = Pieza(PrimitiveType.Cube, "Casco hundido", raiz, maderaFondo);
+        casco.localScale = new Vector3(largo * 0.28f, 3.2f * k, largo);
+        casco.localPosition = new Vector3(0f, -prof, 0f);
+        casco.localRotation = Quaternion.Euler(4f, 0f, 18f);   // escorado sobre la arena
+        for (int i = -1; i <= 1; i += 2)
+        {
+            var tabla = Pieza(PrimitiveType.Cube, "Tablón suelto", raiz, maderaFondo);
+            tabla.localScale = new Vector3(0.3f, 0.12f, largo * 0.35f);
+            tabla.localPosition = new Vector3(i * largo * 0.25f, -prof - 1.4f * k, i * largo * 0.3f);
+            tabla.localRotation = Quaternion.Euler(0f, 25f * i, 6f);
+        }
+        if (p.saqueado) return;
+        Vector3 c = raiz.InverseTransformPoint(PosCofre(p));
+        var cofre = Pieza(PrimitiveType.Cube, "Cofre", raiz, cofreMat);
+        cofre.localScale = new Vector3(1.1f, 0.7f, 0.75f);
+        cofre.localPosition = c;
+        var oro = Pieza(PrimitiveType.Sphere, "Brillo del oro", raiz, oroMat);
+        oro.localScale = new Vector3(0.8f, 0.25f, 0.5f);
+        oro.localPosition = c + Vector3.up * 0.38f;
     }
 
     static Transform Pieza(PrimitiveType tipo, string nombre, Transform padre, Material m)

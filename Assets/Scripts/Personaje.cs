@@ -49,6 +49,9 @@ public class Personaje : MonoBehaviour
 
     public Estado estado = Estado.Timon;
     public bool Nadando { get; private set; }
+    // Bajo el agua (mantén Correr mientras nadas para bajar; al soltar subes solo). Ver Buceo.cs
+    public bool Buceando { get; private set; }
+    public float Profundidad { get; private set; }
     public bool EnTierra { get; private set; }
     public float Vida { get; private set; }
     public ControlBarco BarcoActual { get; private set; }
@@ -489,7 +492,13 @@ public class Personaje : MonoBehaviour
     {
         float dt = Time.deltaTime;
         float agua = Olas.Altura(transform.position);
-        Nadando = !cc.isGrounded && transform.position.y <= agua - profundidadFlotar + 0.1f;
+        float y = transform.position.y;
+        // Buceando se sigue «en el agua» aunque se toque el fondo de una isla
+        Nadando = Buceando ? y < agua - 0.4f : !cc.isGrounded && y <= agua - profundidadFlotar + 0.1f;
+        if (!Nadando) Buceando = false;
+        // Correr mientras nadas = sumergirte
+        if (Nadando && correr) Buceando = true;
+        Profundidad = Buceando ? Mathf.Max(0f, agua - y) : 0f;
         float sp = Nadando ? velocidadNadar : (correr ? velocidadCorrer : velocidadCaminar);
 
         // La velocidad heredada del barco se pierde al tocar suelo o agua
@@ -499,8 +508,17 @@ public class Personaje : MonoBehaviour
 
         if (cc.isGrounded && vel.y < 0f) vel.y = -2f;
         vel.y -= gravedad * dt;
-        if (Nadando) vel.y = (agua - profundidadFlotar - transform.position.y) * 3f;
-        if (saltar && cc.isGrounded) vel.y = fuerzaSalto;
+        if (Buceando)
+        {
+            // Correr: bajar. Suelto: subes despacio. Saltar: subes rápido. No se pasa del fondo que aguanta el pecho.
+            bool subirRapido = Teclas.Presionada(Accion.Saltar);
+            vel.y = correr ? -Buceo.VelocidadBajar : subirRapido ? Buceo.VelocidadSubir * 2f : Buceo.VelocidadSubir;
+            if (agua - y >= Buceo.ProfundidadMaxima && vel.y < 0f) vel.y = 0f;
+            // De vuelta en la superficie: a nadar normal
+            if (!correr && y >= agua - profundidadFlotar) { Buceando = false; vel.y = 0f; }
+        }
+        else if (Nadando) vel.y = (agua - profundidadFlotar - y) * 3f;
+        if (saltar && cc.isGrounded && !Buceando) vel.y = fuerzaSalto;
 
         cc.Move((dir * sp + hor) * dt + Vector3.up * vel.y * dt);
         EnTierra = cc.isGrounded;
@@ -557,7 +575,7 @@ public class Personaje : MonoBehaviour
             if (timon) b.mostrarPanel = b == BarcoActual;
         }
         cc.enabled = e == Estado.Libre;
-        if (e != Estado.Libre) { vel = Vector3.zero; Nadando = false; EnTierra = false; }
+        if (e != Estado.Libre) { vel = Vector3.zero; Nadando = false; Buceando = false; Profundidad = 0f; EnTierra = false; }
         if (timon) local = PuntoTimon;
 
         if (camara != null)
@@ -608,7 +626,7 @@ public class Personaje : MonoBehaviour
     public string TextoModo() => estado == Estado.Timon ? "Al timón de " + BarcoActual.name
         : estado == Estado.Cubierta && nivel != 0 && interior != null ? "En " + interior.Nombre(nivel) + " de " + BarcoActual.name
         : estado == Estado.Cubierta ? (EsEnemigo(BarcoActual) ? "A bordo del enemigo" : "En cubierta de " + BarcoActual.name)
-        : Nadando ? "Nadando" : EnTierra ? "En tierra" : "En el aire";
+        : Buceando ? "Buceando a " + Mathf.RoundToInt(Profundidad) + " m" : Nadando ? "Nadando" : EnTierra ? "En tierra" : "En el aire";
 
     // Lo más útil que puedes hacer aquí, en una línea
     public string TextoAyuda()
@@ -631,7 +649,12 @@ public class Personaje : MonoBehaviour
             if (nivel != 0) return EnemigoCerca() ? T("Clic") + " atacar con la espada" : T("WASD") + " caminar   " + T("Shift") + " correr";
             return EnemigoCerca() ? T("Clic") + " atacar con la espada" : T("WASD") + " caminar   " + T("R") + " ancla   " + T("Clic") + " espada";
         }
+        if (Buceando)
+        {
+            string cofre = Buceo.AyudaCofre();
+            return (cofre != null ? T("F") + " " + cofre + "   " : "") + T("Shift") + " bajar   suelta para subir   " + T("Espacio") + " subir rápido";
+        }
         if (PuedeSubirAUnBarco(out _, out _)) return T("F") + " subir al barco";
-        return Nadando ? T("WASD") + " nadar" : T("WASD") + " caminar   " + T("Shift") + " correr   " + T("Espacio") + " saltar";
+        return Nadando ? T("WASD") + " nadar   " + T("Shift") + " bucear" : T("WASD") + " caminar   " + T("Shift") + " correr   " + T("Espacio") + " saltar";
     }
 }
