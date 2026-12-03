@@ -28,6 +28,7 @@ public class Buceo : MonoBehaviour
     float nieblaInicio, nieblaFin;
     bool nieblaActiva;
     FogMode nieblaModo;
+    Color colorPuesto;   // el color que pusimos bajo el agua el cuadro anterior
     float tAvisoAire;
 
     void Awake() { I = this; }
@@ -124,6 +125,7 @@ public class Buceo : MonoBehaviour
         float agua = Olas.Altura(c);
         bool bajo = c.y < agua - 0.15f;
         if (bajo && !bajoAgua) GuardarNiebla(cam);
+        else if (bajo && RenderSettings.fogColor != colorPuesto) GuardarNiebla(cam);   // CicloDia ya puso el cielo de este cuadro: tomar la luz de ahora (atardecer, nubes)
         if (!bajo && bajoAgua) RestaurarNiebla();
         bajoAgua = bajo;
         if (!bajo) return;
@@ -139,6 +141,7 @@ public class Buceo : MonoBehaviour
         RenderSettings.fogStartDistance = 0f;
         RenderSettings.fogEndDistance = Mathf.Lerp(38f, 14f, t);
         cam.backgroundColor = col;
+        colorPuesto = col;
     }
 
     void GuardarNiebla(Camera cam)
