@@ -204,9 +204,58 @@ public class CamaraBarco : MonoBehaviour
         return true;
     }
 
+    // Catalejo: mientras mantienes la tecla (Ctrl o el botón del celular), miras desde los ojos de tu pirata
+    // con un zoom de 4 aumentos. El mouse (o arrastrar el dedo) mueve el catalejo, más despacio cuanto más cerca.
+    // Al soltar, la cámara vuelve detrás de ti mirando hacia donde mirabas.
+    public static bool Mirando { get; private set; }
+    const float AumentosCatalejo = 4f;
+    float yawCat, pitchCat, fovAntes = 60f, tCatalejo;
+    bool Catalejo()
+    {
+        if (cam == null) cam = GetComponent<Camera>();
+        Personaje p = Personaje.Instancia;
+        bool quiere = cam != null && p != null && !p.Buceando && !p.Bajo && !Punteria.Apuntando && !Orbitar
+                      && !Navegacion.MapaAbierto && !Fabricacion.Abierto && Teclas.Presionada(Accion.Catalejo);
+        if (quiere && !Mirando)
+        {
+            yawCat = anguloH; pitchCat = 0f; fovAntes = cam.fieldOfView; tCatalejo = 0f;
+            Mirando = true;
+        }
+        if (!Mirando) return false;
+        if (!quiere)
+        {
+            // Al bajar el catalejo: la cámara queda detrás, mirando a donde mirabas
+            cam.fieldOfView = fovAntes;
+            anguloH = yawCat; tQuieto = 0f;
+            Mirando = false;
+            return false;
+        }
+
+        // Se "levanta" el catalejo en un cuarto de segundo (el zoom entra suave)
+        tCatalejo = Mathf.Min(1f, tCatalejo + Time.deltaTime / 0.25f);
+        float k = tCatalejo * tCatalejo * (3f - 2f * tCatalejo);
+        cam.fieldOfView = Mathf.Lerp(fovAntes, fovAntes / AumentosCatalejo, k);
+
+        Vector2 d = TomarDelta(Mouse.current);
+        float sens = sensibilidad * cam.fieldOfView / Mathf.Max(1f, fovAntes);   // con zoom, el pulso no tiembla tanto
+        yawCat += d.x * sens;
+        pitchCat = Mathf.Clamp(pitchCat + (invertirVertical ? d.y : -d.y) * sens, -40f, 30f);
+
+        Quaternion rot = Quaternion.Euler(pitchCat, yawCat, 0f);
+        // Un poco por delante de la cara, para no ver el interior de la cabeza
+        Vector3 ojo = p.transform.position + Vector3.up * 1.6f + rot * Vector3.forward * 0.35f;
+        ojo.y = Mathf.Max(ojo.y, Olas.Altura(ojo) + 0.4f);   // nadando en la superficie, no bajo el agua
+        transform.position = ojo;
+        transform.rotation = rot;
+        return true;
+    }
+
+    void OnDestroy() => Mirando = false;
+
     void LateUpdate()
     {
         if (objetivo == null) return;
+        if (Catalejo()) return;
         if (PrimeraPersona()) return;
 
         Mouse m = Mouse.current;

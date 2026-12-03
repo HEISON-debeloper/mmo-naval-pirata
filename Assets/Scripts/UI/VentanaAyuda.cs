@@ -29,7 +29,7 @@ public class VentanaAyuda : Ventana
             T(Accion.Adelante) + " " + T(Accion.Izquierda) + " " + T(Accion.Atras) + " " + T(Accion.Derecha) + " caminar o nadar · " + T(Accion.Correr) + " correr (en el agua: bucear) · " + T(Accion.Saltar) + " saltar · " +
             T(Accion.Usar) + " recoger a mano (fibra, ramas, piedras, frutas) · " + K("Clic") + " golpear con hacha o pico · " + T(Accion.Comer) + " comer · " + T(Accion.Usar) + " subir al barco / tomar el timón");
         Grupo("Al timón", "timon",
-            T(Accion.Adelante) + " / " + T(Accion.Atras) + " subir o bajar velas (bajar del todo: reversa) · " + T(Accion.Izquierda) + " / " + T(Accion.Derecha) + " timón · " + T(Accion.Ancla) + " ancla · " + T(Accion.Usar) + " soltar");
+            T(Accion.Adelante) + " / " + T(Accion.Atras) + " subir o bajar velas (bajar del todo: reversa) · " + T(Accion.Izquierda) + " / " + T(Accion.Derecha) + " timón · " + T(Accion.Ancla) + " ancla · " + T(Accion.Usar) + " soltar · mantén " + T(Accion.Catalejo) + " para mirar por el catalejo (también a pie)");
         Grupo("Cañones", "canon",
             "Mantén " + K("clic derecho") + " y mira hacia un lado (o al frente, o atrás): ves por dónde irán las balas y la cámara sigue la zona de caída. Mouse hacia el cielo: arco alto y lejos; hacia el barco: al agua, cerca. " +
             K("Clic izquierdo") + " dispara. " + T(Accion.DispararBabor) + " y " + T(Accion.DispararEstribor) + " disparan babor y estribor directo. Más cañones en un lado = recarga un poco más lenta (máximo el doble), y disparan en ola de popa a proa.");

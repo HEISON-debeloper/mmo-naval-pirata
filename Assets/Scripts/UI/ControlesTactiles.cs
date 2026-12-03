@@ -75,6 +75,7 @@ public class ControlesTactiles : MonoBehaviour
         Boton("Estribor", "canon", Accion.DispararEstribor, 220f, 200f, 54f);
         Boton("Ancla", "ancla", Accion.Ancla, 300f, 140f, 50f);
         Boton("Correr", "velocidad", Accion.Correr, 130f, 330f, 50f, mantener: true);
+        Boton("Catalejo", "catalejo", Accion.Catalejo, 300f, 220f, 50f, mantener: true);   // mantener y arrastrar para mirar lejos
 
         // Ventanas (arriba a la derecha, debajo de la tarjeta del enemigo)
         var fila = Estilo.Fila(6f);

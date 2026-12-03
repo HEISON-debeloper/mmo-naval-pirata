@@ -11,6 +11,7 @@ public enum Accion
     DispararBabor, DispararEstribor,
     Fabricar, Inventario, Barco, Mapa, Taller, Bitacora, Ayuda, Pausa, Pirata,
     Creativo, Guardar, BorrarPartida,
+    Catalejo,
 }
 
 public static class Teclas
@@ -21,7 +22,7 @@ public static class Teclas
     {
         { Accion.Adelante, Key.W }, { Accion.Atras, Key.S }, { Accion.Izquierda, Key.A }, { Accion.Derecha, Key.D },
         { Accion.Correr, Key.LeftShift }, { Accion.Saltar, Key.Space }, { Accion.Usar, Key.F }, { Accion.Comer, Key.C },
-        { Accion.Ancla, Key.R }, { Accion.Espada, Key.K },
+        { Accion.Ancla, Key.R }, { Accion.Espada, Key.K }, { Accion.Catalejo, Key.LeftCtrl },
         { Accion.DispararBabor, Key.Q }, { Accion.DispararEstribor, Key.E },
         { Accion.Fabricar, Key.Tab }, { Accion.Inventario, Key.I }, { Accion.Barco, Key.B }, { Accion.Mapa, Key.M },
         { Accion.Taller, Key.P }, { Accion.Bitacora, Key.G }, { Accion.Ayuda, Key.F1 }, { Accion.Pausa, Key.Escape }, { Accion.Pirata, Key.T },
@@ -35,6 +36,7 @@ public static class Teclas
         (Accion.Correr, "Correr", "Movimiento"), (Accion.Saltar, "Saltar", "Movimiento"),
         (Accion.Usar, "Usar (recoger, timón, subir, puertas)", "Acciones"), (Accion.Comer, "Comer", "Acciones"),
         (Accion.Ancla, "Echar o levar el ancla", "Acciones"), (Accion.Espada, "Espada (también clic izquierdo)", "Acciones"),
+        (Accion.Catalejo, "Catalejo (mantener)", "Acciones"),
         (Accion.DispararBabor, "Disparar babor", "Combate"), (Accion.DispararEstribor, "Disparar estribor", "Combate"),
         (Accion.Fabricar, "Fabricar / comerciar", "Ventanas"), (Accion.Inventario, "Inventario", "Ventanas"),
         (Accion.Barco, "Tu barco", "Ventanas"), (Accion.Mapa, "Carta de navegación", "Ventanas"),

@@ -13,7 +13,8 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.50.0) Burbujas del buzo bajo el agua (apagadas en perfil Bajo).
 - [x] (0.51.0) Peces bajo el agua (cardúmenes simples cerca de las islas y pecios; apagados en perfil Bajo).
 - [x] (0.51.1) Los peces giraban de golpe con el salto del origen flotante (su última posición no se corría).
-- [ ] Instrumentos de navegación: catalejo (zoom con clic derecho al timón) y sextante/brújula en el inventario.
+- [x] (0.52.0) Catalejo: mantener Ctrl (o el botón del celular) mira con zoom desde los ojos del pirata.
+- [ ] Instrumentos de navegación: sextante/brújula en el inventario (que la brújula de arriba o la posición en la carta dependan de tenerlos).
 - [ ] Escorbuto: si pasas muchos días sin fruta, la tripulación enferma (menos moral y vida); se cura comiendo fruta o cocos.
 - [ ] Rumores de taberna: el mercader cuenta dónde hay un pecio o un altar cercano (marca en la carta).
 
