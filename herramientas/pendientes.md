@@ -17,7 +17,8 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.52.1) Catalejo en el celular: arrastrar el mismo dedo que mantiene el botón no movía la mirada.
 - [x] (0.55.0) Sextante: se forja junto al horno; con él la carta muestra latitud y longitud.
 - [x] (0.57.0) Las marcas de la carta (propias y de rumores) salen en la brújula con distancia.
-- [ ] Más instrumentos: reloj de bitácora o cuadrante (por ejemplo, que el sextante también dé la hora exacta o el rumbo en grados).
+- [x] (0.57.1) Aviso previo del escorbuto: tras 2 días sin fruta la tripulación la pide (aviso y «piden fruta» en el panel).
+- [ ] Más instrumentos: la hora y el rumbo en grados ya salen en el HUD; quedaría algo nuevo (reloj de bitácora, cuadrante).
 - [x] (0.56.0) Escorbuto: 3 días sin fruta y la tripulación enferma (menos moral y rendimiento); se cura con fruta (los cocos no curan).
 - [x] (0.53.0) Rumores: el mercader cuenta (por 30 de oro) dónde hay un pecio con cofre; queda marcado en la carta.
 - [x] (0.53.1) La marca roja del rumor seguía en la carta después de vaciar el cofre.

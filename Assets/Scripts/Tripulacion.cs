@@ -24,6 +24,9 @@ public class Tripulacion : MonoBehaviour
     float horasComida, horasPaga, tPelea, tBajas, tDesercion;
     public float horasSinFruta;              // horas del juego desde la última fruta (se guarda)
     public bool Escorbuto => marineros > 0 && horasSinFruta >= HorasEscorbuto;
+    // El último día antes del escorbuto ya piden fruta (aviso una sola vez hasta que coman fruta)
+    public bool PidenFruta => marineros > 0 && !Escorbuto && horasSinFruta >= HorasEscorbuto - 24f;
+    bool avisoFruta;
     bool hundidoAntes;
     Personaje p;
     Inventario inv;
@@ -95,7 +98,7 @@ public class Tripulacion : MonoBehaviour
 
     public string Estado =>
         marineros == 0 ? "Sin tripulación" :
-        marineros + " / " + Maximo + " marineros · moral " + Mathf.RoundToInt(moral) + "% (" + Humor + ")" + (Escorbuto ? " · con escorbuto: denles fruta" : "");
+        marineros + " / " + Maximo + " marineros · moral " + Mathf.RoundToInt(moral) + "% (" + Humor + ")" + (Escorbuto ? " · con escorbuto: denles fruta" : PidenFruta ? " · piden fruta" : "");
 
     public string Humor => moral >= 75f ? "contentos" : moral >= 45f ? "tranquilos" : moral >= 20f ? "descontentos" : "a punto de irse";
 
@@ -188,6 +191,7 @@ public class Tripulacion : MonoBehaviour
         {
             comieron++;
             horasSinFruta = 0f;
+            avisoFruta = false;
             if (enfermos) Notificaciones.Mostrar("La fruta cura el escorbuto de la tripulación", Notificaciones.Tipo.Exito, 4f, "fruta");
         }
         for (int i = comieron; i < hace; i++)
@@ -200,6 +204,11 @@ public class Tripulacion : MonoBehaviour
         {
             moral = Mathf.Max(0f, moral - 6f);
             if (!enfermos) p.Avisar("¡Escorbuto! La tripulación lleva 3 días sin fruta: encías sangrantes y sin fuerzas. Lleva fruta en la bodega");
+        }
+        else if (PidenFruta && !avisoFruta)
+        {
+            avisoFruta = true;
+            p.Avisar("La tripulación pide fruta: 2 días sin probarla. Sin fruta, mañana les da escorbuto");
         }
         if (comieron >= hace) moral = Mathf.Min(100f, moral + 4f);
         else
