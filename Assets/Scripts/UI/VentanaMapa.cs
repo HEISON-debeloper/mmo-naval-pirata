@@ -90,7 +90,7 @@ public class VentanaMapa : Ventana
     {
         Navegacion nav = Navegacion.Instancia;
         Personaje pj = Personaje.Instancia;
-        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj);
+        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj) + Barometro(pj);
         string idCerca = nav != null && pj != null ? nav.IslaParaNombrar(pj.transform.position, out Navegacion.Conocida cc) : null;
         bool yaTiene = idCerca != null && nav.YaNombrada(idCerca);
         islaCerca.text = idCerca == null ? "Acércate a una isla descubierta para ponerle nombre (es para siempre)"
@@ -113,6 +113,20 @@ public class VentanaMapa : Ventana
         float lon = -70f + m.x / (111120f * Mathf.Cos(lat * Mathf.Deg2Rad));
         lon = Mathf.Repeat(lon + 180f, 360f) - 180f;
         return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
+    }
+
+    // Con un barómetro en la mochila, la carta dice si el tiempo de tu zona va a mejorar o empeorar
+    // ("Barómetro: baja, empeora en 4 min"). Sin él no dice nada.
+    static string Barometro(Personaje pj)
+    {
+        if (pj == null) return "";
+        Inventario inv = pj.GetComponent<Inventario>();
+        if (inv == null || !(inv.Tiene(Inventario.Barometro) || ModoCreativo.Activo)) return "";
+        string t = Clima.Tendencia(OrigenFlotante.AMundo(pj.transform.position), out int min);
+        string texto = t == "baja" ? "Barómetro: baja, empeora en " + min + " min"
+                     : t == "sube" ? "Barómetro: sube, mejora en " + min + " min"
+                     : "Barómetro: estable";
+        return "   ·   " + Estilo.Col(texto, t == "baja" ? new Color(1f, 0.6f, 0.4f) : Estilo.Oro);
     }
 
     static string Grados(float g, string pos, string neg)

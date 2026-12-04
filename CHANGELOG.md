@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.58.1 — Barómetro en la carta  (2026-12-04)
+- Carta (M): con el barómetro en la mochila, arriba dice si el tiempo de tu zona va a cambiar: «Barómetro: baja, empeora en 4 min», «sube, mejora en…» o «estable».
+- Cuando baja sale en naranja. Así sabes si conviene esperar o zarpar antes de que se ponga feo.
+
 ## 0.58.0 — Barómetro  (2026-12-04)
 - Fabricación → Herramientas: nuevo «Barómetro» (2 lingotes, 1 madera, 1 coco), se forja junto a un horno. Solo hace falta uno.
 - Con el barómetro en la mochila, si en tu zona viene una tormenta te avisa un minuto antes: «El barómetro baja de golpe». Da tiempo de arriar velas o buscar refugio.

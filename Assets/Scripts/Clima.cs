@@ -146,6 +146,19 @@ public class Clima : MonoBehaviour
         Notificaciones.Mostrar("El barómetro baja de golpe: tormenta en menos de un minuto", Notificaciones.Tipo.Alerta, 6f);
     }
 
+    // Lo que marca el barómetro en la carta: compara el tiempo de ahora con el del próximo periodo en tu zona.
+    // Devuelve "baja" (empeora), "sube" (mejora) o "estable", y en cuántos minutos cambia.
+    public static string Tendencia(Vector3 mundo, out int minutos)
+    {
+        minutos = Mathf.Max(1, Mathf.CeilToInt((Periodo - Time.time % Periodo) / 60f));
+        if (Forzado >= 0) return "estable";   // tiempo fijado a mano: no cambia
+        int siguiente = Mathf.FloorToInt(Time.time / Periodo) + 1;
+        float lejos = new Vector2(mundo.x, mundo.z).magnitude;
+        Tiempo luego = lejos < 500f ? (siguiente % 4 == 3 ? Tiempo.Nublado : Tiempo.Despejado)
+            : Tirar(Mathf.FloorToInt(mundo.x / TamanoZona), Mathf.FloorToInt(mundo.z / TamanoZona), siguiente, lejos);
+        return luego > Actual ? "baja" : luego < Actual ? "sube" : "estable";
+    }
+
     // El tiempo de una zona en este periodo (siempre el mismo para la misma zona y momento)
     static int cacheZx = int.MinValue, cacheZz, cachePeriodo; static Tiempo cacheTiempo;
     static Tiempo Elegir(Vector3 pos)
