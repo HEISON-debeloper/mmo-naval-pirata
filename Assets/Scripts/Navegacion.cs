@@ -127,6 +127,7 @@ public class Navegacion : MonoBehaviour
     }
 
     public IEnumerable<KeyValuePair<string, Conocida>> Descubiertas => descubiertas;
+    public string NombreDe(string id) => id != null && descubiertas.TryGetValue(id, out Conocida k) ? k.nombre : null;   // el que le pusiste, si la descubriste
     public void Recordar(string id, Conocida c) => descubiertas[id] = c;   // al cargar la partida
 
     // ---------- Nombrar islas ----------

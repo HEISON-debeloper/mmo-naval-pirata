@@ -80,7 +80,10 @@ public class Pactos : MonoBehaviour
     static int Hash(string s) { unchecked { int h = 23; foreach (char c in s) h = h * 31 + c; return h & 0x7fffffff; } }
 
     // Uno de cada 4 islas, lejos del inicio (a más de 1,2 km), tiene altar
-    static bool TieneAltar(Isla i) => OrigenFlotante.AMundo(i.transform.position).magnitude > 1200f && Hash(i.Id) % 4 == 1;
+    static bool TieneAltar(Isla i) => TieneAltar(i.Id, OrigenFlotante.AMundo(i.transform.position));
+    // Lo mismo, sin que la isla exista todavía (id y posición del mundo "de verdad"); lo usan los rumores del mercader
+    public static bool TieneAltar(string id, Vector3 mundo) => new Vector2(mundo.x, mundo.z).magnitude > 1200f && Hash(id) % 4 == 1;
+    public const string MarcaAltar = "Altar maldito";
 
     void Update()
     {
@@ -137,6 +140,41 @@ public class Pactos : MonoBehaviour
             if (d < mejor) { mejor = d; donde = kv.Value.obj.transform.position; hay = true; }
         }
         return hay;
+    }
+
+    // Rumores del mercader: el altar encendido más cercano a "desde" (entre 500 m y 3 km) que no esté ya marcado en la carta.
+    // Se calcula con el plano del mundo, así que sirve para islas que aún no se han creado. centro es local (origen flotante).
+    public static bool AltarParaRumor(Vector3 desde, out string nombre, out Vector3 centro)
+    {
+        nombre = null; centro = Vector3.zero;
+        MundoInfinito mundo = MundoInfinito.Instancia;
+        Navegacion nav = Navegacion.Instancia;
+        if (mundo == null) return false;
+        Vector3 m = OrigenFlotante.AMundo(desde); m.y = 0f;
+        Vector2Int c0 = mundo.Celda(desde);
+        int radio = Mathf.CeilToInt(3000f / mundo.tamanoCelda) + 1;
+        float mejor = float.MaxValue;
+        for (int dx = -radio; dx <= radio; dx++)
+            for (int dz = -radio; dz <= radio; dz++)
+                foreach (MundoInfinito.IslaPlan ip in mundo.IslasDeCelda(new Vector2Int(c0.x + dx, c0.y + dz)))
+                {
+                    float d = Vector3.Distance(ip.pos, m);
+                    if (d < 500f || d > 3000f || d >= mejor) continue;
+                    if (!TieneAltar(ip.id, ip.pos) || Usados.Contains(ip.id)) continue;
+                    Vector3 l = OrigenFlotante.ALocal(ip.pos); l.y = 0f;
+                    bool marcado = false;
+                    if (nav != null)
+                        foreach (Navegacion.Marca mk in nav.Marcas)
+                        {
+                            Vector3 e = mk.pos - l; e.y = 0f;
+                            if (mk.nombre != null && mk.nombre.StartsWith(MarcaAltar) && e.sqrMagnitude < 150f * 150f) { marcado = true; break; }
+                        }
+                    if (marcado) continue;
+                    mejor = d;
+                    nombre = (nav != null ? nav.NombreDe(ip.id) : null) ?? ip.nombre;
+                    centro = l;
+                }
+        return nombre != null;
     }
 
     internal void RefrescarAltares()
@@ -222,6 +260,14 @@ public class Pactos : MonoBehaviour
         Activos.Add(p.id);
         Usados.Add(isla);
         I?.RefrescarAltares();
+        // Si un mercader te contó de este altar, su marca se quita de la carta (ya está apagado)
+        Navegacion nav = Navegacion.Instancia;
+        if (nav != null)
+            for (int k = nav.Marcas.Count - 1; k >= 0; k--)
+            {
+                Vector3 d = nav.Marcas[k].pos - pos; d.y = 0f;
+                if (nav.Marcas[k].nombre != null && nav.Marcas[k].nombre.StartsWith(MarcaAltar) && d.sqrMagnitude < 150f * 150f) nav.Marcas.RemoveAt(k);
+            }
         SonidosMundo.Uno("trueno", pos, 0.9f, 0.6f, 150f);
         Notificaciones.Mostrar("Pacto sellado: " + p.nombre + ". " + p.ventaja, Notificaciones.Tipo.Descubrimiento, 6f);
         return null;

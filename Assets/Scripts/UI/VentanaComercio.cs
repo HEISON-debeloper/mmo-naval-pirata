@@ -13,7 +13,7 @@ public class VentanaComercio : Ventana
     readonly Componentes.Pestanas pestanas;
     readonly VisualElement listaVender, listaComprar;
     readonly Label oro, isla, tripEstado, tripNota, rumorTexto;
-    readonly Button contratar, despedir, rumor;
+    readonly Button contratar, despedir, rumor, rumorAltar;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -93,6 +93,13 @@ public class VentanaComercio : Ventana
         rumor = Componentes.Boton("Pagar un rumor (" + PrecioRumor + " oro)", ComprarRumor, "moneda", Componentes.Variante.Primario, 36f);
         rumor.style.marginTop = 12f; rumor.style.alignSelf = Align.FlexStart;
         cr.Add(rumor);
+        // Rumor de altar: dónde hay un altar maldito encendido (los pactos se sellan ahí)
+        var ra = Estilo.Pequena("También saben de altares malditos en islas lejanas, donde el mar ofrece pactos. Por " + PrecioRumorAltar + " de oro te dicen en qué isla hay uno.");
+        ra.style.whiteSpace = WhiteSpace.Normal; ra.style.marginTop = 16f;
+        cr.Add(ra);
+        rumorAltar = Componentes.Boton("Rumor de altar (" + PrecioRumorAltar + " oro)", ComprarRumorAltar, "pergamino", Componentes.Variante.Normal, 36f);
+        rumorAltar.style.marginTop = 8f; rumorAltar.style.alignSelf = Align.FlexStart;
+        cr.Add(rumorAltar);
 
         foreach (string t in Mercader.SeVende) Crear(t, true, listaVender);
         foreach (string t in Mercader.SeCompra) Crear(t, false, listaComprar);
@@ -133,6 +140,7 @@ public class VentanaComercio : Ventana
 
     void PintarRumor(int oroTengo)
     {
+        rumorAltar.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorAltar);
         Pecios.Pecio pend = Pecios.PecioDeRumor;
         Personaje yo = P;
         if (pend != null && yo != null)
@@ -144,6 +152,23 @@ public class VentanaComercio : Ventana
         }
         rumorTexto.text = "";
         rumor.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumor);
+    }
+
+    const int PrecioRumorAltar = 40;
+    void ComprarRumorAltar()
+    {
+        Mercader m = M; Inventario inv = Inv; Personaje yo = P;
+        if (m == null || inv == null || yo == null) return;
+        if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRumorAltar)
+        { Notificaciones.Alerta("Te falta oro: un rumor de altar cuesta " + PrecioRumorAltar); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
+        if (!Pactos.AltarParaRumor(m.transform.position, out string isla, out Vector3 centro))
+        { Notificaciones.Info("El mercader no sabe de ningún altar encendido por aquí. Prueba en otro puerto."); return; }   // no cobra
+        if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioRumorAltar);
+        Navegacion nav = Navegacion.Instancia;
+        if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Pactos.MarcaAltar + " (" + isla + ")", pos = centro });
+        Notificaciones.Mostrar("«En " + isla + ", " + Lugar(centro - yo.transform.position) + ", brilla un altar verde. Cuidado con lo que pidas.» Quedó marcado en tu carta.",
+            Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
+        Actualizar();
     }
 
     // "a unos 900 m al noreste"

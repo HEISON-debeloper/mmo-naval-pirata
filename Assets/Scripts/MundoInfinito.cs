@@ -195,28 +195,14 @@ public class MundoInfinito : MonoBehaviour
         celdas[c] = lista;
         var rnd = new System.Random(Hash(c));
 
-        // 0, 1 o 2 islas por celda
-        double tirada = rnd.NextDouble();
-        int n = tirada < 0.3 ? 0 : tirada < 0.82 ? 1 : 2;
+        var plan = Planear(c, rnd);
         var hechas = new List<(Vector3 pos, float orilla)>();
-        for (int i = 0; i < n; i++)
+        foreach (IslaPlan ip in plan)
         {
-            double t = rnd.NextDouble();
-            float r = 22f + (float)(t * t) * 70f;            // muchas pequeñas, pocas grandes
-            float margen = r * 1.2f + 60f;                    // así nunca se pisan islas de celdas vecinas
-            if (margen * 2f >= tamanoCelda) continue;
-            float x = c.x * tamanoCelda + margen + (float)rnd.NextDouble() * (tamanoCelda - 2f * margen);
-            float z = c.y * tamanoCelda + margen + (float)rnd.NextDouble() * (tamanoCelda - 2f * margen);
-            Vector3 pos = new Vector3(x, 0f, z);
-            int semillaIsla = Hash(c, i + 1);
-            string nombre = Nombre(new System.Random(semillaIsla));
-
-            if (Choca(pos, r, hechas)) continue;
-            hechas.Add((pos, r * 1.2f));
-
-            Transform isla = GeneradorIsla.Crear(nombre, OrigenFlotante.ALocal(pos), r, semillaIsla, false, materiales);   // pos es del mundo "de verdad"
+            hechas.Add((ip.pos, ip.r * 1.2f));
+            Transform isla = GeneradorIsla.Crear(ip.nombre, OrigenFlotante.ALocal(ip.pos), ip.r, ip.semilla, false, materiales);   // pos es del mundo "de verdad"
             Isla comp = isla.GetComponent<Isla>();
-            comp.id = c.x + "," + c.y + "," + i;
+            comp.id = ip.id;
             comp.generada = true;
             isla.SetParent(transform, true);
             lista.Add(isla.gameObject);
@@ -326,6 +312,36 @@ public class MundoInfinito : MonoBehaviour
             yield break;
         }
     }
+
+    // Lo que saldrá en una celda, sin crear nada (mismas tiradas que Generar, en el mismo orden).
+    // pos es del mundo "de verdad". Sirve para saber de antemano qué islas hay lejos (rumores del mercader).
+    public struct IslaPlan { public Vector3 pos; public float r; public string nombre, id; public int semilla; }
+    List<IslaPlan> Planear(Vector2Int c, System.Random rnd)
+    {
+        var plan = new List<IslaPlan>();
+        var hechas = new List<(Vector3 pos, float orilla)>();
+        // 0, 1 o 2 islas por celda
+        double tirada = rnd.NextDouble();
+        int n = tirada < 0.3 ? 0 : tirada < 0.82 ? 1 : 2;
+        for (int i = 0; i < n; i++)
+        {
+            double t = rnd.NextDouble();
+            float r = 22f + (float)(t * t) * 70f;            // muchas pequeñas, pocas grandes
+            float margen = r * 1.2f + 60f;                    // así nunca se pisan islas de celdas vecinas
+            if (margen * 2f >= tamanoCelda) continue;
+            float x = c.x * tamanoCelda + margen + (float)rnd.NextDouble() * (tamanoCelda - 2f * margen);
+            float z = c.y * tamanoCelda + margen + (float)rnd.NextDouble() * (tamanoCelda - 2f * margen);
+            Vector3 pos = new Vector3(x, 0f, z);
+            int semillaIsla = Hash(c, i + 1);
+            string nombre = Nombre(new System.Random(semillaIsla));
+
+            if (Choca(pos, r, hechas)) continue;
+            hechas.Add((pos, r * 1.2f));
+            plan.Add(new IslaPlan { pos = pos, r = r, nombre = nombre, semilla = semillaIsla, id = c.x + "," + c.y + "," + i });
+        }
+        return plan;
+    }
+    public List<IslaPlan> IslasDeCelda(Vector2Int c) => Planear(c, new System.Random(Hash(c)));
 
     // No encima de las islas de la escena ni de otra de la misma celda
     static bool Choca(Vector3 pos, float r, List<(Vector3 pos, float orilla)> hechas)

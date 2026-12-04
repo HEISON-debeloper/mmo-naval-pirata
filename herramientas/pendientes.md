@@ -19,7 +19,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [ ] Escorbuto: si pasas muchos días sin fruta, la tripulación enferma (menos moral y vida); se cura comiendo fruta o cocos.
 - [x] (0.53.0) Rumores: el mercader cuenta (por 30 de oro) dónde hay un pecio con cofre; queda marcado en la carta.
 - [x] (0.53.1) La marca roja del rumor seguía en la carta después de vaciar el cofre.
-- [ ] Rumores de altares: que el mercader también cuente dónde hay un altar cercano.
+- [x] (0.54.0) Rumores de altares: el mercader cuenta (por 40 de oro) en qué isla hay un altar encendido; se quita de la carta al sellar el pacto.
 
 ## Mejoras grandes (varias horas)
 - [ ] Reputación con la Corona: hundir barcos mercantes sube la búsqueda; con mucha, aparecen armadas de la corona.

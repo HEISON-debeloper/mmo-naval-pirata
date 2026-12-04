@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.54.0 — Rumores de altares  (2026-12-04)
+- Mercader, pestaña «Rumores»: nuevo botón «Rumor de altar». Por 40 de oro te dice en qué isla hay un altar maldito encendido (el más cercano, entre 500 m y 3 km) y lo marca en tu carta.
+- Sirve aunque esa isla aún no la hayas visto. Si ya te contaron de un altar, el siguiente rumor es de otro.
+- Si no sabe de ninguno cerca, no te cobra. Al sellar el pacto en ese altar, su marca se quita de la carta.
+
 ## 0.53.1 — Carta limpia tras el rumor  (2026-12-03)
 - Rumores: al vaciar el cofre del pecio que te contó el mercader, se quita su marca roja de la carta. Antes se quedaba para siempre aunque el cofre ya estuviera vacío. La cruz del pecio sigue en la carta.
 
