@@ -9,16 +9,21 @@ using UnityEngine;
 // cada 6 horas (primero de la bodega, después de tu mochila). Sin paga o sin comida baja la moral;
 // con la moral por el suelo, al llegar a un puerto con mercader se van de a uno.
 // Si tu barco se hunde, se pierde la mitad. Si cambias a un barco más chico, los que no caben se quedan en tierra.
+// Escorbuto: los cocos llenan pero no curan. Si pasan 3 días sin comer fruta, la tripulación enferma:
+// la moral cae en cada comida y rinden menos. Se curan en cuanto comen fruta (una por comida, si hay).
 public class Tripulacion : MonoBehaviour
 {
     public const int Sueldo = 2;            // oro por marinero y por día
     public const int PrecioContrato = 30;   // oro por contratar uno
     const float SegundosPorHora = 150f;     // un día del juego = 1 hora real (como el ciclo de día)
+    public const float HorasEscorbuto = 72f; // 3 días sin fruta
 
     public int marineros;
     public float moral = 70f;
 
     float horasComida, horasPaga, tPelea, tBajas, tDesercion;
+    public float horasSinFruta;              // horas del juego desde la última fruta (se guarda)
+    public bool Escorbuto => marineros > 0 && horasSinFruta >= HorasEscorbuto;
     bool hundidoAntes;
     Personaje p;
     Inventario inv;
@@ -68,7 +73,7 @@ public class Tripulacion : MonoBehaviour
         }
     }
 
-    float Animo => Mathf.Clamp01(moral / 70f);   // de 70 para arriba rinden a pleno
+    float Animo => Mathf.Clamp01(moral / 70f) * (Escorbuto ? 0.6f : 1f);   // de 70 para arriba rinden a pleno; enfermos, menos
     public float FactorRecarga => 1f - 0.3f * Mathf.Clamp01(marineros / (float)Necesarios) * Animo;
     public float FactorVelas => 1f + 0.1f * Mathf.Clamp01(marineros / (float)Mathf.Max(1, Maximo)) * Animo;
 
@@ -90,7 +95,7 @@ public class Tripulacion : MonoBehaviour
 
     public string Estado =>
         marineros == 0 ? "Sin tripulación" :
-        marineros + " / " + Maximo + " marineros · moral " + Mathf.RoundToInt(moral) + "% (" + Humor + ")";
+        marineros + " / " + Maximo + " marineros · moral " + Mathf.RoundToInt(moral) + "% (" + Humor + ")" + (Escorbuto ? " · con escorbuto: denles fruta" : "");
 
     public string Humor => moral >= 75f ? "contentos" : moral >= 45f ? "tranquilos" : moral >= 20f ? "descontentos" : "a punto de irse";
 
@@ -107,6 +112,7 @@ public class Tripulacion : MonoBehaviour
     {
         if (PuedeContratar() != null) return false;
         if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioContrato);
+        if (marineros == 0) horasSinFruta = 0f;   // tripulación nueva, sana
         marineros++;
         moral = Mathf.Min(100f, moral + 2f);   // gente nueva con ganas
         return true;
@@ -120,7 +126,7 @@ public class Tripulacion : MonoBehaviour
     }
 
     // Al cargar la partida
-    public void Fijar(int n, float m) { marineros = Mathf.Max(0, n); moral = m >= 0f ? Mathf.Clamp(m, 0f, 100f) : 70f; }
+    public void Fijar(int n, float m, float sinFruta = 0f) { marineros = Mathf.Max(0, n); moral = m >= 0f ? Mathf.Clamp(m, 0f, 100f) : 70f; horasSinFruta = Mathf.Max(0f, sinFruta); }
 
     // ---------- Vida a bordo ----------
     void Update()
@@ -153,7 +159,7 @@ public class Tripulacion : MonoBehaviour
 
         // Comida cada 6 horas y paga cada día
         float horas = dt / SegundosPorHora;
-        horasComida += horas; horasPaga += horas;
+        horasComida += horas; horasPaga += horas; horasSinFruta += horas;
         if (horasComida >= 6f) { horasComida -= 6f; Comer(); }
         if (horasPaga >= 24f) { horasPaga -= 24f; Pagar(); }
 
@@ -176,12 +182,25 @@ public class Tripulacion : MonoBehaviour
     {
         int hace = Mathf.CeilToInt(marineros / 2f), comieron = 0;
         Bodega bd = Barco != null ? Barco.GetComponent<Bodega>() : null;
-        for (int i = 0; i < hace; i++)
+        bool enfermos = Escorbuto;
+        // La primera ración es fruta si hay (contra el escorbuto); el resto, cocos primero para guardar la fruta
+        if (hace > 0 && ((bd != null && bd.Consumir(Inventario.Fruta)) || inv.Quitar(Inventario.Fruta, 1)))
+        {
+            comieron++;
+            horasSinFruta = 0f;
+            if (enfermos) Notificaciones.Mostrar("La fruta cura el escorbuto de la tripulación", Notificaciones.Tipo.Exito, 4f, "fruta");
+        }
+        for (int i = comieron; i < hace; i++)
         {
             if (bd != null && (bd.Consumir(Inventario.Coco) || bd.Consumir(Inventario.Fruta))) { comieron++; continue; }
             if (inv.Quitar(Inventario.Coco, 1) || inv.Quitar(Inventario.Fruta, 1)) { comieron++; continue; }
         }
         if (Pactos.Tiene("oro")) moral = Mathf.Max(0f, moral - 6f);   // el Oro Maldito los pone nerviosos
+        if (Escorbuto)
+        {
+            moral = Mathf.Max(0f, moral - 6f);
+            if (!enfermos) p.Avisar("¡Escorbuto! La tripulación lleva 3 días sin fruta: encías sangrantes y sin fuerzas. Lleva fruta en la bodega");
+        }
         if (comieron >= hace) moral = Mathf.Min(100f, moral + 4f);
         else
         {

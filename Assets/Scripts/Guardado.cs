@@ -37,6 +37,7 @@ public class Guardado : MonoBehaviour
         public float hora = -1f;   // hora del día (-1 = partidas viejas)
         public int marineros;              // tu tripulación
         public float moral = -1f;          // -1 = partidas viejas
+        public float sinFruta;             // horas de la tripulación sin fruta (escorbuto)
         public List<Cosa> inventario = new List<Cosa>();
 
         public bool tieneBarco;
@@ -167,7 +168,7 @@ public class Guardado : MonoBehaviour
         d.vida = p.Vida;
         d.hora = CicloDia.Hora;
         Tripulacion tr = Tripulacion.Mia;
-        if (tr != null) { d.marineros = tr.marineros; d.moral = tr.moral; }
+        if (tr != null) { d.marineros = tr.marineros; d.moral = tr.moral; d.sinFruta = tr.horasSinFruta; }
         Supervivencia sup = p.GetComponent<Supervivencia>();
         if (sup != null) { d.hambre = sup.Hambre; d.sed = sup.Sed; }
         Inventario inv = p.GetComponent<Inventario>();
@@ -294,7 +295,7 @@ public class Guardado : MonoBehaviour
         d.posJugador = Finito(d.posJugador);
         d.posBarco = Finito(d.posBarco);
         d.vida = Num(d.vida, 100f); d.hambre = Num(d.hambre, 100f); d.sed = Num(d.sed, 100f);
-        d.hora = Num(d.hora, -1f); d.moral = Num(d.moral, -1f); d.vidaBarco = Num(d.vidaBarco, 1f); d.rumboBarco = Num(d.rumboBarco, 0f);
+        d.hora = Num(d.hora, -1f); d.moral = Num(d.moral, -1f); d.sinFruta = Mathf.Clamp(Num(d.sinFruta, 0f), 0f, 10000f); d.vidaBarco = Num(d.vidaBarco, 1f); d.rumboBarco = Num(d.rumboBarco, 0f);
         d.marineros = Mathf.Clamp(d.marineros, 0, 40);
         d.largo = Mathf.Clamp(d.largo, 0, FormaBarco.MaxPasos);
         d.ancho = Mathf.Clamp(d.ancho, 0, FormaBarco.MaxPasos);
@@ -394,7 +395,7 @@ public class Guardado : MonoBehaviour
 
         CajaBotin.Restaurar(d.cajas, p.materialMadera);
         // La tripulación va después del barco: con el balandro de la escena todavía puesto, no cabían todos
-        Tripulacion.Mia?.Fijar(d.marineros, d.moral);
+        Tripulacion.Mia?.Fijar(d.marineros, d.moral, d.sinFruta);
         if (d.tieneBarco && d.aBordo) p.IrAlTimonPropio();
         else p.Teletransportar(OrigenFlotante.ALocal(d.posJugador) + Vector3.up * 0.3f);
         p.Avisar("Partida cargada");

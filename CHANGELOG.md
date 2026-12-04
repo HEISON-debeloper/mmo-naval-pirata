@@ -6,6 +6,12 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.56.0 — Escorbuto  (2026-12-04)
+- Tripulación: los cocos llenan pero no curan. Si pasan 3 días del juego sin comer fruta, les da escorbuto.
+- Con escorbuto la moral baja en cada comida y rinden menos (recargan y pelean peor, empujan menos las velas). En el panel del barco y en el mercado se ve «escorbuto».
+- Se curan en cuanto comen fruta: en cada comida, si hay fruta en la bodega o en la mochila, la primera ración es fruta; el resto sigue siendo cocos primero.
+- Se guarda con la partida. La tripulación nueva llega sana.
+
 ## 0.55.0 — Sextante  (2026-12-04)
 - Fabricación → Herramientas: nuevo «Sextante» (2 lingotes, 1 madera, 1 cuerda), se forja junto a un horno. Solo hace falta uno.
 - Con el sextante en la mochila, la carta (M) dice tu latitud y longitud arriba, en dorado (por ejemplo «15° 32' N · 69° 48' O»). Sin él dice que no sabes tu posición.
