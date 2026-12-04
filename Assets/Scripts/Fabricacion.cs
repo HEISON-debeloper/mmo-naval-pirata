@@ -81,6 +81,11 @@ public class Fabricacion : MonoBehaviour
                     requisito = () => inv.Tiene(Inventario.Sextante) ? "Ya tienes un sextante"
                         : ModoCreativo.Activo || Horno.HayCerca(transform.position) ? null : "Se forja junto a un horno",
                     hacer = () => { inv.Agregar(Inventario.Sextante, 1); return null; }, mensaje = "Sextante listo. Abre la carta (M) para ver dónde estás" },
+                new Receta { nombre = "Barómetro", descripcion = "Instrumento de navegación: te avisa un minuto antes de que llegue una tormenta.",
+                    costo = () => C(Inventario.Lingote, 2, Inventario.Madera, 1, Inventario.Coco, 1),
+                    requisito = () => inv.Tiene(Inventario.Barometro) ? "Ya tienes un barómetro"
+                        : ModoCreativo.Activo || Horno.HayCerca(transform.position) ? null : "Se forja junto a un horno",
+                    hacer = () => { inv.Agregar(Inventario.Barometro, 1); return null; }, mensaje = "Barómetro listo. Si el mercurio baja de golpe, viene tormenta" },
                 new Receta { nombre = "Balsa", descripcion = "Troncos amarrados. Se arma en la orilla.",
                     costo = () => C(Inventario.Madera, Balsa.CostoMadera, Inventario.Cuerda, Balsa.CostoCuerda),
                     requisito = () => {
@@ -505,6 +510,7 @@ public class Fabricacion : MonoBehaviour
                 case "Fundir hierro": Poner(r, Categoria.Materiales, "lingote"); r.resultado = Inventario.Lingote; break;
                 case "Cañón": Poner(r, Categoria.Armamento, "canon"); r.resultado = Inventario.Canon; break;
                 case "Sextante": Poner(r, Categoria.Herramientas, "brujula"); r.resultado = Inventario.Sextante; r.unaVez = true; break;
+                case "Barómetro": Poner(r, Categoria.Herramientas, "rayo"); r.resultado = Inventario.Barometro; r.unaVez = true; break;
                 default: Poner(r, Categoria.Barco, "barco"); r.unaVez = true; break;   // balsa
             }
         }

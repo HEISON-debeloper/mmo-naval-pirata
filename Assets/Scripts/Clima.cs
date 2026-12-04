@@ -75,6 +75,7 @@ public class Clima : MonoBehaviour
             Tiempo t = Forzado >= 0 ? (Tiempo)Forzado : Elegir(OrigenFlotante.AMundo(p.transform.position));
             if (t != anterior && !primero) Avisar(t);
             anterior = t; Actual = t; primero = false;
+            if (Forzado < 0) Barometro(p, OrigenFlotante.AMundo(p.transform.position));
             switch (t)
             {
                 case Tiempo.Despejado: nubesObj = 0f; lluviaObj = 0f; olasObj = 0.85f; break;
@@ -118,6 +119,31 @@ public class Clima : MonoBehaviour
                 }
             }
         }
+    }
+
+    // Barómetro: si lo llevas, avisa en el último minuto del periodo cuando el siguiente trae tormenta a tu zona.
+    // El tiempo de cada zona ya está decidido de antemano, así que basta con mirar el periodo que viene.
+    int periodoAvisado = -1, revZx = int.MinValue, revZz, revPeriodo;
+    bool revTormenta;
+    Inventario invBarometro;
+    void Barometro(Personaje p, Vector3 pos)
+    {
+        if (Periodo - Time.time % Periodo > 60f || Actual == Tiempo.Tormenta) return;
+        int siguiente = Mathf.FloorToInt(Time.time / Periodo) + 1;
+        if (siguiente == periodoAvisado) return;
+        if (invBarometro == null) invBarometro = p.GetComponent<Inventario>();
+        if (!ModoCreativo.Activo && (invBarometro == null || !invBarometro.Tiene(Inventario.Barometro))) return;
+        float lejos = new Vector2(pos.x, pos.z).magnitude;
+        if (lejos < 500f) return;   // la isla de inicio no tiene tormentas
+        int zx = Mathf.FloorToInt(pos.x / TamanoZona), zz = Mathf.FloorToInt(pos.z / TamanoZona);
+        if (zx != revZx || zz != revZz || siguiente != revPeriodo)
+        {
+            revZx = zx; revZz = zz; revPeriodo = siguiente;
+            revTormenta = Tirar(zx, zz, siguiente, lejos) == Tiempo.Tormenta;
+        }
+        if (!revTormenta) return;
+        periodoAvisado = siguiente;
+        Notificaciones.Mostrar("El barómetro baja de golpe: tormenta en menos de un minuto", Notificaciones.Tipo.Alerta, 6f);
     }
 
     // El tiempo de una zona en este periodo (siempre el mismo para la misma zona y momento)
