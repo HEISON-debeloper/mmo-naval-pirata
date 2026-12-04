@@ -207,7 +207,7 @@ public class Guardado : MonoBehaviour
                 d.islas.Add(new IslaConocida { id = kv.Key, nombre = kv.Value.nombre, centro = OrigenFlotante.AMundo(kv.Value.centro), orilla = kv.Value.orilla, mercado = kv.Value.mercado, propio = kv.Value.propio });
         if (nav != null) foreach (var m in nav.Marcas) d.marcas.Add(new Navegacion.Marca { nombre = m.nombre, pos = OrigenFlotante.AMundo(m.pos), icono = m.icono });
         d.celdasLimpias.AddRange(MundoInfinito.Limpias);
-        foreach (var pe in Pecios.Todos) d.pecios.Add(new Pecios.Pecio { nombre = pe.nombre, pos = OrigenFlotante.AMundo(pe.pos), largo = pe.largo, rumbo = pe.rumbo, dia = pe.dia, saqueado = pe.saqueado });
+        foreach (var pe in Pecios.Todos) d.pecios.Add(new Pecios.Pecio { nombre = pe.nombre, pos = OrigenFlotante.AMundo(pe.pos), largo = pe.largo, rumbo = pe.rumbo, dia = pe.dia, saqueado = pe.saqueado, rumor = pe.rumor });
         d.cajas = CajaBotin.ParaGuardar();
         d.apariencia = Apariencia.Jugador.Copia();
         d.pactos.AddRange(Pactos.Activos); d.altaresUsados.AddRange(Pactos.Usados);

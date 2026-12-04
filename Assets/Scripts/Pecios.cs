@@ -10,7 +10,7 @@ public class Pecios : MonoBehaviour
     internal static void Crear() { if (I == null) new GameObject("Pecios").AddComponent<Pecios>(); }
 
     [System.Serializable]
-    public class Pecio { public string nombre; public Vector3 pos; public float largo, rumbo; public int dia; public bool saqueado; }
+    public class Pecio { public string nombre; public Vector3 pos; public float largo, rumbo; public int dia; public bool saqueado, rumor; }   // rumor: te lo contó un mercader
 
     // ---------- Bajo el agua (buceo) ----------
     // El casco descansa en el fondo, más hondo cuanto más grande era el barco; el cofre va sobre su cubierta.
@@ -60,6 +60,48 @@ public class Pecios : MonoBehaviour
         Todos.Add(new Pecio { nombre = nombre, pos = new Vector3(pos.x, 0f, pos.z), largo = Mathf.Max(4f, largo), rumbo = barco.transform.eulerAngles.y, dia = 0 });
         while (Todos.Count > Maximo) { Pecio viejo = Todos[0]; Todos.RemoveAt(0); I?.Quitar(viejo); }
         Notificaciones.Mostrar("Pecio de " + nombre + ": quedó marcado en tu carta", Notificaciones.Tipo.Descubrimiento, 4f, "barco");
+    }
+
+    // ---------- Rumores (los cuenta el mercader) ----------
+    // Un pecio que nadie vio hundirse: se agrega donde dice el rumor, con su cofre intacto.
+    public static Pecio PecioDeRumor => Todos.Find(x => x.rumor && !x.saqueado);
+    public static Pecio AgregarRumor(string nombre, Vector3 pos, float largo, float rumbo)
+    {
+        var pe = new Pecio { nombre = nombre, pos = new Vector3(pos.x, 0f, pos.z), largo = largo, rumbo = rumbo, rumor = true };
+        Todos.Add(pe);
+        while (Todos.Count > Maximo) { Pecio viejo = Todos[0]; Todos.RemoveAt(0); I?.Quitar(viejo); }
+        return pe;
+    }
+
+    // Un sitio en mar abierto para el pecio del rumor, a 700–1500 m de "desde".
+    // Va en una esquina de las celdas del mundo: las islas generadas siempre quedan a más de 60 m del borde de su celda,
+    // así que ahí nunca hay tierra. Además se revisa contra las islas cargadas (las de la escena incluidas).
+    public static bool SitioParaRumor(Vector3 desde, System.Random rnd, out Vector3 sitio)
+    {
+        float celda = MundoInfinito.Instancia != null ? MundoInfinito.Instancia.tamanoCelda : 600f;
+        Vector3 m = OrigenFlotante.AMundo(desde);
+        for (int intento = 0; intento < 40; intento++)
+        {
+            float ang = (float)rnd.NextDouble() * Mathf.PI * 2f;
+            float dist = 700f + (float)rnd.NextDouble() * 800f;
+            Vector3 q = m + new Vector3(Mathf.Sin(ang), 0f, Mathf.Cos(ang)) * dist;
+            q = new Vector3(Mathf.Round(q.x / celda) * celda, 0f, Mathf.Round(q.z / celda) * celda);
+            Vector3 l = OrigenFlotante.ALocal(q); l.y = 0f;
+            Vector3 d0 = l - desde; d0.y = 0f;
+            if (d0.magnitude < 450f) continue;   // que haya que navegar un poco
+            bool libre = true;
+            foreach (Isla i in Isla.Todas)
+            {
+                if (i == null) continue;
+                if (new Vector2(l.x - i.cx, l.z - i.cz).magnitude < i.orilla + 90f) { libre = false; break; }
+            }
+            if (libre) foreach (Pecio pe in Todos) if ((pe.pos - l).sqrMagnitude < 80f * 80f) { libre = false; break; }
+            if (!libre) continue;
+            sitio = l;
+            return true;
+        }
+        sitio = Vector3.zero;
+        return false;
     }
 
     // Al cargar la partida

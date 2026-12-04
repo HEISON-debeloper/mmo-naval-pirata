@@ -12,8 +12,8 @@ public class VentanaComercio : Ventana
 
     readonly Componentes.Pestanas pestanas;
     readonly VisualElement listaVender, listaComprar;
-    readonly Label oro, isla, tripEstado, tripNota;
-    readonly Button contratar, despedir;
+    readonly Label oro, isla, tripEstado, tripNota, rumorTexto;
+    readonly Button contratar, despedir, rumor;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -48,6 +48,7 @@ public class VentanaComercio : Ventana
         var pv = pestanas.Agregar("Vender", "balanza");
         var pc = pestanas.Agregar("Comprar", "moneda");
         var pt = pestanas.Agregar("Tripulación", "tripulacion");
+        var pr = pestanas.Agregar("Rumores", "pergamino");
         Contenido.Add(pestanas);
         var sv = Componentes.Lista(); pv.Add(sv);
         listaVender = Estilo.Columna(); sv.Add(listaVender);
@@ -81,6 +82,18 @@ public class VentanaComercio : Ventana
         bt.Add(contratar); bt.Add(despedir);
         ct.Add(bt);
 
+        // Rumores: por unas monedas, el mercader cuenta dónde se hundió un barco con su cofre intacto
+        var cr = Estilo.Columna(); cr.style.paddingTop = 8f; pr.Add(cr);
+        var rn = Estilo.Pequena("Los mercaderes oyen de todo. Por " + PrecioRumor + " de oro te cuentan dónde se hundió un barco con su cofre: queda marcado en tu carta. Bucea hasta el casco y abre el cofre con " + Teclas.Nombre(Accion.Usar) + ".");
+        rn.style.whiteSpace = WhiteSpace.Normal;
+        cr.Add(rn);
+        rumorTexto = Estilo.Etiqueta("", Estilo.TamTexto, Estilo.Texto, Estilo.FuenteMedia);
+        rumorTexto.style.whiteSpace = WhiteSpace.Normal; rumorTexto.style.marginTop = 10f;
+        cr.Add(rumorTexto);
+        rumor = Componentes.Boton("Pagar un rumor (" + PrecioRumor + " oro)", ComprarRumor, "moneda", Componentes.Variante.Primario, 36f);
+        rumor.style.marginTop = 12f; rumor.style.alignSelf = Align.FlexStart;
+        cr.Add(rumor);
+
         foreach (string t in Mercader.SeVende) Crear(t, true, listaVender);
         foreach (string t in Mercader.SeCompra) Crear(t, false, listaComprar);
     }
@@ -110,6 +123,58 @@ public class VentanaComercio : Ventana
         oro.text = o.ToString("N0");
         foreach (var a in articulos) Pintar(a, m, inv, o);
         PintarTripulacion();
+        PintarRumor(inv.Cantidad(Inventario.Oro));
+    }
+
+    // ---------- Rumores ----------
+    const int PrecioRumor = 30;
+    static readonly string[] NombresRumor = { "la Santa Clara", "el Halcón Negro", "la Dama de Plata", "el San Telmo", "la Gaviota", "el Viejo Tiburón",
+        "la Esperanza", "el Cuervo del Sur", "la Rosa de Cádiz", "el Lucero", "la Perla Gris", "el Galeón Real", "la Virgen del Mar", "el Corsario Manco" };
+
+    void PintarRumor(int oroTengo)
+    {
+        Pecios.Pecio pend = Pecios.PecioDeRumor;
+        Personaje yo = P;
+        if (pend != null && yo != null)
+        {
+            rumorTexto.text = "Ya te contaron del pecio de " + Estilo.Col(pend.nombre, Estilo.Oro) + ": " + Lugar(pend.pos - yo.transform.position) +
+                ". Vacía su cofre antes de pagar por otro rumor.";
+            rumor.SetEnabled(false);
+            return;
+        }
+        rumorTexto.text = "";
+        rumor.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumor);
+    }
+
+    // "a unos 900 m al noreste"
+    static string Lugar(Vector3 d)
+    {
+        d.y = 0f;
+        string[] rumbos = { "norte", "noreste", "este", "sureste", "sur", "suroeste", "oeste", "noroeste" };
+        float ang = Mathf.Repeat(Mathf.Atan2(d.x, d.z) * Mathf.Rad2Deg, 360f);
+        int i = Mathf.RoundToInt(ang / 45f) % 8;
+        return "a unos " + (Mathf.RoundToInt(d.magnitude / 50f) * 50) + " m al " + rumbos[i];
+    }
+
+    void ComprarRumor()
+    {
+        Mercader m = M; Inventario inv = Inv; Personaje yo = P;
+        if (m == null || inv == null || yo == null) return;
+        if (Pecios.PecioDeRumor != null) return;
+        if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRumor)
+        { Notificaciones.Alerta("Te falta oro: un rumor cuesta " + PrecioRumor); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
+        var rnd = new System.Random(m.semilla ^ System.Environment.TickCount);
+        if (!Pecios.SitioParaRumor(m.transform.position, rnd, out Vector3 sitio))
+        { Notificaciones.Info("El mercader no ha oído nada nuevo. Vuelve más tarde."); return; }
+        if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioRumor);
+        string nombre = NombresRumor[rnd.Next(NombresRumor.Length)];
+        float largo = 26f + (float)rnd.NextDouble() * 18f;   // barcos medianos a grandes: buen botín
+        Pecios.AgregarRumor(nombre, sitio, largo, (float)rnd.NextDouble() * 360f);
+        Navegacion nav = Navegacion.Instancia;
+        if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = "Pecio de " + nombre, pos = sitio });
+        Notificaciones.Mostrar("«Dicen que " + nombre + " se hundió " + Lugar(sitio - yo.transform.position) + ", con la bodega llena.» Quedó marcado en tu carta.",
+            Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
+        Actualizar();
     }
 
     void PintarTripulacion()
