@@ -6,6 +6,12 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.55.0 — Sextante  (2026-12-04)
+- Fabricación → Herramientas: nuevo «Sextante» (2 lingotes, 1 madera, 1 cuerda), se forja junto a un horno. Solo hace falta uno.
+- Con el sextante en la mochila, la carta (M) dice tu latitud y longitud arriba, en dorado (por ejemplo «15° 32' N · 69° 48' O»). Sin él dice que no sabes tu posición.
+- El mar está en el Caribe: el inicio queda en 15° N, 70° O, y cada minuto de arco es una milla (1852 m).
+- No pesa en la mochila y no se cae al morir, como el hacha y el pico.
+
 ## 0.54.0 — Rumores de altares  (2026-12-04)
 - Mercader, pestaña «Rumores»: nuevo botón «Rumor de altar». Por 40 de oro te dice en qué isla hay un altar maldito encendido (el más cercano, entre 500 m y 3 km) y lo marca en tu carta.
 - Sirve aunque esa isla aún no la hayas visto. Si ya te contaron de un altar, el siguiente rumor es de otro.

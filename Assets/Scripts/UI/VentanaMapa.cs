@@ -89,8 +89,8 @@ public class VentanaMapa : Ventana
     public override void Actualizar()
     {
         Navegacion nav = Navegacion.Instancia;
-        info.text = nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "";
         Personaje pj = Personaje.Instancia;
+        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj);
         string idCerca = nav != null && pj != null ? nav.IslaParaNombrar(pj.transform.position, out Navegacion.Conocida cc) : null;
         bool yaTiene = idCerca != null && nav.YaNombrada(idCerca);
         islaCerca.text = idCerca == null ? "Acércate a una isla descubierta para ponerle nombre (es para siempre)"
@@ -99,6 +99,27 @@ public class VentanaMapa : Ventana
         botonNombrar.SetEnabled(idCerca != null && !yaTiene);
         carta.MarkDirtyRepaint();
         Nombres();
+    }
+
+    // Con un sextante en la mochila, la carta dice tu latitud y longitud ("14° 32' N · 70° 05' O").
+    // El mar del juego está en el Caribe: el inicio queda en 15° N, 70° O, y un minuto de arco es una milla (1852 m).
+    static string Posicion(Personaje pj)
+    {
+        if (pj == null) return "";
+        Inventario inv = pj.GetComponent<Inventario>();
+        if (inv == null || !(inv.Tiene(Inventario.Sextante) || ModoCreativo.Activo)) return "   ·   Sin sextante no sabes tu posición";
+        Vector3 m = OrigenFlotante.AMundo(pj.transform.position);
+        float lat = Mathf.Clamp(15f + m.z / 111120f, -89f, 89f);
+        float lon = -70f + m.x / (111120f * Mathf.Cos(lat * Mathf.Deg2Rad));
+        lon = Mathf.Repeat(lon + 180f, 360f) - 180f;
+        return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
+    }
+
+    static string Grados(float g, string pos, string neg)
+    {
+        string lado = g >= 0f ? pos : neg;
+        int min = Mathf.FloorToInt(Mathf.Abs(g) * 60f);
+        return (min / 60) + "° " + (min % 60).ToString("00") + "' " + lado;
     }
 
     public override void CadaCuadro()

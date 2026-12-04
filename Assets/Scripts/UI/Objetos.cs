@@ -34,10 +34,12 @@ public static class Objetos
         Agregar(Inventario.Fruta, "Fruta", "Quita bastante hambre y un poco de sed.", Categoria.Comida, "fruta", fruta, "Arbustos frutales de la isla");
         Agregar(Inventario.Hacha, "Hacha", "Con ella se cortan árboles para sacar madera.", Categoria.Herramientas, "hacha", hierro, "Se fabrica con palos, piedra y cuerda");
         Agregar(Inventario.Pico, "Pico", "Con él se pican las vetas de hierro.", Categoria.Herramientas, "pico", hierro, "Se fabrica con palos, piedra y cuerda");
+        Agregar(Inventario.Sextante, "Sextante", "Instrumento de navegación. Con él la carta te dice tu latitud y longitud.", Categoria.Herramientas, "brujula", Estilo.Oro, "Se fabrica con lingotes, madera y cuerda junto a un horno");
         Agregar(Inventario.Canon, "Cañón", "Pieza de artillería. Se instala en una porta del barco.", Categoria.Armamento, "canon", new Color(0.45f, 0.45f, 0.48f), "Se forja con lingotes y madera");
         Agregar(Inventario.Oro, "Oro", "Monedas. Se ganan vendiendo al mercader y con el botín de otros barcos.", Categoria.Valor, "moneda", oro, "Mercaderes y botín");
         catalogo[Inventario.Hacha].apilable = false;
         catalogo[Inventario.Pico].apilable = false;
+        catalogo[Inventario.Sextante].apilable = false;
     }
 
     static void Agregar(string tipo, string nombre, string descripcion, Categoria cat, string icono, Color color, string origen)

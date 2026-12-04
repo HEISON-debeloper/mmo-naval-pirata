@@ -53,6 +53,7 @@ public static class Iconos
             case Inventario.Oro: return "moneda";
             case Inventario.Hacha: return "hacha";
             case Inventario.Pico: return "pico";
+            case Inventario.Sextante: return "brujula";
             default: return "caja";
         }
     }

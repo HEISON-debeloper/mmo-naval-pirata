@@ -22,6 +22,7 @@ public class Inventario : MonoBehaviour
     // Herramientas
     public const string Hacha = "Hacha";
     public const string Pico = "Pico";
+    public const string Sextante = "Sextante";   // instrumento: con él la carta dice dónde estás
 
     readonly Dictionary<string, int> cosas = new Dictionary<string, int>();
 
@@ -46,7 +47,7 @@ public class Inventario : MonoBehaviour
     // Caben 300 cosas (el oro y las herramientas no cuentan). Lo que no quepa se queda donde estaba:
     // en el árbol, en la caja de botín o en la bodega. En modo creativo no hay límite.
     public const int Capacidad = 300;
-    public static bool SinPeso(string tipo) => tipo == Oro || tipo == Hacha || tipo == Pico;
+    public static bool SinPeso(string tipo) => tipo == Oro || tipo == Hacha || tipo == Pico || tipo == Sextante;
     public int Carga { get { int n = 0; foreach (var kv in cosas) if (!SinPeso(kv.Key)) n += kv.Value; return n; } }
     public int Espacio => ModoCreativo.Activo ? 1000000 : Mathf.Max(0, Capacidad - Carga);
     public bool Llena => Espacio <= 0;
