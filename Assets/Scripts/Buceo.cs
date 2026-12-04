@@ -194,6 +194,14 @@ public class Buceo : MonoBehaviour
         if (pe.largo >= 24f && r.NextDouble() < 0.25 && inv.Recibir(Inventario.Canon, 1) > 0) extra += (extra == "" ? " y" : ",") + " un cañón";
         pe.saqueado = true;
         Pecios.Rearmar(pe);
+        // Pecio de un rumor: se quita la marca roja que puso el mercader (queda la cruz del pecio en la carta)
+        Navegacion nav = Navegacion.Instancia;
+        if (pe.rumor && nav != null)
+            for (int k = nav.Marcas.Count - 1; k >= 0; k--)
+            {
+                Vector3 d = nav.Marcas[k].pos - pe.pos; d.y = 0f;
+                if (nav.Marcas[k].nombre == "Pecio de " + pe.nombre && d.sqrMagnitude < 20f * 20f) { nav.Marcas.RemoveAt(k); break; }
+            }
         Notificaciones.Mostrar("Cofre de " + pe.nombre + ": " + oro + " de oro" + extra, Notificaciones.Tipo.Descubrimiento, 4.5f, "caja");
     }
 

@@ -18,6 +18,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [ ] Instrumentos de navegación: sextante/brújula en el inventario (que la brújula de arriba o la posición en la carta dependan de tenerlos).
 - [ ] Escorbuto: si pasas muchos días sin fruta, la tripulación enferma (menos moral y vida); se cura comiendo fruta o cocos.
 - [x] (0.53.0) Rumores: el mercader cuenta (por 30 de oro) dónde hay un pecio con cofre; queda marcado en la carta.
+- [x] (0.53.1) La marca roja del rumor seguía en la carta después de vaciar el cofre.
 - [ ] Rumores de altares: que el mercader también cuente dónde hay un altar cercano.
 
 ## Mejoras grandes (varias horas)

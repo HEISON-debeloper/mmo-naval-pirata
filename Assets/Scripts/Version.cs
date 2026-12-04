@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.53.0";
-    public const string Nombre = "Rumores de pecios";
+    public const string Numero = "0.53.1";
+    public const string Nombre = "Carta limpia tras el rumor";
     public static string Texto => "v" + Numero;
 }

@@ -6,6 +6,9 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.53.1 — Carta limpia tras el rumor  (2026-12-03)
+- Rumores: al vaciar el cofre del pecio que te contó el mercader, se quita su marca roja de la carta. Antes se quedaba para siempre aunque el cofre ya estuviera vacío. La cruz del pecio sigue en la carta.
+
 ## 0.53.0 — Rumores de pecios  (2026-12-03)
 - Mercader: nueva pestaña «Rumores». Por 30 de oro te cuenta dónde se hundió un barco con el cofre intacto («a unos 900 m al noreste»).
 - El pecio aparece en mar abierto, lejos de las islas, a entre 700 y 1500 m. Queda en tu carta con su nombre y se ve el palo roto asomando del agua.
