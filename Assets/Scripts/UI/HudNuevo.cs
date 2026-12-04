@@ -538,10 +538,14 @@ public class HudNuevo : MonoBehaviour
     }
 }
 
-// La brújula: una franja con letras y marcas que se desplaza con el rumbo de la cámara, y marcadores de islas, tu barco y enemigos.
+// La brújula: una franja con letras y marcas que se desplaza con el rumbo de la cámara, y marcadores de islas, tu barco,
+// enemigos y las marcas de tu carta (las tuyas y las de los rumores del mercader).
 public class Brujula : VisualElement
 {
-    const float Ancho = 440f, Alto = 36f, GradosVisibles = 180f, DistanciaIslas = 2500f;
+    const float Ancho = 440f, Alto = 36f, GradosVisibles = 180f, DistanciaIslas = 2500f, DistanciaMarcas = 3000f;
+    static readonly Color ColorMarca = new Color(1f, 0.5f, 0.38f);
+    // Texto bajo cada marca (" m · Pecio de ..."), armado una sola vez por nombre para no crear texto cada cuadro
+    readonly Dictionary<string, string> sufijoMarca = new Dictionary<string, string>();
     readonly VisualElement franja, aguja;
     readonly Label[] letras = new Label[8];
     readonly List<VisualElement> marcas = new List<VisualElement>();
@@ -626,6 +630,14 @@ public class Brujula : VisualElement
                 Marcador(n++, rumbo, RumboDe(v), kv.Value.mercado ? "moneda" : "isla", kv.Value.mercado ? Estilo.Oro : Estilo.Bien,
                     Mathf.RoundToInt(Mathf.Max(0f, v.magnitude - kv.Value.orilla)), kv.Value.mercado ? " m · mercado" : " m");
             }
+        if (nav != null)
+            foreach (Navegacion.Marca mc in nav.Marcas)
+            {
+                if (mc == null) continue;
+                Vector3 v = Plano(mc.pos - p.transform.position);
+                if (v.magnitude > DistanciaMarcas) continue;
+                Marcador(n++, rumbo, RumboDe(v), "marcador", ColorMarca, Mathf.RoundToInt(v.magnitude), SufijoMarca(mc.nombre));
+            }
         if (p.barco != null && p.BarcoActual != p.barco)
         {
             Vector3 v = Plano(p.barco.transform.position - p.transform.position);
@@ -639,6 +651,18 @@ public class Brujula : VisualElement
             Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), " m");
         }
         for (int i = n; i < marcadores.Count; i++) { Ver(marcadores[i].icono, false); Ver(marcadores[i].dist, false); }
+    }
+
+    string SufijoMarca(string nombre)
+    {
+        if (string.IsNullOrEmpty(nombre)) return " m";
+        if (!sufijoMarca.TryGetValue(nombre, out string t))
+        {
+            if (sufijoMarca.Count > 200) sufijoMarca.Clear();   // nombres viejos de marcas borradas
+            t = " m · " + (nombre.Length > 22 ? nombre.Substring(0, 21) + "…" : nombre);
+            sufijoMarca[nombre] = t;
+        }
+        return t;
     }
 
     int gradosAntes = -1;

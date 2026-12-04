@@ -16,6 +16,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.52.0) Catalejo: mantener Ctrl (o el botón del celular) mira con zoom desde los ojos del pirata.
 - [x] (0.52.1) Catalejo en el celular: arrastrar el mismo dedo que mantiene el botón no movía la mirada.
 - [x] (0.55.0) Sextante: se forja junto al horno; con él la carta muestra latitud y longitud.
+- [x] (0.57.0) Las marcas de la carta (propias y de rumores) salen en la brújula con distancia.
 - [ ] Más instrumentos: reloj de bitácora o cuadrante (por ejemplo, que el sextante también dé la hora exacta o el rumbo en grados).
 - [x] (0.56.0) Escorbuto: 3 días sin fruta y la tripulación enferma (menos moral y rendimiento); se cura con fruta (los cocos no curan).
 - [x] (0.53.0) Rumores: el mercader cuenta (por 30 de oro) dónde hay un pecio con cofre; queda marcado en la carta.

@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.57.0 — Marcas en la brújula  (2026-12-04)
+- Brújula: las marcas de tu carta (las que pones tú y las de los rumores del mercader: pecios y altares) salen arriba en la brújula, en rojo claro, si están a menos de 3 km.
+- Al mirar hacia una, dice a cuántos metros está y su nombre («850 m · Pecio de …»). Ya no hace falta abrir la carta a cada rato para seguir un rumor.
+
 ## 0.56.0 — Escorbuto  (2026-12-04)
 - Tripulación: los cocos llenan pero no curan. Si pasan 3 días del juego sin comer fruta, les da escorbuto.
 - Con escorbuto la moral baja en cada comida y rinden menos (recargan y pelean peor, empujan menos las velas). En el panel del barco y en el mercado se ve «escorbuto».
