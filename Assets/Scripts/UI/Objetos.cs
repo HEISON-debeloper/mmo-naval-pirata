@@ -37,6 +37,7 @@ public static class Objetos
         Agregar(Inventario.Sextante, "Sextante", "Instrumento de navegación. Con él la carta te dice tu latitud y longitud.", Categoria.Herramientas, "brujula", Estilo.Oro, "Se fabrica con lingotes, madera y cuerda junto a un horno");
         Agregar(Inventario.Barometro, "Barómetro", "Instrumento de navegación. Te avisa un minuto antes de que llegue una tormenta.", Categoria.Herramientas, "rayo", Estilo.Oro, "Se fabrica con lingotes, madera y la cáscara de un coco junto a un horno");
         Agregar(Inventario.Cuadrante, "Cuadrante", "Instrumento de navegación sencillo. Con él la carta te dice tu latitud, pero no la longitud.", Categoria.Herramientas, "brujula", Estilo.Oro, "Se fabrica con madera, cuerda y piedra, en cualquier parte");
+        Agregar(Inventario.Corredera, "Corredera", "Cuerda con nudos y una tablilla. Con ella la carta te dice cuántas millas llevas en esta travesía.", Categoria.Herramientas, "cuerda", Estilo.Oro, "Se fabrica con madera y cuerda, en cualquier parte");
         Agregar(Inventario.Canon, "Cañón", "Pieza de artillería. Se instala en una porta del barco.", Categoria.Armamento, "canon", new Color(0.45f, 0.45f, 0.48f), "Se forja con lingotes y madera");
         Agregar(Inventario.Oro, "Oro", "Monedas. Se ganan vendiendo al mercader y con el botín de otros barcos.", Categoria.Valor, "moneda", oro, "Mercaderes y botín");
         catalogo[Inventario.Hacha].apilable = false;
@@ -44,6 +45,7 @@ public static class Objetos
         catalogo[Inventario.Sextante].apilable = false;
         catalogo[Inventario.Barometro].apilable = false;
         catalogo[Inventario.Cuadrante].apilable = false;
+        catalogo[Inventario.Corredera].apilable = false;
     }
 
     static void Agregar(string tipo, string nombre, string descripcion, Categoria cat, string icono, Color color, string origen)

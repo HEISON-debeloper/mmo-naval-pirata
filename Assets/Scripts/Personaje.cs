@@ -146,7 +146,7 @@ public class Personaje : MonoBehaviour
         var lista = new System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, int>>(inv.Todo);
         foreach (var kv in lista)
         {
-            if (kv.Key == Inventario.Hacha || kv.Key == Inventario.Pico || kv.Key == Inventario.Sextante || kv.Key == Inventario.Barometro || kv.Key == Inventario.Cuadrante) continue;
+            if (kv.Key == Inventario.Hacha || kv.Key == Inventario.Pico || kv.Key == Inventario.Sextante || kv.Key == Inventario.Barometro || kv.Key == Inventario.Cuadrante || kv.Key == Inventario.Corredera) continue;
             int n = kv.Value / 2;
             if (n > 0 && inv.Quitar(kv.Key, n)) caidas[kv.Key] = n;
         }

@@ -90,7 +90,7 @@ public class VentanaMapa : Ventana
     {
         Navegacion nav = Navegacion.Instancia;
         Personaje pj = Personaje.Instancia;
-        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj) + Barometro(pj);
+        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj) + Corredera(pj) + Barometro(pj);
         string idCerca = nav != null && pj != null ? nav.IslaParaNombrar(pj.transform.position, out Navegacion.Conocida cc) : null;
         bool yaTiene = idCerca != null && nav.YaNombrada(idCerca);
         islaCerca.text = idCerca == null ? "Acércate a una isla descubierta para ponerle nombre (es para siempre)"
@@ -124,6 +124,17 @@ public class VentanaMapa : Ventana
         float lon = -70f + m.x / (111120f * Mathf.Cos(lat * Mathf.Deg2Rad));
         lon = Mathf.Repeat(lon + 180f, 360f) - 180f;
         return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
+    }
+
+    // Con una corredera en la mochila y a bordo, la carta dice cuántas millas lleva la travesía ("Corredera: 3,4 millas").
+    // Cuenta desde que subiste al barco; al bajar vuelve a cero. Una milla son 1852 m.
+    static string Corredera(Personaje pj)
+    {
+        if (pj == null || pj.BarcoActual == null || Navegacion.Instancia == null) return "";
+        Inventario inv = pj.GetComponent<Inventario>();
+        if (inv == null || !(inv.Tiene(Inventario.Corredera) || ModoCreativo.Activo)) return "";
+        float millas = Navegacion.Instancia.TravesiaMetros / 1852f;
+        return "   ·   " + Estilo.Col("Corredera: " + millas.ToString("0.0") + " millas", Estilo.Oro);
     }
 
     // Con un barómetro en la mochila, la carta dice si el tiempo de tu zona va a mejorar o empeorar

@@ -56,6 +56,7 @@ public static class Iconos
             case Inventario.Sextante: return "brujula";
             case Inventario.Barometro: return "rayo";
             case Inventario.Cuadrante: return "brujula";
+            case Inventario.Corredera: return "cuerda";
             default: return "caja";
         }
     }

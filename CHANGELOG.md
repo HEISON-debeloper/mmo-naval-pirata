@@ -6,6 +6,12 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.61.0 — Corredera  (2026-12-05)
+- Fabricación → Herramientas: nueva «Corredera» (2 madera, 2 cuerda). No necesita horno. Solo hace falta una.
+- Con la corredera en la mochila y a bordo, la carta (M) dice cuántas millas llevas en esta travesía (por ejemplo «Corredera: 3.4 millas»).
+- Cuenta desde que subes al barco; al bajar, morir o reaparecer vuelve a cero. Al abrir el juego también empieza en cero.
+- No pesa en la mochila y no se cae al morir.
+
 ## 0.60.0 — Cuadrante  (2026-12-05)
 - Fabricación → Herramientas: nuevo «Cuadrante» (3 madera, 1 cuerda, 1 piedra). No necesita horno: se arma en cualquier parte. Solo hace falta uno.
 - Con el cuadrante en la mochila, la carta (M) dice tu latitud aproximada (por ejemplo «15° 30' N (aprox.) · longitud desconocida»).
