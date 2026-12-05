@@ -24,7 +24,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.59.1) Guardar la estela con la partida.
 - [x] (0.60.0) Cuadrante: instrumento barato de madera (sin horno); la carta da la latitud aproximada.
 - [x] (0.61.0) Corredera: la carta dice las millas de la travesía actual (desde que subiste al barco).
-- [ ] Guardar las millas de la corredera con la partida (hoy empiezan en cero al abrir el juego).
+- [x] (0.61.1) Guardar las millas de la corredera con la partida (hoy empiezan en cero al abrir el juego).
 - [x] (0.56.0) Escorbuto: 3 días sin fruta y la tripulación enferma (menos moral y rendimiento); se cura con fruta (los cocos no curan).
 - [x] (0.53.0) Rumores: el mercader cuenta (por 30 de oro) dónde hay un pecio con cofre; queda marcado en la carta.
 - [x] (0.53.1) La marca roja del rumor seguía en la carta después de vaciar el cofre.

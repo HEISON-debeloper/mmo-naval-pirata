@@ -25,8 +25,9 @@ public class Navegacion : MonoBehaviour
     public const int MaxEstela = 400;
 
     // Travesía: metros navegados desde que subiste al barco (o desde el último salto). La corredera lo muestra en la carta.
-    // No se guarda: al abrir el juego empieza en cero.
+    // Se guarda con la partida (si ibas a bordo) y Guardado la devuelve con FijarTravesia.
     public float TravesiaMetros { get; private set; }
+    public void FijarTravesia(float metros) => TravesiaMetros = float.IsFinite(metros) ? Mathf.Max(0f, metros) : 0f;
 
     const float DistanciaDescubrir = 160f;   // metros desde la orilla
     const float AnchoBrujula = 440f;

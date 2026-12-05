@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.61.1 — Corredera guardada  (2026-12-05)
+- Corredera: las millas de la travesía ahora se guardan con la partida. Si sales del juego navegando, al volver siguen contando desde donde iban.
+- Si guardaste en tierra, la cuenta empieza en cero como antes.
+
 ## 0.61.0 — Corredera  (2026-12-05)
 - Fabricación → Herramientas: nueva «Corredera» (2 madera, 2 cuerda). No necesita horno. Solo hace falta una.
 - Con la corredera en la mochila y a bordo, la carta (M) dice cuántas millas llevas en esta travesía (por ejemplo «Corredera: 3.4 millas»).

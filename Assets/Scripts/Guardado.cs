@@ -38,6 +38,7 @@ public class Guardado : MonoBehaviour
         public int marineros;              // tu tripulación
         public float moral = -1f;          // -1 = partidas viejas
         public float sinFruta;             // horas de la tripulación sin fruta (escorbuto)
+        public float travesia;             // metros de la travesía actual (corredera); 0 si no ibas a bordo
         public List<Cosa> inventario = new List<Cosa>();
 
         public bool tieneBarco;
@@ -207,6 +208,7 @@ public class Guardado : MonoBehaviour
         if (nav != null)
             foreach (var kv in nav.Descubiertas)
                 d.islas.Add(new IslaConocida { id = kv.Key, nombre = kv.Value.nombre, centro = OrigenFlotante.AMundo(kv.Value.centro), orilla = kv.Value.orilla, mercado = kv.Value.mercado, propio = kv.Value.propio });
+        if (nav != null) d.travesia = d.aBordo ? nav.TravesiaMetros : 0f;
         if (nav != null) foreach (var m in nav.Marcas) d.marcas.Add(new Navegacion.Marca { nombre = m.nombre, pos = OrigenFlotante.AMundo(m.pos), icono = m.icono });
         // La estela guarda los cortes con y = 1 (NaN no se puede escribir en el archivo)
         if (nav != null)
@@ -312,6 +314,7 @@ public class Guardado : MonoBehaviour
         d.islas.RemoveAll(i => i == null || string.IsNullOrEmpty(i.id));
         foreach (var i in d.islas) { i.centro = Finito(i.centro); i.orilla = Num(i.orilla, 30f); }
         if (d.marcas != null) { d.marcas.RemoveAll(m => m == null); foreach (var m in d.marcas) m.pos = Finito(m.pos); }
+        d.travesia = Mathf.Clamp(Num(d.travesia, 0f), 0f, 1e8f);
         if (d.estela == null) d.estela = new List<Vector3>();
         d.estela.RemoveAll(e => !float.IsFinite(e.x) || !float.IsFinite(e.y) || !float.IsFinite(e.z));
         if (d.estela.Count > Navegacion.MaxEstela) d.estela.RemoveRange(0, d.estela.Count - Navegacion.MaxEstela);
@@ -410,7 +413,11 @@ public class Guardado : MonoBehaviour
         CajaBotin.Restaurar(d.cajas, p.materialMadera);
         // La tripulación va después del barco: con el balandro de la escena todavía puesto, no cabían todos
         Tripulacion.Mia?.Fijar(d.marineros, d.moral, d.sinFruta);
-        if (d.tieneBarco && d.aBordo) p.IrAlTimonPropio();
+        if (d.tieneBarco && d.aBordo)
+        {
+            // Las millas de la corredera se ponen ya al timón: mientras el pirata esperaba fuera del barco se reiniciaron
+            if (p.IrAlTimonPropio() && nav != null) nav.FijarTravesia(d.travesia);
+        }
         else p.Teletransportar(OrigenFlotante.ALocal(d.posJugador) + Vector3.up * 0.3f);
         p.Avisar("Partida cargada");
     }
