@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.63.0 — Espantar tiburones  (2026-12-05)
+- Buceo: si el tiburón está cerca (unos 3 m), un clic o el botón de espada le da un golpe en el hocico. Se aparta y tarda en volver.
+- Si tienes poca vida (menos de un tercio), el tiburón huele la sangre: llega antes, cierra el círculo más rápido y embiste antes. Avisa «Huele tu sangre…».
+
 ## 0.62.0 — Tiburones  (2026-12-05)
 - Buceo: si pasas un rato bajo el agua en aguas hondas (lejos del fondo), puede llegar un tiburón. Avisa «Una sombra da vueltas a tu alrededor…».
 - Primero da vueltas, cada vez más cerca, y luego embiste. Si te alcanza, muerde (quita casi una quinta parte de la vida) y se aleja antes de volver.

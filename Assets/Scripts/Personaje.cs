@@ -241,6 +241,10 @@ public class Personaje : MonoBehaviour
             if (EnemigoCerca()) Atacar();
             else Golpear();
         }
+        // Buceando: el mismo clic (o botón de espada) da un golpe en el hocico al tiburón si está cerca
+        if (atacar && Buceando && tEspada <= 0f && !Fabricacion.Abierto && CamaraBarco.CursorCapturado
+            && Tiburones.I != null && Tiburones.I.Espantar(transform.position))
+            tEspada = 0.8f;
         // F: recoger con la mano lo que esté cerca (fibra, ramas, piedras, frutas, cocos)
         bool recogio = false;
         if (usar && estado == Estado.Libre && !Nadando && !Fabricacion.Abierto)

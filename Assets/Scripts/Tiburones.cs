@@ -3,6 +3,8 @@ using UnityEngine;
 // Tiburones: si buceas en aguas hondas (lejos del fondo), al rato puede llegar un tiburón.
 // Primero da vueltas a tu alrededor, cada vez más cerca; luego embiste. Si te alcanza, muerde (te quita vida)
 // y se aleja un rato antes de volver. Si sales del agua, se va.
+// Se puede espantar con un golpe en el hocico (clic o botón de espada cuando está cerca), y si tienes poca vida
+// huele la sangre: llega antes y se acerca más rápido.
 // Es uno solo y muy barato (una malla simple), así que existe en todos los perfiles gráficos, Android incluido.
 public class Tiburones : MonoBehaviour
 {
@@ -17,6 +19,8 @@ public class Tiburones : MonoBehaviour
     const float RadioFinal = 7f;        // y va cerrando el círculo
     const float Mordida = 18f;          // vida que quita cada mordida (el pirata tiene 100)
     const float TiempoFuera = 4f;       // segundos fuera del agua antes de que se vaya
+    const float AlcanceGolpe = 3.2f;    // a esta distancia del pecho se le puede dar un golpe
+    const float VidaSangre = 0.35f;     // con menos de esta parte de la vida, huele la sangre
 
     enum Fase { Rondar, Embestir, Alejarse }
 
@@ -54,13 +58,29 @@ public class Tiburones : MonoBehaviour
         {
             // Cada pocos segundos se mira si llega uno: solo en aguas hondas y tras un rato abajo
             tChequeo -= dt;
-            if (tAbajo < EsperaMinima || tChequeo > 0f) return;
+            bool sangre = Sangra(p);
+            if (tAbajo < (sangre ? EsperaMinima * 0.4f : EsperaMinima) || tChequeo > 0f) return;
             tChequeo = 3f;
-            if (Random.value > 0.35f || !AguaHonda(yo)) return;
-            Aparecer(yo);
+            if (Random.value > (sangre ? 0.7f : 0.35f) || !AguaHonda(yo)) return;
+            Aparecer(yo, sangre);
             return;
         }
         Mover(p, yo, dt);
+    }
+
+    static bool Sangra(Personaje p) => p.Vida < p.vidaMaxima * VidaSangre;
+
+    // Golpe en el hocico: si el tiburón está cerca, se espanta y tarda en volver. Devuelve si le dio.
+    public bool Espantar(Vector3 yo)
+    {
+        if (tiburon == null || fase == Fase.Alejarse) return false;
+        Vector3 pecho = yo + Vector3.up * 0.8f;
+        if ((tiburon.position - pecho).sqrMagnitude > AlcanceGolpe * AlcanceGolpe) return false;
+        fase = Fase.Alejarse;
+        tFase = Random.Range(8f, 11f);
+        SonidosMundo.Uno("espada_golpe", tiburon.position, 0.7f, 0.8f, 15f, 0.05f);
+        Notificaciones.Mostrar("Le das en el hocico: el tiburón se aparta", Notificaciones.Tipo.Info, 2f);
+        return true;
     }
 
     // Aguas hondas: debajo del pirata no hay fondo (ni pecio, ni roca) en varios metros
@@ -69,7 +89,7 @@ public class Tiburones : MonoBehaviour
         return !Physics.Raycast(yo, Vector3.down, FondoHondo, ~0, QueryTriggerInteraction.Ignore);
     }
 
-    void Aparecer(Vector3 yo)
+    void Aparecer(Vector3 yo, bool sangre)
     {
         if (malla == null) malla = MallaTiburon();
         if (material == null)
@@ -91,8 +111,8 @@ public class Tiburones : MonoBehaviour
         tiburon.position = PuntoCirculo(yo);
         antes = tiburon.position;
         fase = Fase.Rondar;
-        tFase = Random.Range(10f, 16f);
-        Notificaciones.Mostrar("Una sombra da vueltas a tu alrededor…", Notificaciones.Tipo.Alerta, 2.5f, "alerta");
+        tFase = sangre ? Random.Range(5f, 8f) : Random.Range(10f, 16f);
+        Notificaciones.Mostrar(sangre ? "Huele tu sangre: una sombra se acerca rápido…" : "Una sombra da vueltas a tu alrededor…", Notificaciones.Tipo.Alerta, 2.5f, "alerta");
     }
 
     void Quitar()
@@ -120,7 +140,10 @@ public class Tiburones : MonoBehaviour
         switch (fase)
         {
             case Fase.Rondar:
-                radio = Mathf.MoveTowards(radio, RadioFinal, dt * 1.2f);
+                // Con poca vida huele la sangre: cierra el círculo el doble de rápido y embiste antes
+                bool sangre = Sangra(p);
+                if (sangre) tFase -= dt;
+                radio = Mathf.MoveTowards(radio, RadioFinal, dt * (sangre ? 2.4f : 1.2f));
                 angulo += sentido * dt * 3.2f / Mathf.Max(radio, 1f);   // unos 3 m/s alrededor
                 destino = PuntoCirculo(yo);
                 vel = 5f;
