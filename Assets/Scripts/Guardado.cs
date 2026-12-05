@@ -53,6 +53,7 @@ public class Guardado : MonoBehaviour
         public List<HornoGuardado> hornos = new List<HornoGuardado>();
         public List<IslaConocida> islas = new List<IslaConocida>();
         public List<Navegacion.Marca> marcas = new List<Navegacion.Marca>();   // marcas puestas en la carta
+        public List<Vector3> estela = new List<Vector3>();   // ruta del barco en la carta (x, z del mundo; y = 1 es un corte)
         public List<Vector2Int> celdasLimpias = new List<Vector2Int>();
         public List<Pecios.Pecio> pecios = new List<Pecios.Pecio>();         // barcos hundidos que quedan en el mar
         public Apariencia.Datos apariencia;   // tu pirata (camisa, maquillaje, falda…)
@@ -207,6 +208,10 @@ public class Guardado : MonoBehaviour
             foreach (var kv in nav.Descubiertas)
                 d.islas.Add(new IslaConocida { id = kv.Key, nombre = kv.Value.nombre, centro = OrigenFlotante.AMundo(kv.Value.centro), orilla = kv.Value.orilla, mercado = kv.Value.mercado, propio = kv.Value.propio });
         if (nav != null) foreach (var m in nav.Marcas) d.marcas.Add(new Navegacion.Marca { nombre = m.nombre, pos = OrigenFlotante.AMundo(m.pos), icono = m.icono });
+        // La estela guarda los cortes con y = 1 (NaN no se puede escribir en el archivo)
+        if (nav != null)
+            foreach (Vector3 e in nav.Estela)
+                d.estela.Add(float.IsNaN(e.y) ? new Vector3(0f, 1f, 0f) : OrigenFlotante.AMundo(new Vector3(e.x, 0f, e.z)));
         d.celdasLimpias.AddRange(MundoInfinito.Limpias);
         foreach (var pe in Pecios.Todos) d.pecios.Add(new Pecios.Pecio { nombre = pe.nombre, pos = OrigenFlotante.AMundo(pe.pos), largo = pe.largo, rumbo = pe.rumbo, dia = pe.dia, saqueado = pe.saqueado, rumor = pe.rumor });
         d.cajas = CajaBotin.ParaGuardar();
@@ -307,6 +312,9 @@ public class Guardado : MonoBehaviour
         d.islas.RemoveAll(i => i == null || string.IsNullOrEmpty(i.id));
         foreach (var i in d.islas) { i.centro = Finito(i.centro); i.orilla = Num(i.orilla, 30f); }
         if (d.marcas != null) { d.marcas.RemoveAll(m => m == null); foreach (var m in d.marcas) m.pos = Finito(m.pos); }
+        if (d.estela == null) d.estela = new List<Vector3>();
+        d.estela.RemoveAll(e => !float.IsFinite(e.x) || !float.IsFinite(e.y) || !float.IsFinite(e.z));
+        if (d.estela.Count > Navegacion.MaxEstela) d.estela.RemoveRange(0, d.estela.Count - Navegacion.MaxEstela);
         if (d.hornos == null) d.hornos = new List<HornoGuardado>();
         d.hornos.RemoveAll(h => h == null);
         foreach (var h in d.hornos) h.pos = Finito(h.pos);
@@ -349,6 +357,12 @@ public class Guardado : MonoBehaviour
             foreach (IslaConocida i in d.islas)
                 nav.Recordar(i.id, new Navegacion.Conocida { nombre = i.nombre, centro = OrigenFlotante.ALocal(i.centro), orilla = i.orilla, mercado = i.mercado, propio = i.propio });
         if (nav != null && d.marcas != null) { nav.Marcas.Clear(); foreach (var m in d.marcas) { m.pos = OrigenFlotante.ALocal(m.pos); nav.Marcas.Add(m); } }
+        if (nav != null && d.estela.Count > 0)
+        {
+            nav.Estela.Clear();
+            foreach (Vector3 e in d.estela)
+                nav.Estela.Add(e.y > 0.5f ? new Vector3(0f, float.NaN, 0f) : OrigenFlotante.ALocal(Finito(new Vector3(e.x, 0f, e.z))));
+        }
         Inventario inv = p.GetComponent<Inventario>();
         if (inv != null) foreach (Cosa c in d.inventario) inv.Fijar(c.tipo, c.n);
         p.FijarVida(d.vida);

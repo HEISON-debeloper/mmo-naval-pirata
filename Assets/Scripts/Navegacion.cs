@@ -22,7 +22,7 @@ public class Navegacion : MonoBehaviour
     // Un punto con y = NaN corta la línea (saltos: morir, reaparecer, bajar del barco).
     public readonly List<Vector3> Estela = new List<Vector3>();
     const float PasoEstela = 30f;
-    const int MaxEstela = 400;
+    public const int MaxEstela = 400;
 
     const float DistanciaDescubrir = 160f;   // metros desde la orilla
     const float AnchoBrujula = 440f;

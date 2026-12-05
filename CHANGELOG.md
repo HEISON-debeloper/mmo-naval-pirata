@@ -6,6 +6,9 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.59.1 — Estela guardada  (2026-12-04)
+- Carta (M): la ruta que hizo tu barco ahora se guarda con la partida. Al volver a abrir el juego sigue ahí y continúa desde donde quedó.
+
 ## 0.59.0 — Estela en la carta  (2026-12-04)
 - Carta (M): ahora se dibuja a tinta fina la ruta que ha hecho tu barco (los últimos 12 km más o menos), hasta donde estás.
 - Sirve para volver por donde viniste o ver qué zonas ya recorriste. Al bajar del barco o reaparecer, el trazo se corta.
