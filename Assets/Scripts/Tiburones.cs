@@ -180,9 +180,19 @@ public class Tiburones : MonoBehaviour
         }
         // No atraviesa el fondo ni las islas: nada por encima del suelo y, si al rondar topa con una isla, da la vuelta
         float agua = Olas.Altura(destino) - 1.2f;
-        if (fase != Fase.Embestir)
+        tSuelo -= dt;
+        if (fase == Fase.Embestir)
         {
-            tSuelo -= dt;
+            // Al embestir mira el fondo un poco por delante: si hay roca más alta que tú en medio, desiste
+            // (se aleja y vuelve a rondar) en vez de atravesarla; si no, pasa por encima del fondo
+            Vector3 hacia = destino - c;
+            Vector3 frente = hacia.sqrMagnitude > 4f ? c + hacia.normalized * 2f : destino;
+            if (tSuelo <= 0f) { tSuelo = 0.25f; sueloY = Suelo(frente, p.transform); }
+            if (sueloY > destino.y + 0.7f) { Alejarse(); tSuelo = 0f; }
+            else destino.y = Mathf.Max(destino.y, sueloY + 0.6f);
+        }
+        else
+        {
             if (tSuelo <= 0f) { tSuelo = 0.25f; sueloY = Suelo(destino, p.transform); }
             tGiro -= dt;
             if (sueloY + 0.8f > agua && tGiro <= 0f)

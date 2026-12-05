@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.63.2 — Tiburón no atraviesa rocas al embestir  (2026-12-05)
+- Buceo: cuando el tiburón se lanza a morder ya no atraviesa el fondo ni las rocas de las islas: pasa por encima.
+- Si entre él y tú hay una roca más alta que tú, desiste, se aleja y vuelve a dar vueltas. Esconderse junto a una isla ahora sirve.
+
 ## 0.63.1 — Tiburones no atraviesan islas  (2026-12-05)
 - Buceo: el tiburón ya no atraviesa el fondo, las rocas ni los pecios: nada siempre por encima del suelo.
 - Si al dar vueltas topa con una isla, cambia de sentido en vez de meterse dentro de la roca.
