@@ -6,6 +6,12 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.62.0 — Tiburones  (2026-12-05)
+- Buceo: si pasas un rato bajo el agua en aguas hondas (lejos del fondo), puede llegar un tiburón. Avisa «Una sombra da vueltas a tu alrededor…».
+- Primero da vueltas, cada vez más cerca, y luego embiste. Si te alcanza, muerde (quita casi una quinta parte de la vida) y se aleja antes de volver.
+- Cerca del fondo o junto a un pecio no aparecen. Si sales del agua, se va.
+- Funciona en todos los perfiles gráficos.
+
 ## 0.61.1 — Corredera guardada  (2026-12-05)
 - Corredera: las millas de la travesía ahora se guardan con la partida. Si sales del juego navegando, al volver siguen contando desde donde iban.
 - Si guardaste en tierra, la cuenta empieza en cero como antes.

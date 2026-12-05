@@ -1,0 +1,222 @@
+using UnityEngine;
+
+// Tiburones: si buceas en aguas hondas (lejos del fondo), al rato puede llegar un tiburón.
+// Primero da vueltas a tu alrededor, cada vez más cerca; luego embiste. Si te alcanza, muerde (te quita vida)
+// y se aleja un rato antes de volver. Si sales del agua, se va.
+// Es uno solo y muy barato (una malla simple), así que existe en todos los perfiles gráficos, Android incluido.
+public class Tiburones : MonoBehaviour
+{
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    internal static void Crear() { if (I == null) new GameObject("Tiburones").AddComponent<Tiburones>(); }
+
+    public static Tiburones I { get; private set; }
+
+    const float EsperaMinima = 10f;     // segundos bajo el agua antes de que pueda aparecer
+    const float FondoHondo = 14f;       // si el fondo está más cerca que esto bajo tus pies, no vienen
+    const float RadioInicial = 22f;     // aparece lejos, entre la bruma
+    const float RadioFinal = 7f;        // y va cerrando el círculo
+    const float Mordida = 18f;          // vida que quita cada mordida (el pirata tiene 100)
+    const float TiempoFuera = 4f;       // segundos fuera del agua antes de que se vaya
+
+    enum Fase { Rondar, Embestir, Alejarse }
+
+    Transform tiburon;
+    Fase fase;
+    float angulo, radio, tFase, tAbajo, tFuera, tChequeo, sentido = 1f;
+    Vector3 antes;
+    static Mesh malla;
+    static Material material;
+
+    void Awake() { I = this; OrigenFlotante.AlMover += Correr; }
+    void OnDestroy() { if (I == this) I = null; OrigenFlotante.AlMover -= Correr; Quitar(); }
+    // El tiburón se corre solo (es del mundo); su última posición hay que correrla a mano para que no gire de golpe
+    void Correr(Vector3 c) { antes -= c; }
+
+    public bool Activo => tiburon != null;
+
+    void Update()
+    {
+        Personaje p = Personaje.Instancia;
+        float dt = Time.deltaTime;
+        bool abajo = p != null && p.Buceando && p.transform.position.y + 1.5f < Olas.Altura(p.transform.position);
+        if (!abajo)
+        {
+            tAbajo = 0f;
+            tFuera += dt;
+            if (tFuera > TiempoFuera && tiburon != null) Quitar();
+            return;
+        }
+        tFuera = 0f;
+        tAbajo += dt;
+        Vector3 yo = p.transform.position;
+
+        if (tiburon == null)
+        {
+            // Cada pocos segundos se mira si llega uno: solo en aguas hondas y tras un rato abajo
+            tChequeo -= dt;
+            if (tAbajo < EsperaMinima || tChequeo > 0f) return;
+            tChequeo = 3f;
+            if (Random.value > 0.35f || !AguaHonda(yo)) return;
+            Aparecer(yo);
+            return;
+        }
+        Mover(p, yo, dt);
+    }
+
+    // Aguas hondas: debajo del pirata no hay fondo (ni pecio, ni roca) en varios metros
+    static bool AguaHonda(Vector3 yo)
+    {
+        return !Physics.Raycast(yo, Vector3.down, FondoHondo, ~0, QueryTriggerInteraction.Ignore);
+    }
+
+    void Aparecer(Vector3 yo)
+    {
+        if (malla == null) malla = MallaTiburon();
+        if (material == null)
+        {
+            material = new Material(Shader.Find("Universal Render Pipeline/Lit")) { name = "Tiburón", color = new Color(0.36f, 0.42f, 0.48f) };
+            if (material.HasProperty("_Smoothness")) material.SetFloat("_Smoothness", 0.45f);
+        }
+        var g = new GameObject("Tiburón");
+        g.transform.SetParent(transform, false);
+        g.AddComponent<MeshFilter>().sharedMesh = malla;
+        var r = g.AddComponent<MeshRenderer>();
+        r.sharedMaterial = material;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        tiburon = g.transform;
+        angulo = Random.Range(0f, Mathf.PI * 2f);
+        sentido = Random.value < 0.5f ? 1f : -1f;
+        radio = RadioInicial;
+        tiburon.position = PuntoCirculo(yo);
+        antes = tiburon.position;
+        fase = Fase.Rondar;
+        tFase = Random.Range(10f, 16f);
+        Notificaciones.Mostrar("Una sombra da vueltas a tu alrededor…", Notificaciones.Tipo.Alerta, 2.5f, "alerta");
+    }
+
+    void Quitar()
+    {
+        if (tiburon != null) Destroy(tiburon.gameObject);
+        tiburon = null;
+    }
+
+    Vector3 PuntoCirculo(Vector3 yo)
+    {
+        Vector3 q = yo + new Vector3(Mathf.Cos(angulo) * radio, Mathf.Sin(angulo * 0.5f) * 1.5f, Mathf.Sin(angulo) * radio);
+        q.y = Mathf.Min(q.y, Olas.Altura(q) - 1.5f);   // nunca se sale del agua
+        return q;
+    }
+
+    void Mover(Personaje p, Vector3 yo, float dt)
+    {
+        Vector3 c = tiburon.position;
+        // Si te alejaste mucho (por ejemplo te fuiste nadando rápido), vuelve a empezar la ronda desde la bruma
+        if ((c - yo).sqrMagnitude > 60f * 60f) { radio = RadioInicial; fase = Fase.Rondar; tFase = 8f; tiburon.position = PuntoCirculo(yo); antes = tiburon.position; return; }
+
+        tFase -= dt;
+        Vector3 destino;
+        float vel;
+        switch (fase)
+        {
+            case Fase.Rondar:
+                radio = Mathf.MoveTowards(radio, RadioFinal, dt * 1.2f);
+                angulo += sentido * dt * 3.2f / Mathf.Max(radio, 1f);   // unos 3 m/s alrededor
+                destino = PuntoCirculo(yo);
+                vel = 5f;
+                if (tFase <= 0f) { fase = Fase.Embestir; tFase = 4f; }
+                break;
+            case Fase.Embestir:
+                destino = yo + Vector3.up * 0.8f;   // a la altura del pecho
+                vel = 7.5f;
+                if ((c - destino).sqrMagnitude < 1.4f * 1.4f)
+                {
+                    p.RecibirDano(Mordida);
+                    Notificaciones.Mostrar("¡Un tiburón te muerde! Sal del agua", Notificaciones.Tipo.Peligro, 2.5f, "alerta");
+                    Vibrar();
+                    Alejarse();
+                }
+                else if (tFase <= 0f) Alejarse();   // no te alcanzó: se va y lo intenta otra vez
+                break;
+            default:   // Alejarse
+                Vector3 fuera = c - yo; fuera.y = 0f;
+                if (fuera.sqrMagnitude < 0.01f) fuera = Vector3.forward;
+                destino = c + fuera.normalized * 6f;
+                vel = 5.5f;
+                if (tFase <= 0f || fuera.sqrMagnitude > RadioInicial * RadioInicial)
+                {
+                    fase = Fase.Rondar;
+                    tFase = Random.Range(8f, 14f);
+                    radio = Mathf.Min(fuera.magnitude, RadioInicial);
+                    angulo = Mathf.Atan2(fuera.z, fuera.x);
+                }
+                break;
+        }
+        destino.y = Mathf.Min(destino.y, Olas.Altura(destino) - 1.2f);
+        tiburon.position = Vector3.MoveTowards(c, destino, vel * dt);
+
+        // Mira hacia donde nada, con un vaivén de cola
+        Vector3 mov = tiburon.position - antes;
+        antes = tiburon.position;
+        if (mov.sqrMagnitude > 1e-6f)
+        {
+            Quaternion mira = Quaternion.LookRotation(mov, Vector3.up);
+            mira *= Quaternion.Euler(0f, Mathf.Sin(Time.time * (fase == Fase.Embestir ? 9f : 4f)) * 6f, 0f);
+            tiburon.rotation = Quaternion.Slerp(tiburon.rotation, mira, 1f - Mathf.Exp(-5f * dt));
+        }
+    }
+
+    void Alejarse()
+    {
+        fase = Fase.Alejarse;
+        tFase = Random.Range(4f, 6f);
+    }
+
+    static void Vibrar()
+    {
+#if UNITY_ANDROID || UNITY_IOS
+        if (Application.isMobilePlatform) Handheld.Vibrate();
+#endif
+    }
+
+    // Un tiburón sencillo de unos 2,6 m (mira hacia +Z): cuerpo en rombo de dos tramos, aleta de lomo y cola alta.
+    // Las aletas llevan vértices propios por cada cara para que la luz les dé bien de los dos lados.
+    static Mesh MallaTiburon()
+    {
+        const float an = 0.28f, al = 0.38f;
+        var v = new Vector3[]
+        {
+            new Vector3(0f, -0.05f, 1.3f),                                // 0 hocico
+            new Vector3(an, 0f, 0.35f), new Vector3(0f, al, 0.35f),       // 1, 2 lomo
+            new Vector3(-an, 0f, 0.35f), new Vector3(0f, -al * 0.8f, 0.35f), // 3, 4 panza
+            new Vector3(0.06f, 0f, -0.95f), new Vector3(0f, 0.08f, -0.95f), // 5, 6 donde nace la cola
+            new Vector3(-0.06f, 0f, -0.95f), new Vector3(0f, -0.07f, -0.95f), // 7, 8
+            // Aleta del lomo (dos caras)
+            new Vector3(0f, 0.33f, 0.15f), new Vector3(0f, 0.85f, -0.15f), new Vector3(0f, 0.3f, -0.35f),   // 9, 10, 11
+            new Vector3(0f, 0.33f, 0.15f), new Vector3(0f, 0.85f, -0.15f), new Vector3(0f, 0.3f, -0.35f),   // 12, 13, 14
+            // Cola (dos caras): el lóbulo de arriba más alto
+            new Vector3(0f, 0f, -0.9f), new Vector3(0f, 0.7f, -1.35f), new Vector3(0f, -0.4f, -1.25f),     // 15, 16, 17
+            new Vector3(0f, 0f, -0.9f), new Vector3(0f, 0.7f, -1.35f), new Vector3(0f, -0.4f, -1.25f),     // 18, 19, 20
+            // Aletas de los lados (dos caras cada una)
+            new Vector3(an * 0.8f, -0.12f, 0.45f), new Vector3(0.75f, -0.35f, 0.05f), new Vector3(an * 0.8f, -0.12f, 0.1f),   // 21, 22, 23
+            new Vector3(an * 0.8f, -0.12f, 0.45f), new Vector3(0.75f, -0.35f, 0.05f), new Vector3(an * 0.8f, -0.12f, 0.1f),   // 24, 25, 26
+            new Vector3(-an * 0.8f, -0.12f, 0.45f), new Vector3(-0.75f, -0.35f, 0.05f), new Vector3(-an * 0.8f, -0.12f, 0.1f), // 27, 28, 29
+            new Vector3(-an * 0.8f, -0.12f, 0.45f), new Vector3(-0.75f, -0.35f, 0.05f), new Vector3(-an * 0.8f, -0.12f, 0.1f), // 30, 31, 32
+        };
+        var tri = new int[]
+        {
+            0, 1, 2,  0, 2, 3,  0, 3, 4,  0, 4, 1,          // hocico a la mitad
+            1, 5, 6,  1, 6, 2,  2, 6, 7,  2, 7, 3,          // mitad a la cola
+            3, 7, 8,  3, 8, 4,  4, 8, 5,  4, 5, 1,
+            5, 8, 7,  5, 7, 6,                              // tapa de atrás
+            9, 10, 11,  12, 14, 13,                         // aleta del lomo
+            15, 16, 17,  18, 20, 19,                        // cola
+            21, 22, 23,  24, 26, 25,                        // aleta derecha
+            27, 29, 28,  30, 31, 32,                        // aleta izquierda
+        };
+        var m = new Mesh { name = "Tiburón", vertices = v, triangles = tri };
+        m.RecalculateNormals();
+        m.RecalculateBounds();
+        return m;
+    }
+}

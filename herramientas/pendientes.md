@@ -32,6 +32,8 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 
 ## Mejoras grandes (varias horas)
 - [ ] Reputación con la Corona: hundir barcos mercantes sube la búsqueda; con mucha, aparecen armadas de la corona.
-- [ ] Criaturas marinas: tiburones bajo el agua y, en aguas lejanas, el kraken.
+- [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.
+- [ ] Tiburones: poder espantarlos (golpe o arma) y que huelan la sangre si tienes poca vida.
+- [ ] Kraken en aguas lejanas.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
