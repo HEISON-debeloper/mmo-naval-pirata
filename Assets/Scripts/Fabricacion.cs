@@ -76,6 +76,11 @@ public class Fabricacion : MonoBehaviour
                     costo = () => C(Inventario.Lingote, 3, Inventario.Madera, 2),
                     requisito = () => ModoCreativo.Activo || Horno.HayCerca(transform.position) ? null : "Se funde junto a un horno",
                     hacer = () => { inv.Agregar(Inventario.Canon, 1); return null; } },
+                new Receta { nombre = "Cuadrante", descripcion = "Instrumento sencillo de madera: la carta te dirá tu latitud (la longitud no).",
+                    costo = () => C(Inventario.Madera, 3, Inventario.Cuerda, 1, Inventario.Piedra, 1),
+                    requisito = () => inv.Tiene(Inventario.Cuadrante) ? "Ya tienes un cuadrante"
+                        : inv.Tiene(Inventario.Sextante) ? "Tu sextante ya hace lo mismo y más" : null,
+                    hacer = () => { inv.Agregar(Inventario.Cuadrante, 1); return null; }, mensaje = "Cuadrante listo. La carta (M) te dirá tu latitud" },
                 new Receta { nombre = "Sextante", descripcion = "Instrumento de navegación: la carta te dirá tu latitud y longitud.",
                     costo = () => C(Inventario.Lingote, 2, Inventario.Madera, 1, Inventario.Cuerda, 1),
                     requisito = () => inv.Tiene(Inventario.Sextante) ? "Ya tienes un sextante"
@@ -509,6 +514,7 @@ public class Fabricacion : MonoBehaviour
                 case "Horno de piedra": Poner(r, Categoria.Construccion, "fuego"); break;
                 case "Fundir hierro": Poner(r, Categoria.Materiales, "lingote"); r.resultado = Inventario.Lingote; break;
                 case "Cañón": Poner(r, Categoria.Armamento, "canon"); r.resultado = Inventario.Canon; break;
+                case "Cuadrante": Poner(r, Categoria.Herramientas, "brujula"); r.resultado = Inventario.Cuadrante; r.unaVez = true; break;
                 case "Sextante": Poner(r, Categoria.Herramientas, "brujula"); r.resultado = Inventario.Sextante; r.unaVez = true; break;
                 case "Barómetro": Poner(r, Categoria.Herramientas, "rayo"); r.resultado = Inventario.Barometro; r.unaVez = true; break;
                 default: Poner(r, Categoria.Barco, "barco"); r.unaVez = true; break;   // balsa

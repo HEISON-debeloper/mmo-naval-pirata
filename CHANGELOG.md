@@ -6,6 +6,12 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.60.0 — Cuadrante  (2026-12-05)
+- Fabricación → Herramientas: nuevo «Cuadrante» (3 madera, 1 cuerda, 1 piedra). No necesita horno: se arma en cualquier parte. Solo hace falta uno.
+- Con el cuadrante en la mochila, la carta (M) dice tu latitud aproximada (por ejemplo «15° 30' N (aprox.) · longitud desconocida»).
+- Es el instrumento de los primeros días: el sextante sigue siendo el que da latitud y longitud exactas.
+- No pesa en la mochila y no se cae al morir.
+
 ## 0.59.1 — Estela guardada  (2026-12-04)
 - Carta (M): la ruta que hizo tu barco ahora se guarda con la partida. Al volver a abrir el juego sigue ahí y continúa desde donde quedó.
 

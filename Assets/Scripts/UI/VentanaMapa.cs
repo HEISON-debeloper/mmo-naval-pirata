@@ -102,14 +102,25 @@ public class VentanaMapa : Ventana
     }
 
     // Con un sextante en la mochila, la carta dice tu latitud y longitud ("14° 32' N · 70° 05' O").
+    // Con solo un cuadrante, dice la latitud aproximada ("14° 30' N (aprox.) · longitud desconocida").
     // El mar del juego está en el Caribe: el inicio queda en 15° N, 70° O, y un minuto de arco es una milla (1852 m).
     static string Posicion(Personaje pj)
     {
         if (pj == null) return "";
         Inventario inv = pj.GetComponent<Inventario>();
-        if (inv == null || !(inv.Tiene(Inventario.Sextante) || ModoCreativo.Activo)) return "   ·   Sin sextante no sabes tu posición";
+        if (inv == null) return "";
+        bool sextante = inv.Tiene(Inventario.Sextante) || ModoCreativo.Activo;
+        bool cuadrante = inv.Tiene(Inventario.Cuadrante);
+        if (!sextante && !cuadrante) return "   ·   Sin sextante no sabes tu posición";
         Vector3 m = OrigenFlotante.AMundo(pj.transform.position);
         float lat = Mathf.Clamp(15f + m.z / 111120f, -89f, 89f);
+        // El cuadrante solo mide la altura del sol: da la latitud, redondeada a 10' (unas 10 millas)
+        if (!sextante)
+        {
+            float latRed = Mathf.Round(lat * 6f) / 6f;
+            latRed += latRed >= 0f ? 0.0001f : -0.0001f;   // que 14,5° no se lea 14° 29'
+            return "   ·   " + Estilo.Col(Grados(latRed, "N", "S") + " (aprox.)", Estilo.Oro) + " · longitud desconocida";
+        }
         float lon = -70f + m.x / (111120f * Mathf.Cos(lat * Mathf.Deg2Rad));
         lon = Mathf.Repeat(lon + 180f, 360f) - 180f;
         return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
