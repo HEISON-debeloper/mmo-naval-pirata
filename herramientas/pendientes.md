@@ -20,7 +20,9 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.57.1) Aviso previo del escorbuto: tras 2 días sin fruta la tripulación la pide (aviso y «piden fruta» en el panel).
 - [x] (0.58.0) Barómetro: se forja junto al horno; avisa un minuto antes de que llegue una tormenta a tu zona.
 - [x] (0.58.1) El barómetro muestra en la carta si el tiempo de tu zona sube, baja o está estable, y en cuántos minutos cambia.
-- [ ] Más instrumentos: quedaría algo nuevo (reloj de bitácora, cuadrante).
+- [x] (0.59.0) Estela: la carta dibuja la ruta que hizo tu barco (últimos ~12 km).
+- [ ] Guardar la estela con la partida (hoy empieza limpia al abrir el juego).
+- [ ] Más instrumentos: quedaría algo nuevo (cuadrante; el reloj no hace falta: la hora ya sale en el HUD).
 - [x] (0.56.0) Escorbuto: 3 días sin fruta y la tripulación enferma (menos moral y rendimiento); se cura con fruta (los cocos no curan).
 - [x] (0.53.0) Rumores: el mercader cuenta (por 30 de oro) dónde hay un pecio con cofre; queda marcado en la carta.
 - [x] (0.53.1) La marca roja del rumor seguía en la carta después de vaciar el cofre.

@@ -349,6 +349,7 @@ public class VentanaMapa : Ventana
 
             // Islas
             Navegacion nav = Navegacion.Instancia;
+            Personaje yo0 = Personaje.Instancia;
             if (nav != null)
                 foreach (var kv in nav.Descubiertas)
                 {
@@ -368,6 +369,23 @@ public class VentanaMapa : Ventana
                         p.strokeColor = tinta; p.lineWidth = 1f; p.Stroke();
                     }
                 }
+
+            // Estela: la ruta que hizo tu barco, a tinta fina
+            if (nav != null && nav.Estela.Count > 1)
+            {
+                p.strokeColor = new Color(tinta.r, tinta.g, tinta.b, 0.45f); p.lineWidth = 1.5f;
+                p.BeginPath();
+                bool nuevo = true;
+                foreach (Vector3 e in nav.Estela)
+                {
+                    if (float.IsNaN(e.y)) { nuevo = true; continue; }
+                    Vector2 c = APantalla(e);
+                    if (nuevo) p.MoveTo(c); else p.LineTo(c);
+                    nuevo = false;
+                }
+                if (yo0 != null && yo0.BarcoActual != null && !nuevo) p.LineTo(APantalla(yo0.BarcoActual.transform.position));   // hasta donde estás ahora
+                p.Stroke();
+            }
 
             // Pecios: una cruz de palos con el mástil roto
             foreach (Pecios.Pecio pe in Pecios.Todos)

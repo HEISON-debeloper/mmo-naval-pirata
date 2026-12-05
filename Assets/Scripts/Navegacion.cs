@@ -18,6 +18,12 @@ public class Navegacion : MonoBehaviour
     [System.Serializable] public class Marca { public string nombre; public Vector3 pos; public int icono; }
     public readonly List<Marca> Marcas = new List<Marca>();
 
+    // Estela: por dónde ha ido tu barco (la carta la dibuja a tinta). Un punto cada 30 m, hasta unos 12 km.
+    // Un punto con y = NaN corta la línea (saltos: morir, reaparecer, bajar del barco).
+    public readonly List<Vector3> Estela = new List<Vector3>();
+    const float PasoEstela = 30f;
+    const int MaxEstela = 400;
+
     const float DistanciaDescubrir = 160f;   // metros desde la orilla
     const float AnchoBrujula = 440f;
     const float GradosVisibles = 180f;       // la brújula muestra media vuelta
@@ -45,6 +51,28 @@ public class Navegacion : MonoBehaviour
     {
         foreach (string id in new List<string>(descubiertas.Keys)) { Conocida k = descubiertas[id]; k.centro -= c; descubiertas[id] = k; }
         foreach (Marca m in Marcas) m.pos -= c;
+        for (int i = 0; i < Estela.Count; i++) Estela[i] -= c;   // los cortes (y = NaN) siguen siendo cortes
+    }
+
+    // Agrega un punto a la estela si vas en un barco y te moviste lo suficiente
+    void AnotarEstela(Personaje p)
+    {
+        int n = Estela.Count;
+        bool cortada = n == 0 || float.IsNaN(Estela[n - 1].y);
+        if (p.BarcoActual == null)
+        {
+            if (!cortada) Estela.Add(new Vector3(0f, float.NaN, 0f));   // bajaste del barco: la próxima vez empieza otro trazo
+            return;
+        }
+        Vector3 pos = p.BarcoActual.transform.position; pos.y = 0f;
+        if (!cortada)
+        {
+            float d = Plano(pos - Estela[n - 1]).magnitude;
+            if (d < PasoEstela) return;
+            if (d > 400f) Estela.Add(new Vector3(0f, float.NaN, 0f));   // un salto (reaparecer, teletransporte): no unir con una raya
+        }
+        Estela.Add(pos);
+        if (Estela.Count > MaxEstela) Estela.RemoveRange(0, Estela.Count - MaxEstela);
     }
 
     float tRevisar;
@@ -57,6 +85,7 @@ public class Navegacion : MonoBehaviour
         tRevisar -= Time.deltaTime;
         if (tRevisar > 0f) return;
         tRevisar = 0.25f;
+        AnotarEstela(p);
         Vector3 pos = p.transform.position;
         foreach (Isla isla in Isla.Todas)
         {
