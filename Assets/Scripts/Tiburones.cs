@@ -27,6 +27,8 @@ public class Tiburones : MonoBehaviour
     Transform tiburon;
     Fase fase;
     float angulo, radio, tFase, tAbajo, tFuera, tChequeo, sentido = 1f;
+    float tSuelo, sueloY = float.NegativeInfinity, tGiro;   // fondo bajo el destino (se mira 4 veces por segundo)
+    static readonly RaycastHit[] golpes = new RaycastHit[8];
     Vector3 antes;
     static Mesh malla;
     static Material material;
@@ -34,7 +36,7 @@ public class Tiburones : MonoBehaviour
     void Awake() { I = this; OrigenFlotante.AlMover += Correr; }
     void OnDestroy() { if (I == this) I = null; OrigenFlotante.AlMover -= Correr; Quitar(); }
     // El tiburón se corre solo (es del mundo); su última posición hay que correrla a mano para que no gire de golpe
-    void Correr(Vector3 c) { antes -= c; }
+    void Correr(Vector3 c) { antes -= c; tSuelo = 0f; }
 
     public bool Activo => tiburon != null;
 
@@ -110,6 +112,7 @@ public class Tiburones : MonoBehaviour
         radio = RadioInicial;
         tiburon.position = PuntoCirculo(yo);
         antes = tiburon.position;
+        tSuelo = 0f; tGiro = 0f; sueloY = float.NegativeInfinity;
         fase = Fase.Rondar;
         tFase = sangre ? Random.Range(5f, 8f) : Random.Range(10f, 16f);
         Notificaciones.Mostrar(sangre ? "Huele tu sangre: una sombra se acerca rápido…" : "Una sombra da vueltas a tu alrededor…", Notificaciones.Tipo.Alerta, 2.5f, "alerta");
@@ -175,7 +178,22 @@ public class Tiburones : MonoBehaviour
                 }
                 break;
         }
-        destino.y = Mathf.Min(destino.y, Olas.Altura(destino) - 1.2f);
+        // No atraviesa el fondo ni las islas: nada por encima del suelo y, si al rondar topa con una isla, da la vuelta
+        float agua = Olas.Altura(destino) - 1.2f;
+        if (fase != Fase.Embestir)
+        {
+            tSuelo -= dt;
+            if (tSuelo <= 0f) { tSuelo = 0.25f; sueloY = Suelo(destino, p.transform); }
+            tGiro -= dt;
+            if (sueloY + 0.8f > agua && tGiro <= 0f)
+            {
+                tGiro = 2f;
+                if (fase == Fase.Rondar) sentido = -sentido;
+                else { fase = Fase.Rondar; tFase = Random.Range(8f, 14f); }
+            }
+            destino.y = Mathf.Max(destino.y, sueloY + 0.8f);
+        }
+        destino.y = Mathf.Min(destino.y, agua);
         tiburon.position = Vector3.MoveTowards(c, destino, vel * dt);
 
         // Mira hacia donde nada, con un vaivén de cola
@@ -187,6 +205,21 @@ public class Tiburones : MonoBehaviour
             mira *= Quaternion.Euler(0f, Mathf.Sin(Time.time * (fase == Fase.Embestir ? 9f : 4f)) * 6f, 0f);
             tiburon.rotation = Quaternion.Slerp(tiburon.rotation, mira, 1f - Mathf.Exp(-5f * dt));
         }
+    }
+
+    // Altura del fondo (roca, arena, pecio) bajo un punto; sin contar al pirata. Si no hay nada cerca, muy abajo.
+    static float Suelo(Vector3 q, Transform pirata)
+    {
+        int n = Physics.RaycastNonAlloc(q + Vector3.up * 3f, Vector3.down, golpes, 40f, ~0, QueryTriggerInteraction.Ignore);
+        float y = float.NegativeInfinity;
+        for (int i = 0; i < n; i++)
+        {
+            Transform t = golpes[i].transform;
+            if (t == pirata || t.IsChildOf(pirata)) continue;
+            if (golpes[i].rigidbody != null) continue;   // barcos y cosas que flotan no son fondo
+            if (golpes[i].point.y > y) y = golpes[i].point.y;
+        }
+        return y;
     }
 
     void Alejarse()

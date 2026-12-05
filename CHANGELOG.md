@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.63.1 — Tiburones no atraviesan islas  (2026-12-05)
+- Buceo: el tiburón ya no atraviesa el fondo, las rocas ni los pecios: nada siempre por encima del suelo.
+- Si al dar vueltas topa con una isla, cambia de sentido en vez de meterse dentro de la roca.
+
 ## 0.63.0 — Espantar tiburones  (2026-12-05)
 - Buceo: si el tiburón está cerca (unos 3 m), un clic o el botón de espada le da un golpe en el hocico. Se aparta y tarda en volver.
 - Si tienes poca vida (menos de un tercio), el tiburón huele la sangre: llega antes, cierra el círculo más rápido y embiste antes. Avisa «Huele tu sangre…».
