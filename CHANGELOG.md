@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.64.0 — Aleta del tiburón  (2026-12-06)
+- Buceo: si nadas cerca de la superficie, el tiburón ronda tan arriba que su aleta asoma sobre el agua. Al sacar la cabeza se le ve dar vueltas.
+- Cuando se lanza a morder vuelve a hundirse. Si buceas hondo, sigue rondando abajo como antes.
+
 ## 0.63.4 — Se oye la embestida del tiburón  (2026-12-05)
 - Buceo: cuando el tiburón deja de dar vueltas y se lanza a morder, suena un golpe de agua sordo y grave desde donde viene.
 - Da tiempo a girarse y darle en el hocico antes de que llegue.

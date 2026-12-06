@@ -4,7 +4,7 @@ using UnityEngine;
 // Primero da vueltas a tu alrededor, cada vez más cerca; luego embiste. Si te alcanza, muerde (te quita vida)
 // y se aleja un rato antes de volver. Si sales del agua, se va.
 // Se puede espantar con un golpe en el hocico (clic o botón de espada cuando está cerca), y si tienes poca vida
-// huele la sangre: llega antes y se acerca más rápido.
+// huele la sangre: llega antes y se acerca más rápido. Si buceas cerca de la superficie, al rondar asoma la aleta.
 // Es uno solo y muy barato (una malla simple), así que existe en todos los perfiles gráficos, Android incluido.
 public class Tiburones : MonoBehaviour
 {
@@ -191,6 +191,11 @@ public class Tiburones : MonoBehaviour
         }
         // No atraviesa el fondo ni las islas: nada por encima del suelo y, si al rondar topa con una isla, da la vuelta
         float agua = Olas.Altura(destino) - 1.2f;
+        // Si buceas cerca de la superficie, al rondar sube hasta que la aleta del lomo asoma sobre el agua:
+        // así se ve llegar desde arriba (y al sacar la cabeza)
+        bool aleta = fase == Fase.Rondar && yo.y > Olas.Altura(yo) - 5f;
+        float techo = aleta ? Olas.Altura(destino) - 0.55f : agua;
+        if (aleta) destino.y = techo;
         tSuelo -= dt;
         if (fase == Fase.Embestir)
         {
@@ -214,7 +219,7 @@ public class Tiburones : MonoBehaviour
             }
             destino.y = Mathf.Max(destino.y, sueloY + 0.8f);
         }
-        destino.y = Mathf.Min(destino.y, agua);
+        destino.y = Mathf.Min(destino.y, techo);
         tiburon.position = Vector3.MoveTowards(c, destino, vel * dt);
 
         // Mira hacia donde nada, con un vaivén de cola
