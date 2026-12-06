@@ -64,7 +64,7 @@ public class Tiburones : MonoBehaviour
             if (tAbajo < (sangre ? EsperaMinima * 0.4f : EsperaMinima) || tChequeo > 0f) return;
             tChequeo = 3f;
             if (Random.value > (sangre ? 0.7f : 0.35f) || !AguaHonda(yo)) return;
-            Aparecer(yo, sangre);
+            Aparecer(yo, sangre, p.transform);
             return;
         }
         Mover(p, yo, dt);
@@ -91,8 +91,21 @@ public class Tiburones : MonoBehaviour
         return !Physics.Raycast(yo, Vector3.down, FondoHondo, ~0, QueryTriggerInteraction.Ignore);
     }
 
-    void Aparecer(Vector3 yo, bool sangre)
+    void Aparecer(Vector3 yo, bool sangre, Transform pirata)
     {
+        // Busca un punto de la ronda que esté en agua libre (no dentro de una isla, una roca o un pecio).
+        // Si ninguno sirve (estás pegado a la costa), esta vez no aparece.
+        radio = RadioInicial;
+        bool libre = false;
+        float a0 = Random.Range(0f, Mathf.PI * 2f);
+        for (int i = 0; i < 8 && !libre; i++)
+        {
+            angulo = a0 + i * Mathf.PI * 0.25f;
+            Vector3 q = PuntoCirculo(yo);
+            libre = Suelo(q, pirata) + 0.8f <= Olas.Altura(q) - 1.2f;
+        }
+        if (!libre) return;
+
         if (malla == null) malla = MallaTiburon();
         if (material == null)
         {
@@ -107,9 +120,7 @@ public class Tiburones : MonoBehaviour
         r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         r.receiveShadows = false;
         tiburon = g.transform;
-        angulo = Random.Range(0f, Mathf.PI * 2f);
         sentido = Random.value < 0.5f ? 1f : -1f;
-        radio = RadioInicial;
         tiburon.position = PuntoCirculo(yo);
         antes = tiburon.position;
         tSuelo = 0f; tGiro = 0f; sueloY = float.NegativeInfinity;
