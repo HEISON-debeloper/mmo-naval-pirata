@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.63.4 — Se oye la embestida del tiburón  (2026-12-05)
+- Buceo: cuando el tiburón deja de dar vueltas y se lanza a morder, suena un golpe de agua sordo y grave desde donde viene.
+- Da tiempo a girarse y darle en el hocico antes de que llegue.
+
 ## 0.63.3 — Tiburón no aparece dentro de las rocas  (2026-12-05)
 - Buceo: el tiburón ya no puede aparecer metido dentro de una isla, una roca o un pecio cercano: busca un punto de agua libre para empezar a rondar.
 - Si estás pegado a la costa y no hay agua libre alrededor, esa vez no llega.

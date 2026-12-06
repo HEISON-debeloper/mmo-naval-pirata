@@ -30,7 +30,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.53.1) La marca roja del rumor seguía en la carta después de vaciar el cofre.
 - [x] (0.54.0) Rumores de altares: el mercader cuenta (por 40 de oro) en qué isla hay un altar encendido; se quita de la carta al sellar el pacto.
 - [ ] Tiburón: que se vea la aleta asomando sobre el agua cuando ronda cerca de la superficie (aviso visual desde el barco).
-- [ ] Tiburón: un sonido sordo bajo el agua cuando empieza a embestir, para poder reaccionar.
+- [x] (0.63.4) Tiburón: un sonido sordo bajo el agua cuando empieza a embestir, para poder reaccionar.
 
 ## Mejoras grandes (varias horas)
 - [ ] Reputación con la Corona: hundir barcos mercantes sube la búsqueda; con mucha, aparecen armadas de la corona.

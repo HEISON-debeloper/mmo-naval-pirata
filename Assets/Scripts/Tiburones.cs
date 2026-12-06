@@ -161,7 +161,7 @@ public class Tiburones : MonoBehaviour
                 angulo += sentido * dt * 3.2f / Mathf.Max(radio, 1f);   // unos 3 m/s alrededor
                 destino = PuntoCirculo(yo);
                 vel = 5f;
-                if (tFase <= 0f) { fase = Fase.Embestir; tFase = 4f; }
+                if (tFase <= 0f) { fase = Fase.Embestir; tFase = 4f; AvisoEmbestida(); }
                 break;
             case Fase.Embestir:
                 destino = yo + Vector3.up * 0.8f;   // a la altura del pecho
@@ -241,6 +241,15 @@ public class Tiburones : MonoBehaviour
             if (golpes[i].point.y > y) y = golpes[i].point.y;
         }
         return y;
+    }
+
+    // Al lanzarse a morder suena un golpe de agua sordo y grave (los sonidos ya existentes, con el tono muy bajo),
+    // para que quien bucea pueda girarse y darle en el hocico a tiempo
+    void AvisoEmbestida()
+    {
+        if (tiburon == null) return;
+        SonidosMundo.Uno("chapuzon", tiburon.position, 1f, 0.45f, 30f, 1f);
+        SonidosMundo.Uno("agua_casco", tiburon.position, 0.8f, 0.5f, 30f, 1f);
     }
 
     void Alejarse()
