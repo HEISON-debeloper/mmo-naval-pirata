@@ -460,6 +460,7 @@ public class Personaje : MonoBehaviour
     public void Comer()
     {
         if (inv == null || sup == null) return;
+        if (Lleno()) { Avisar("Estás lleno: no tienes hambre ni sed"); return; }
         bool prefiereCoco = sup.Sed <= sup.Hambre;
         string primero = prefiereCoco ? Inventario.Coco : Inventario.Fruta;
         string segundo = prefiereCoco ? Inventario.Fruta : Inventario.Coco;
@@ -472,7 +473,9 @@ public class Personaje : MonoBehaviour
             comido = bodega.Consumir(primero) ? primero : bodega.Consumir(segundo) ? segundo : null;
             if (comido != null) desde = " (de la bodega)";
         }
-        // La carne de tiburón va al final: llena mucho pero no da de beber
+        // La carne de tiburón va al final: llena mucho pero no da de beber (si solo tienes sed, no se gasta)
+        if (comido == null && !ModoCreativo.Activo && sup.Hambre >= Saciado && (inv.Tiene(Inventario.Carne) || (bodega != null && bodega.Cantidad(Inventario.Carne) > 0)))
+        { Avisar("Tienes sed, pero la carne no quita la sed. Busca cocos"); return; }
         if (comido == null && inv.Quitar(Inventario.Carne, 1)) comido = Inventario.Carne;
         if (comido == null && bodega != null && bodega.Consumir(Inventario.Carne)) { comido = Inventario.Carne; desde = " (de la bodega)"; }
         if (comido == null) { Avisar("No llevas comida. Agarra frutas y cocos en la isla"); return; }
@@ -485,9 +488,17 @@ public class Personaje : MonoBehaviour
     {
         if (inv == null || sup == null) return;
         if (tipo == Inventario.Coco || tipo == Inventario.Fruta || tipo == Inventario.Carne)
+        {
+            if (Lleno()) { Avisar("Estás lleno: no tienes hambre ni sed"); return; }
+            if (tipo == Inventario.Carne && !ModoCreativo.Activo && sup.Hambre >= Saciado && inv.Tiene(tipo)) { Avisar("No tienes hambre, y la carne no quita la sed"); return; }
             if (inv.Quitar(tipo, 1)) { Comido(tipo, ""); return; }
+        }
         Comer();
     }
+
+    // Con el hambre (y la sed) casi llenas no se come: antes se gastaba la comida sin llenar nada
+    const float Saciado = 97f;
+    bool Lleno() => !ModoCreativo.Activo && sup.Hambre >= Saciado && sup.Sed >= Saciado;
 
     void Comido(string comido, string desde)
     {

@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.65.3 — No comer estando lleno  (2026-12-06)
+- Si tienes el hambre y la sed llenas, ya no se gasta la comida: avisa «Estás lleno».
+- La carne de tiburón no se come si no tienes hambre (no quita la sed): avisa que busques cocos en vez de gastarla.
+
 ## 0.65.2 — Comer lo que eliges  (2026-12-06)
 - Al tocar la casilla de la carne de tiburón (o de un coco o una fruta) en la mochila, o al elegirla y pulsar «Comer», ahora se come justo eso.
 - Antes se comía lo que tocaba según la sed y el hambre: tocar la carne con cocos encima te hacía comer un coco.
