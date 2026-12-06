@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.66.0 — Carne asada  (2026-12-06)
+- Si comes carne de tiburón junto a un horno de piedra, se asa: +55 hambre (en vez de +40) y repone 15 de vida.
+- Lejos del horno o comida de la bodega del barco sigue igual (+40 hambre). La descripción de la carne en la mochila lo cuenta.
+
 ## 0.65.3 — No comer estando lleno  (2026-12-06)
 - Si tienes el hambre y la sed llenas, ya no se gasta la comida: avisa «Estás lleno».
 - La carne de tiburón no se come si no tienes hambre (no quita la sed): avisa que busques cocos en vez de gastarla.

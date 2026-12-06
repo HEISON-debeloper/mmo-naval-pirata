@@ -504,7 +504,13 @@ public class Personaje : MonoBehaviour
     {
         SonidosMundo.Propio("comer", 0.7f);
         if (comido == Inventario.Coco) { sup.Comer(15f, 30f); Avisar("Coco" + desde + ": +15 hambre, +30 sed"); }
-        else if (comido == Inventario.Carne) { sup.Comer(40f, 0f); Avisar("Carne de tiburón" + desde + ": +40 hambre"); }
+        else if (comido == Inventario.Carne)
+        {
+            // Junto a un horno la carne se asa: llena más y repone un poco de vida (no en la bodega del barco)
+            if (desde == "" && Horno.HayCerca(transform.position))
+            { sup.Comer(55f, 0f); FijarVida(Vida + 15f); Avisar("Carne de tiburón asada: +55 hambre, +15 vida"); }
+            else { sup.Comer(40f, 0f); Avisar("Carne de tiburón" + desde + ": +40 hambre (asada junto a un horno llena más)"); }
+        }
         else { sup.Comer(25f, 8f); Avisar("Fruta" + desde + ": +25 hambre, +8 sed"); }
     }
 
