@@ -5,6 +5,7 @@ using UnityEngine;
 // y se aleja un rato antes de volver. Si sales del agua, se va.
 // Se puede espantar con un golpe en el hocico (clic o botón de espada cuando está cerca), y si tienes poca vida
 // huele la sangre: llega antes y se acerca más rápido. Si buceas cerca de la superficie, al rondar asoma la aleta.
+// Con varios golpes en el hocico (3) se rinde, se va para no volver en un buen rato y deja carne (comida).
 // Cada mordida deja una nube de sangre en el agua (partículas baratas; apagadas en el perfil Bajo).
 // Es uno solo y muy barato (una malla simple), así que existe en todos los perfiles gráficos, Android incluido.
 public class Tiburones : MonoBehaviour
@@ -22,11 +23,14 @@ public class Tiburones : MonoBehaviour
     const float TiempoFuera = 4f;       // segundos fuera del agua antes de que se vaya
     const float AlcanceGolpe = 3.2f;    // a esta distancia del pecho se le puede dar un golpe
     const float VidaSangre = 0.35f;     // con menos de esta parte de la vida, huele la sangre
+    const int GolpesRendirse = 3;       // golpes en el hocico para que se rinda
+    const int CarneQueDeja = 2;         // trozos de carne que deja al rendirse
 
     enum Fase { Rondar, Embestir, Alejarse }
 
     Transform tiburon;
     Fase fase;
+    int golpesRecibidos;   // golpes en el hocico que lleva este tiburón
     float angulo, radio, tFase, tAbajo, tFuera, tChequeo, sentido = 1f;
     float tSuelo, sueloY = float.NegativeInfinity, tGiro;   // fondo bajo el destino (se mira 4 veces por segundo)
     static readonly RaycastHit[] golpes = new RaycastHit[8];
@@ -80,11 +84,25 @@ public class Tiburones : MonoBehaviour
         if (tiburon == null || fase == Fase.Alejarse) return false;
         Vector3 pecho = yo + Vector3.up * 0.8f;
         if ((tiburon.position - pecho).sqrMagnitude > AlcanceGolpe * AlcanceGolpe) return false;
+        SonidosMundo.Uno("espada_golpe", tiburon.position, 0.7f, 0.8f, 15f, 0.05f);
+        golpesRecibidos++;
+        if (golpesRecibidos >= GolpesRendirse) { Rendirse(); return true; }
         fase = Fase.Alejarse;
         tFase = Random.Range(8f, 11f);
-        SonidosMundo.Uno("espada_golpe", tiburon.position, 0.7f, 0.8f, 15f, 0.05f);
         Notificaciones.Mostrar("Le das en el hocico: el tiburón se aparta", Notificaciones.Tipo.Info, 2f);
         return true;
+    }
+
+    // Tras varios golpes se rinde: se va del todo, deja carne y pasa un buen rato antes de que llegue otro
+    void Rendirse()
+    {
+        Inventario inv = Personaje.Instancia != null ? Personaje.Instancia.GetComponent<Inventario>() : null;
+        int n = inv != null ? inv.Recibir(Inventario.Carne, CarneQueDeja) : 0;
+        Notificaciones.Mostrar(n > 0 ? "El tiburón se rinde y huye: +" + n + " carne de tiburón"
+                                     : "El tiburón se rinde y huye (no te cabe la carne en la mochila)", Notificaciones.Tipo.Info, 3f);
+        Quitar();
+        tAbajo = 0f;
+        tChequeo = Random.Range(40f, 60f);
     }
 
     // Aguas hondas: debajo del pirata no hay fondo (ni pecio, ni roca) en varios metros
@@ -127,6 +145,7 @@ public class Tiburones : MonoBehaviour
         antes = tiburon.position;
         tSuelo = 0f; tGiro = 0f; sueloY = float.NegativeInfinity;
         fase = Fase.Rondar;
+        golpesRecibidos = 0;
         tFase = sangre ? Random.Range(5f, 8f) : Random.Range(10f, 16f);
         Notificaciones.Mostrar(sangre ? "Huele tu sangre: una sombra se acerca rápido…" : "Una sombra da vueltas a tu alrededor…", Notificaciones.Tipo.Alerta, 2.5f, "alerta");
     }

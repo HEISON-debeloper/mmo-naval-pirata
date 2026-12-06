@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.65.0 — Carne de tiburón  (2026-12-06)
+- Buceo: si le das tres golpes en el hocico al mismo tiburón, se rinde y huye. Deja 2 «Carne de tiburón» en la mochila.
+- Después pasa un buen rato (unos 40–60 s bajo el agua) antes de que llegue otro.
+- La carne se come con la tecla de comer cuando no te quedan cocos ni fruta: +40 hambre, pero no quita la sed.
+
 ## 0.64.1 — Sangre en el agua  (2026-12-06)
 - Buceo: cuando el tiburón te muerde, queda una nube de sangre roja oscura en el agua que se abre y se desvanece en unos segundos.
 - Ayuda a ver que te alcanzó y por dónde pasó. En el perfil Bajo no sale.

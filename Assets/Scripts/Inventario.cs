@@ -17,6 +17,7 @@ public class Inventario : MonoBehaviour
     // Comida
     public const string Coco = "Coco";
     public const string Fruta = "Fruta";
+    public const string Carne = "Carne de tiburón";   // la deja un tiburón que se rinde: llena mucho, no quita la sed
     // Moneda (se gana vendiendo al mercader y con el botín)
     public const string Oro = "Oro";
     // Herramientas
