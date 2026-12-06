@@ -345,7 +345,7 @@ public class HudNuevo : MonoBehaviour
             if (c == null)
             {
                 c = new Componentes.CasillaObjeto(48f);
-                c.alPulsar = _ => { if (t == Inventario.Coco || t == Inventario.Fruta || t == Inventario.Carne) p.Comer(); else Ventanas.Abrir(VentanaInventario.I); };
+                c.alPulsar = _ => { if (t == Inventario.Coco || t == Inventario.Fruta || t == Inventario.Carne) p.Comer(t); else Ventanas.Abrir(VentanaInventario.I); };
                 casillaPor[t] = c;
             }
             c.style.display = DisplayStyle.Flex;

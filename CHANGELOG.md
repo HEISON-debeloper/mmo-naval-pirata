@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.65.2 — Comer lo que eliges  (2026-12-06)
+- Al tocar la casilla de la carne de tiburón (o de un coco o una fruta) en la mochila, o al elegirla y pulsar «Comer», ahora se come justo eso.
+- Antes se comía lo que tocaba según la sed y el hambre: tocar la carne con cocos encima te hacía comer un coco.
+- La tecla de comer sigue igual: come lo que más falta.
+
 ## 0.65.1 — Carne en la mochila y el mercado  (2026-12-06)
 - La carne de tiburón ya se ve en la barra de la mochila, con su icono, nombre y descripción (antes salía como una caja sin nombre).
 - Se come tocando su casilla o con el botón «Comer» de la mochila, igual que cocos y fruta.

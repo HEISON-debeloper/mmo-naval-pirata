@@ -262,7 +262,7 @@ public class VentanaInventario : Ventana
         var acciones = Estilo.Columna();
         Personaje p = Personaje.Instancia;
         if (!elegidoEnBodega && (elegido == Inventario.Coco || elegido == Inventario.Fruta || elegido == Inventario.Carne))
-            acciones.Add(Boton("Comer  (" + Teclas.Nombre(global::Accion.Comer) + ")", "hambre", () => { p.Comer(); Refrescar(); }, Componentes.Variante.Primario));
+            acciones.Add(Boton("Comer  (" + Teclas.Nombre(global::Accion.Comer) + ")", "hambre", () => { string t = elegido; p.Comer(t); Refrescar(); }, Componentes.Variante.Primario));
         if (bd != null)
         {
             cuantos.Maximo = Mathf.Max(1, cant);

@@ -476,6 +476,21 @@ public class Personaje : MonoBehaviour
         if (comido == null && inv.Quitar(Inventario.Carne, 1)) comido = Inventario.Carne;
         if (comido == null && bodega != null && bodega.Consumir(Inventario.Carne)) { comido = Inventario.Carne; desde = " (de la bodega)"; }
         if (comido == null) { Avisar("No llevas comida. Agarra frutas y cocos en la isla"); return; }
+        Comido(comido, desde);
+    }
+
+    // Come justo eso (al tocar su casilla o «Comer» en la mochila): si eliges la carne, comes carne aunque lleves cocos.
+    // Si ya no te queda de eso, come lo que más falta, como la tecla de comer.
+    public void Comer(string tipo)
+    {
+        if (inv == null || sup == null) return;
+        if (tipo == Inventario.Coco || tipo == Inventario.Fruta || tipo == Inventario.Carne)
+            if (inv.Quitar(tipo, 1)) { Comido(tipo, ""); return; }
+        Comer();
+    }
+
+    void Comido(string comido, string desde)
+    {
         SonidosMundo.Propio("comer", 0.7f);
         if (comido == Inventario.Coco) { sup.Comer(15f, 30f); Avisar("Coco" + desde + ": +15 hambre, +30 sed"); }
         else if (comido == Inventario.Carne) { sup.Comer(40f, 0f); Avisar("Carne de tiburón" + desde + ": +40 hambre"); }
