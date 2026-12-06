@@ -50,6 +50,7 @@ public static class Iconos
             case Inventario.Canon: return "canon";
             case Inventario.Coco: return "coco";
             case Inventario.Fruta: return "fruta";
+            case Inventario.Carne: return "hambre";
             case Inventario.Oro: return "moneda";
             case Inventario.Hacha: return "hacha";
             case Inventario.Pico: return "pico";

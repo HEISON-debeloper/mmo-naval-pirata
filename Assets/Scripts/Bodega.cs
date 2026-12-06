@@ -89,5 +89,6 @@ public class Bodega : MonoBehaviour
     }
 
     public string Resumen() =>
-        Total + " / " + capacidad + " (" + Cantidad(Inventario.Coco) + " cocos, " + Cantidad(Inventario.Fruta) + " frutas)";
+        Total + " / " + capacidad + " (" + Cantidad(Inventario.Coco) + " cocos, " + Cantidad(Inventario.Fruta) + " frutas"
+        + (Cantidad(Inventario.Carne) > 0 ? ", " + Cantidad(Inventario.Carne) + " carne" : "") + ")";
 }

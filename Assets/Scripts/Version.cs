@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.65.0";
-    public const string Nombre = "Carne de tiburón";
+    public const string Numero = "0.65.1";
+    public const string Nombre = "Carne en la mochila y el mercado";
     public static string Texto => "v" + Numero;
 }

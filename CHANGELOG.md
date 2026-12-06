@@ -6,6 +6,12 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.65.1 — Carne en la mochila y el mercado  (2026-12-06)
+- La carne de tiburón ya se ve en la barra de la mochila, con su icono, nombre y descripción (antes salía como una caja sin nombre).
+- Se come tocando su casilla o con el botón «Comer» de la mochila, igual que cocos y fruta.
+- Se puede guardar en la bodega del barco («Guardar comida» y el botón de comida de la mochila) y comer desde ahí en el mar.
+- El mercader la compra (unos 6 de oro cada una, según la isla).
+
 ## 0.65.0 — Carne de tiburón  (2026-12-06)
 - Buceo: si le das tres golpes en el hocico al mismo tiburón, se rinde y huye. Deja 2 «Carne de tiburón» en la mochila.
 - Después pasa un buen rato (unos 40–60 s bajo el agua) antes de que llegue otro.

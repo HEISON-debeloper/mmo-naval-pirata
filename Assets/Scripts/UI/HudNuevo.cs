@@ -56,7 +56,7 @@ public class HudNuevo : MonoBehaviour
     static readonly string[] OrdenMochila =
     {
         Inventario.Madera, Inventario.Palo, Inventario.Fibra, Inventario.Cuerda, Inventario.Piedra,
-        Inventario.Mineral, Inventario.Lingote, Inventario.Canon, Inventario.Coco, Inventario.Fruta
+        Inventario.Mineral, Inventario.Lingote, Inventario.Canon, Inventario.Coco, Inventario.Fruta, Inventario.Carne
     };
 
     void Construir()
@@ -345,7 +345,7 @@ public class HudNuevo : MonoBehaviour
             if (c == null)
             {
                 c = new Componentes.CasillaObjeto(48f);
-                c.alPulsar = _ => { if (t == Inventario.Coco || t == Inventario.Fruta) p.Comer(); else Ventanas.Abrir(VentanaInventario.I); };
+                c.alPulsar = _ => { if (t == Inventario.Coco || t == Inventario.Fruta || t == Inventario.Carne) p.Comer(); else Ventanas.Abrir(VentanaInventario.I); };
                 casillaPor[t] = c;
             }
             c.style.display = DisplayStyle.Flex;
@@ -360,7 +360,7 @@ public class HudNuevo : MonoBehaviour
 
         // Solo se rehace si cambió algo (antes se rehacía ~8 veces por segundo)
         string firma = (ModoCreativo.Activo ? "C" : "") + (inv.Tiene(Inventario.Hacha) ? "H" : "") + (inv.Tiene(Inventario.Pico) ? "P" : "")
-                       + (inv.Tiene(Inventario.Coco) || inv.Tiene(Inventario.Fruta) ? "K" : "") + Teclas.Nombre(Accion.Comer);
+                       + (inv.Tiene(Inventario.Coco) || inv.Tiene(Inventario.Fruta) || inv.Tiene(Inventario.Carne) ? "K" : "") + Teclas.Nombre(Accion.Comer);
         if (firma == firmaHerramientas) return;
         firmaHerramientas = firma;
         herramientas.Clear();
@@ -374,7 +374,7 @@ public class HudNuevo : MonoBehaviour
             if (inv.Tiene(Inventario.Pico)) { herramientas.Add(Herramienta("pico", "Pico")); alguna = true; }
             if (!alguna) herramientas.Add(Estilo.Pequena("tus manos"));
         }
-        if (inv.Tiene(Inventario.Coco) || inv.Tiene(Inventario.Fruta))
+        if (inv.Tiene(Inventario.Coco) || inv.Tiene(Inventario.Fruta) || inv.Tiene(Inventario.Carne))
         {
             var h = Estilo.Hueco(0f, 0f, true); herramientas.Add(h);
             herramientas.Add(Componentes.Indicacion(Teclas.Nombre(Accion.Comer), "comer", 0.8f));
@@ -460,7 +460,8 @@ public class HudNuevo : MonoBehaviour
         velocidad.text = Estilo.Col(nudos.ToString("0.0"), Estilo.Oro) + " nudos  " + Estilo.Col(rumbo.ToString("000") + "° " + Rosa(rumbo), Estilo.Oro);
 
         filaBodega.style.display = bd != null ? DisplayStyle.Flex : DisplayStyle.None;
-        if (bd != null) bodegaTexto.text = "Bodega " + Estilo.Col(bd.Total + "/" + bd.capacidad, Estilo.Texto) + "   " + bd.Cantidad(Inventario.Coco) + " cocos, " + bd.Cantidad(Inventario.Fruta) + " frutas";
+        if (bd != null) bodegaTexto.text = "Bodega " + Estilo.Col(bd.Total + "/" + bd.capacidad, Estilo.Texto) + "   " + bd.Cantidad(Inventario.Coco) + " cocos, " + bd.Cantidad(Inventario.Fruta) + " frutas"
+            + (bd.Cantidad(Inventario.Carne) > 0 ? ", " + bd.Cantidad(Inventario.Carne) + " carne" : "");
         Tripulacion tr = Tripulacion.Mia;
         if (bd != null && p != null && b == p.barco && Pactos.Activos.Count > 0)
             bodegaTexto.text += "\n" + Estilo.Col("Pactos: " + Pactos.Resumen(), new Color(0.45f, 1f, 0.6f));

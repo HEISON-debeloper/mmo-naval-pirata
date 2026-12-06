@@ -474,10 +474,11 @@ public class Personaje : MonoBehaviour
         }
         // La carne de tiburón va al final: llena mucho pero no da de beber
         if (comido == null && inv.Quitar(Inventario.Carne, 1)) comido = Inventario.Carne;
+        if (comido == null && bodega != null && bodega.Consumir(Inventario.Carne)) { comido = Inventario.Carne; desde = " (de la bodega)"; }
         if (comido == null) { Avisar("No llevas comida. Agarra frutas y cocos en la isla"); return; }
         SonidosMundo.Propio("comer", 0.7f);
         if (comido == Inventario.Coco) { sup.Comer(15f, 30f); Avisar("Coco" + desde + ": +15 hambre, +30 sed"); }
-        else if (comido == Inventario.Carne) { sup.Comer(40f, 0f); Avisar("Carne de tiburón: +40 hambre"); }
+        else if (comido == Inventario.Carne) { sup.Comer(40f, 0f); Avisar("Carne de tiburón" + desde + ": +40 hambre"); }
         else { sup.Comer(25f, 8f); Avisar("Fruta" + desde + ": +25 hambre, +8 sed"); }
     }
 

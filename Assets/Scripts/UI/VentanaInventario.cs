@@ -220,7 +220,7 @@ public class VentanaInventario : Ventana
         Bodega bd = BodegaCerca(); Inventario inv = Inv;
         if (bd == null || inv == null) return;
         int n = 0;
-        foreach (string t in new[] { Inventario.Coco, Inventario.Fruta })
+        foreach (string t in new[] { Inventario.Coco, Inventario.Fruta, Inventario.Carne })
             n += aBodega ? bd.Guardar(inv, t, int.MaxValue) : bd.Sacar(inv, t, int.MaxValue);
         if (n > 0) { Sonidos.Reproducir(Sonidos.Tipo.Transferir); Notificaciones.Info((aBodega ? "Guardaste " : "Sacaste ") + n + " de comida"); }
         else Notificaciones.Alerta(aBodega ? (bd.Libre == 0 ? "La bodega está llena" : "No llevas comida") : "La bodega no tiene comida");
@@ -261,7 +261,7 @@ public class VentanaInventario : Ventana
 
         var acciones = Estilo.Columna();
         Personaje p = Personaje.Instancia;
-        if (!elegidoEnBodega && (elegido == Inventario.Coco || elegido == Inventario.Fruta))
+        if (!elegidoEnBodega && (elegido == Inventario.Coco || elegido == Inventario.Fruta || elegido == Inventario.Carne))
             acciones.Add(Boton("Comer  (" + Teclas.Nombre(global::Accion.Comer) + ")", "hambre", () => { p.Comer(); Refrescar(); }, Componentes.Variante.Primario));
         if (bd != null)
         {

@@ -144,11 +144,11 @@ public class Fabricacion : MonoBehaviour
                         return c != null ? "Ahora: " + c.BarrilesPorTanda + " por tanda → " + Mathf.Min(c.BarrilesPorTanda + 1, Canones.MaxNivelBarriles + 1) : null; },
                     hacer = () => { BarcoAbordo().GetComponent<Canones>().nivelBarriles++; return null; },
                     mensaje = "Barriles mejorados" },
-                new Receta { nombre = "Guardar comida", descripcion = "Pasa tus cocos y frutas a la bodega.",
+                new Receta { nombre = "Guardar comida", descripcion = "Pasa tus cocos, frutas y carne a la bodega.",
                     costo = () => Gratis, requisito = RequisitoBarco, mensaje = "",
                     hacer = () => {
                         Bodega b = BodegaActual(true);
-                        int n = b.Guardar(inv, Inventario.Coco) + b.Guardar(inv, Inventario.Fruta);
+                        int n = b.Guardar(inv, Inventario.Coco) + b.Guardar(inv, Inventario.Fruta) + b.Guardar(inv, Inventario.Carne);
                         if (n == 0) return b.Libre == 0 ? "La bodega está llena" : "No llevas comida para guardar";
                         p.Avisar("Guardaste " + n + " de comida. Bodega: " + b.Resumen());
                         return null; } },
@@ -156,7 +156,7 @@ public class Fabricacion : MonoBehaviour
                     costo = () => Gratis, requisito = RequisitoBarco, mensaje = "",
                     hacer = () => {
                         Bodega b = BodegaActual(true);
-                        int n = b.Sacar(inv, Inventario.Coco) + b.Sacar(inv, Inventario.Fruta);
+                        int n = b.Sacar(inv, Inventario.Coco) + b.Sacar(inv, Inventario.Fruta) + b.Sacar(inv, Inventario.Carne);
                         if (n == 0) return "La bodega no tiene comida";
                         p.Avisar("Sacaste " + n + " de comida de la bodega");
                         return null; } },
@@ -203,7 +203,7 @@ public class Fabricacion : MonoBehaviour
         var lista = new List<Receta>();
         var lotes = new (string tipo, int n)[] {
             (Inventario.Madera, 10), (Inventario.Palo, 10), (Inventario.Fibra, 10), (Inventario.Piedra, 10), (Inventario.Cuerda, 5),
-            (Inventario.Mineral, 5), (Inventario.Lingote, 1), (Inventario.Canon, 1), (Inventario.Coco, 5), (Inventario.Fruta, 5) };
+            (Inventario.Mineral, 5), (Inventario.Lingote, 1), (Inventario.Canon, 1), (Inventario.Coco, 5), (Inventario.Fruta, 5), (Inventario.Carne, 2) };
         foreach (var l in lotes)
         {
             string tipo = l.tipo; int n = l.n;

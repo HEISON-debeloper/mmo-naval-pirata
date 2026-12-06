@@ -18,6 +18,7 @@ public class Mercader : MonoBehaviour
         { Inventario.Madera, 2f }, { Inventario.Palo, 1f }, { Inventario.Fibra, 1f }, { Inventario.Piedra, 1f },
         { Inventario.Cuerda, 4f }, { Inventario.Mineral, 5f }, { Inventario.Lingote, 14f }, { Inventario.Canon, 60f },
         { Inventario.Coco, 3f }, { Inventario.Fruta, 3f },
+        { Inventario.Carne, 6f },   // al final: así los precios de las demás cosas en cada isla no cambian
     };
     const float Margen = 1.3f;          // el mercader vende más caro de lo que compra
     const float CambioPorTrato = 0.03f; // cada venta baja el precio 3 % (cada compra lo sube)
@@ -98,11 +99,11 @@ public class Mercader : MonoBehaviour
 
     // ---------- Ventas y compras por cantidad (ventana del mercado) ----------
     // Lo que se mueve de una vez: cada lote mueve el precio un 3 %, así vender 50 maderas baja el precio igual que antes 5 tratos de 10
-    public static readonly string[] SeVende = { Inventario.Madera, Inventario.Palo, Inventario.Fibra, Inventario.Piedra, Inventario.Cuerda, Inventario.Mineral, Inventario.Lingote, Inventario.Canon, Inventario.Coco, Inventario.Fruta };
+    public static readonly string[] SeVende = { Inventario.Madera, Inventario.Palo, Inventario.Fibra, Inventario.Piedra, Inventario.Cuerda, Inventario.Mineral, Inventario.Lingote, Inventario.Canon, Inventario.Coco, Inventario.Fruta, Inventario.Carne };
     public static readonly string[] SeCompra = { Inventario.Canon, Inventario.Lingote, Inventario.Cuerda, Inventario.Madera, Inventario.Coco, Inventario.Fruta };
     public static int Lote(string tipo) =>
         tipo == Inventario.Lingote || tipo == Inventario.Canon ? 1
-        : tipo == Inventario.Cuerda || tipo == Inventario.Mineral || tipo == Inventario.Coco || tipo == Inventario.Fruta ? 5 : 10;
+        : tipo == Inventario.Cuerda || tipo == Inventario.Mineral || tipo == Inventario.Coco || tipo == Inventario.Fruta ? 5 : tipo == Inventario.Carne ? 2 : 10;
 
     // Total de vender (o comprar) n unidades; con aplicar = true además mueve los precios del mercado
     public int Total(string tipo, int n, bool vender, bool aplicar)

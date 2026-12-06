@@ -32,7 +32,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.64.0) Tiburón: que se vea la aleta asomando sobre el agua cuando ronda cerca de la superficie (aviso visual desde el barco).
 - [x] (0.64.1) Tiburón: nube de sangre en el agua al morder (apagada en perfil Bajo).
 - [x] (0.65.0) Tiburón: con 3 golpes en el hocico se rinde y deja carne (comida: +40 hambre, sin sed).
-- [ ] Carne de tiburón: que el mercader la compre y se pueda guardar en la bodega.
+- [x] (0.65.1) Carne de tiburón: que el mercader la compre y se pueda guardar en la bodega (y que se vea en la mochila).
 - [x] (0.63.4) Tiburón: un sonido sordo bajo el agua cuando empieza a embestir, para poder reaccionar.
 
 ## Mejoras grandes (varias horas)
