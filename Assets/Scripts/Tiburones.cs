@@ -5,6 +5,7 @@ using UnityEngine;
 // y se aleja un rato antes de volver. Si sales del agua, se va.
 // Se puede espantar con un golpe en el hocico (clic o botón de espada cuando está cerca), y si tienes poca vida
 // huele la sangre: llega antes y se acerca más rápido. Si buceas cerca de la superficie, al rondar asoma la aleta.
+// Cada mordida deja una nube de sangre en el agua (partículas baratas; apagadas en el perfil Bajo).
 // Es uno solo y muy barato (una malla simple), así que existe en todos los perfiles gráficos, Android incluido.
 public class Tiburones : MonoBehaviour
 {
@@ -32,6 +33,7 @@ public class Tiburones : MonoBehaviour
     Vector3 antes;
     static Mesh malla;
     static Material material;
+    ParticleSystem sangre;   // nube roja que deja la mordida (se crea la primera vez que muerde)
 
     void Awake() { I = this; OrigenFlotante.AlMover += Correr; }
     void OnDestroy() { if (I == this) I = null; OrigenFlotante.AlMover -= Correr; Quitar(); }
@@ -135,6 +137,60 @@ public class Tiburones : MonoBehaviour
         tiburon = null;
     }
 
+    // ---------- Sangre ----------
+    // Al morder suelta una nube roja oscura que se abre despacio y se desvanece en unos segundos
+    void NubeSangre(Vector3 donde)
+    {
+        if (PerfilGrafico.Actual == PerfilGrafico.Nivel.Bajo) return;
+        if (sangre == null) CrearSangre();
+        if (sangre == null) return;
+        int n = Mathf.Max(4, Mathf.RoundToInt(12 * PerfilGrafico.Ahora.particulas));
+        var ep = new ParticleSystem.EmitParams();
+        for (int i = 0; i < n; i++)
+        {
+            ep.position = donde + Random.insideUnitSphere * 0.35f;
+            ep.velocity = Random.insideUnitSphere * 0.35f + Vector3.up * 0.05f;
+            ep.startSize = Random.Range(0.35f, 0.7f);
+            ep.startLifetime = Random.Range(2.5f, 4f);
+            ep.startColor = new Color(Random.Range(0.35f, 0.5f), 0.02f, 0.03f, Random.Range(0.35f, 0.55f));
+            sangre.Emit(ep, 1);
+        }
+    }
+
+    void CrearSangre()
+    {
+        var g = new GameObject("Sangre en el agua");
+        g.transform.SetParent(transform, false);
+        sangre = g.AddComponent<ParticleSystem>();
+        sangre.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = sangre.main;
+        main.loop = true; main.playOnAwake = false;   // en bucle para que siga simulando lo que se emite
+        main.maxParticles = 60; main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.gravityModifier = 0f;
+        var em = sangre.emission; em.enabled = false;   // solo sale con Emit
+        var forma = sangre.shape; forma.enabled = false;
+        // Se abre (crece al doble y medio) y se desvanece
+        var tam = sangre.sizeOverLifetime; tam.enabled = true;
+        tam.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 2.5f));
+        var col = sangre.colorOverLifetime; col.enabled = true;
+        var gr = new Gradient();
+        gr.SetKeys(new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+                   new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(0.8f, 0.4f), new GradientAlphaKey(0f, 1f) });
+        col.color = new ParticleSystem.MinMaxGradient(gr);
+        // Se frena enseguida: la sangre se queda flotando donde fue la mordida
+        var fr = sangre.limitVelocityOverLifetime; fr.enabled = true; fr.limit = 0.05f; fr.dampen = 0.08f;
+        var r = g.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Billboard;
+        r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        Shader sh = Resources.Load<Shader>("Shaders/Lluvia");   // el mismo de la lluvia y las burbujas: transparente, color por partícula
+        if (sh == null) sh = Shader.Find("Pirata/Lluvia");
+        if (sh == null) sh = Shader.Find("Sprites/Default");
+        if (sh == null) { Destroy(g); sangre = null; return; }
+        r.sharedMaterial = new Material(sh);
+        sangre.Play();
+    }
+
     Vector3 PuntoCirculo(Vector3 yo)
     {
         Vector3 q = yo + new Vector3(Mathf.Cos(angulo) * radio, Mathf.Sin(angulo * 0.5f) * 1.5f, Mathf.Sin(angulo) * radio);
@@ -169,6 +225,7 @@ public class Tiburones : MonoBehaviour
                 if ((c - destino).sqrMagnitude < 1.4f * 1.4f)
                 {
                     p.RecibirDano(Mordida);
+                    NubeSangre(Vector3.Lerp(c, destino, 0.5f));
                     Notificaciones.Mostrar("¡Un tiburón te muerde! Sal del agua", Notificaciones.Tipo.Peligro, 2.5f, "alerta");
                     Vibrar();
                     Alejarse();

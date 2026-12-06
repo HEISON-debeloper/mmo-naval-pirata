@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.64.0";
-    public const string Nombre = "Tiburón no atraviesa rocas al embestir";
+    public const string Numero = "0.64.1";
+    public const string Nombre = "Sangre en el agua";
     public static string Texto => "v" + Numero;
 }
