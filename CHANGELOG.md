@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.1 — Fama por capturar  (2026-12-07)
+- Capturar un barco pirata (dejarlo sin tripulación con tu espada o tus marineros) ahora también suma fama, igual que hundirlo.
+- Solo cuenta si pasa cerca de ti (a menos de 400 m). La carta dice «vencidos» en vez de «hundidos».
+
 ## 0.68.0 — Fama pirata  (2026-12-07)
 - Cada barco pirata enemigo que hundes tú (con cañones, barriles en llamas o embistiendo) suma fama.
 - Con la fama ganas títulos: Grumete, Pirata novato, Bucanero, Corsario, Capitán temido, Azote del mar y Terror de los siete mares.

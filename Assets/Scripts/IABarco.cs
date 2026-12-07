@@ -123,6 +123,7 @@ public class IABarco : MonoBehaviour
             cb.FijarVelas(0);
             cb.timonExterno = 0f;
             if (Personaje.Instancia != null) Personaje.Instancia.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "") + " capturado! Ve a su timón y presiona F");
+            Fama.Capturado(this);   // tomar un barco pirata también da fama
         }
         if (Capturado) { EstadoTexto = "Capturado"; cb.timonExterno = 0f; return; }
 

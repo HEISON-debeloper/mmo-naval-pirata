@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Fama pirata: cada barco pirata enemigo que hundes tú (cañón, barril en llamas o espolón) suma fama.
+// Fama pirata: cada barco pirata enemigo que hundes tú (cañón, barril en llamas o espolón) o capturas suma fama.
 // Con la fama llega un título ("Grumete", "Corsario"…) que sale en la carta. Se guarda con la partida.
 // Es el primer paso de la reputación: más adelante la Corona mandará armadas contra los más famosos.
 public static class Fama
@@ -33,13 +33,28 @@ public static class Fama
         if (atacante.gameObject != p.barco.gameObject || victima == atacante) return;
         IABarco ia = victima.GetComponent<IABarco>();
         if (ia == null || ia.Capturado) return;
+        Sumar(p, "Pirata hundido");
+    }
+
+    // Lo llama IABarco cuando un barco pirata se queda sin tripulación (capturado).
+    // Cuenta igual que hundirlo si fue cerca de ti (tu espada, tus marineros o tus cañones lo vaciaron).
+    public static void Capturado(IABarco ia)
+    {
+        Personaje p = Personaje.Instancia;
+        if (ia == null || p == null) return;
+        if ((ia.transform.position - p.transform.position).sqrMagnitude > 400f * 400f) return;   // lejos: no fue cosa tuya
+        Sumar(p, "Pirata capturado");
+    }
+
+    static void Sumar(Personaje p, string que)
+    {
         int antes = Nivel(Hundidos);
         Hundidos++;
         int ahora = Nivel(Hundidos);
         if (ahora > antes)
-            Notificaciones.Mostrar("¡Tu fama crece! Ahora te llaman «" + titulos[ahora] + "» (" + Hundidos + " piratas hundidos)", Notificaciones.Tipo.Exito, 6f, "bandera");
+            Notificaciones.Mostrar("¡Tu fama crece! Ahora te llaman «" + titulos[ahora] + "» (" + Hundidos + " piratas vencidos)", Notificaciones.Tipo.Exito, 6f, "bandera");
         else
-            p.Avisar("Pirata hundido: tu fama crece (" + Hundidos + " hundidos)");
+            p.Avisar(que + ": tu fama crece (" + Hundidos + " vencidos)");
     }
 
     // Nombre del siguiente título (null si ya tienes el más alto)

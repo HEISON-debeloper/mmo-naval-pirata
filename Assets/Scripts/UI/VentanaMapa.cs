@@ -126,10 +126,10 @@ public class VentanaMapa : Ventana
         return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
     }
 
-    // Fama pirata: el título y cuántos piratas hundiste ("Bucanero (4 hundidos, 2 más para Corsario)")
+    // Fama pirata: el título y cuántos piratas venciste ("Bucanero (4 vencidos, 2 más para Corsario)")
     static string FamaTexto()
     {
-        string t = Fama.Titulo + " (" + Fama.Hundidos + (Fama.Hundidos == 1 ? " hundido" : " hundidos")
+        string t = Fama.Titulo + " (" + Fama.Hundidos + (Fama.Hundidos == 1 ? " vencido" : " vencidos")
             + (Fama.Siguiente != null ? ", " + Fama.Faltan + " más para " + Fama.Siguiente : "") + ")";
         return "   ·   " + Estilo.Col("Fama: " + t, Estilo.Oro);
     }
