@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.66.4 — La carne va a la bodega  (2026-12-07)
+- Buceo: si el tiburón se rinde y tu mochila está llena, la carne ya no se pierde: va a la bodega de tu barco si lo tienes a menos de 40 m.
+- El aviso dice cuánta carne fue a la mochila y cuánta a la bodega.
+
 ## 0.66.3 — Descripción de la carne al día  (2026-12-07)
 - La descripción de la carne de tiburón en la mochila decía que solo se come sin cocos ni fruta. Ahora explica que se come al tocarla, y que junto a un horno la tecla de comer la asa primero.
 

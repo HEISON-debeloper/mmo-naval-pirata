@@ -25,6 +25,7 @@ public class Tiburones : MonoBehaviour
     const float VidaSangre = 0.35f;     // con menos de esta parte de la vida, huele la sangre
     const int GolpesRendirse = 3;       // golpes en el hocico para que se rinda
     const int CarneQueDeja = 2;         // trozos de carne que deja al rendirse
+    const float DistanciaBodega = 40f;  // si la mochila está llena, la carne va a la bodega de tu barco si está a menos de esto
 
     enum Fase { Rondar, Embestir, Alejarse }
 
@@ -96,10 +97,26 @@ public class Tiburones : MonoBehaviour
     // Tras varios golpes se rinde: se va del todo, deja carne y pasa un buen rato antes de que llegue otro
     void Rendirse()
     {
-        Inventario inv = Personaje.Instancia != null ? Personaje.Instancia.GetComponent<Inventario>() : null;
+        Personaje p = Personaje.Instancia;
+        Inventario inv = p != null ? p.GetComponent<Inventario>() : null;
         int n = inv != null ? inv.Recibir(Inventario.Carne, CarneQueDeja) : 0;
-        Notificaciones.Mostrar(n > 0 ? "El tiburón se rinde y huye: +" + n + " carne de tiburón"
-                                     : "El tiburón se rinde y huye (no te cabe la carne en la mochila)", Notificaciones.Tipo.Info, 3f);
+        // Lo que no cabe en la mochila va a la bodega de tu barco si está cerca (no se pierde)
+        int aBodega = 0;
+        if (n < CarneQueDeja && p != null && p.barco != null
+            && (p.barco.transform.position - p.transform.position).sqrMagnitude < DistanciaBodega * DistanciaBodega)
+        {
+            Bodega bd = p.barco.GetComponent<Bodega>();
+            if (bd != null)
+            {
+                aBodega = Mathf.Min(CarneQueDeja - n, bd.Libre);
+                if (aBodega > 0) bd.Fijar(Inventario.Carne, bd.Cantidad(Inventario.Carne) + aBodega);
+            }
+        }
+        string msj = n > 0 && aBodega > 0 ? "El tiburón se rinde y huye: +" + n + " carne de tiburón (y " + aBodega + " a la bodega)"
+                   : n > 0 ? "El tiburón se rinde y huye: +" + n + " carne de tiburón"
+                   : aBodega > 0 ? "El tiburón se rinde y huye: +" + aBodega + " carne de tiburón a la bodega del barco (mochila llena)"
+                   : "El tiburón se rinde y huye (no te cabe la carne en la mochila ni en la bodega)";
+        Notificaciones.Mostrar(msj, Notificaciones.Tipo.Info, 3f);
         Quitar();
         tAbajo = 0f;
         tChequeo = Random.Range(40f, 60f);
