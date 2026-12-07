@@ -6,7 +6,7 @@ using UnityEngine;
 //   - Manejan mejor las velas: hasta un 10 % más de empuje con el barco lleno de gente.
 //   - Pelean contra los piratas que te abordan (y a veces cae alguno).
 // A cambio cobran 2 de oro por cabeza cada día del juego y comen: 1 coco o fruta por cada 2 marineros
-// cada 6 horas (primero de la bodega, después de tu mochila). Sin paga o sin comida baja la moral;
+// cada 6 horas (primero de la bodega, después de tu mochila; la carne de tiburón, solo si no queda otra cosa). Sin paga o sin comida baja la moral;
 // con la moral por el suelo, al llegar a un puerto con mercader se van de a uno.
 // Si tu barco se hunde, se pierde la mitad. Si cambias a un barco más chico, los que no caben se quedan en tierra.
 // Escorbuto: los cocos llenan pero no curan. Si pasan 3 días sin comer fruta, la tripulación enferma:
@@ -198,6 +198,8 @@ public class Tripulacion : MonoBehaviour
         {
             if (bd != null && (bd.Consumir(Inventario.Coco) || bd.Consumir(Inventario.Fruta))) { comieron++; continue; }
             if (inv.Quitar(Inventario.Coco, 1) || inv.Quitar(Inventario.Fruta, 1)) { comieron++; continue; }
+            // Si ya no hay cocos ni fruta, se comen la carne de tiburón (llena, pero no cura el escorbuto)
+            if ((bd != null && bd.Consumir(Inventario.Carne)) || inv.Quitar(Inventario.Carne, 1)) { comieron++; continue; }
         }
         if (Pactos.Tiene("oro")) moral = Mathf.Max(0f, moral - 6f);   // el Oro Maldito los pone nerviosos
         if (Escorbuto)
@@ -214,7 +216,7 @@ public class Tripulacion : MonoBehaviour
         else
         {
             moral = Mathf.Max(0f, moral - (comieron == 0 ? 12f : 6f));
-            p.Avisar("La tripulación pasa hambre: lleva cocos o fruta en la bodega");
+            p.Avisar("La tripulación pasa hambre: lleva cocos, fruta o carne en la bodega");
         }
     }
 

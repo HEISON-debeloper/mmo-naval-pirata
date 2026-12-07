@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.66.2 — La tripulación come carne  (2026-12-07)
+- Si en la bodega (o tu mochila) ya no quedan cocos ni fruta, los marineros comen carne de tiburón en vez de pasar hambre.
+- La carne los llena pero no cura el escorbuto: siguen necesitando fruta. La fruta y los cocos se gastan primero.
+
 ## 0.66.1 — Asar con la tecla de comer  (2026-12-06)
 - Junto a un horno, si tienes más hambre que sed, la tecla de comer asa primero la carne de tiburón que lleves (+55 hambre, +15 vida).
 - Antes se comía un coco o una fruta y la carne quedaba guardada. Lejos del horno, todo sigue igual.
