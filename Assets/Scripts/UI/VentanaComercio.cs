@@ -208,10 +208,12 @@ public class VentanaComercio : Ventana
         if (tr == null) return;
         tripEstado.text = tr.Estado;
         tripNota.text = "Cada marinero cuesta " + Tripulacion.PrecioContrato + " oro al contratarlo y cobra " + Tripulacion.Sueldo +
-            " de oro al día. Comen 1 coco o fruta por cada 2 cada 6 horas (de la bodega o de tu mochila).\n" +
+            " de oro al día" + (Fama.NivelActual > 0 ? " (tu fama de «" + Fama.Titulo + "» abarata el contrato)" : "") + ". Comen 1 coco o fruta por cada 2 cada 6 horas (de la bodega o de tu mochila).\n" +
             "Con un marinero por cada 2 cañones recargas hasta un 30 % más rápido; con el barco lleno, las velas empujan un 10 % más; y pelean contra los piratas que te abordan.\n" +
             "Sin paga o sin comida baja la moral, y con la moral muy baja se van en el puerto." +
             (tr.marineros > 0 ? "\nAhora: recarga ×" + tr.FactorRecarga.ToString("0.00") + " · velas ×" + tr.FactorVelas.ToString("0.00") : "");
+        Label lc = contratar.Q<Label>();   // el precio cambia con la fama
+        if (lc != null) lc.text = "Contratar (" + Tripulacion.PrecioContrato + " oro)";
         string no = tr.PuedeContratar();
         contratar.SetEnabled(no == null);
         despedir.SetEnabled(tr.marineros > 0);

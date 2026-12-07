@@ -14,7 +14,8 @@ using UnityEngine;
 public class Tripulacion : MonoBehaviour
 {
     public const int Sueldo = 2;            // oro por marinero y por día
-    public const int PrecioContrato = 30;   // oro por contratar uno
+    public const int PrecioContratoBase = 30;   // oro por contratar uno (sin fama)
+    public static int PrecioContrato => Fama.PrecioContrato(PrecioContratoBase);   // con fama sale más barato
     const float SegundosPorHora = 150f;     // un día del juego = 1 hora real (como el ciclo de día)
     public const float HorasEscorbuto = 72f; // 3 días sin fruta
 

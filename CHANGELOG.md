@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.2 — Marineros por tu fama  (2026-12-07)
+- Con fama, contratar marineros sale más barato: cada título baja 2 de oro el contrato (30 de Grumete, 18 de «Terror de los siete mares»).
+- El botón «Contratar» del mercado muestra el precio al día y la nota de la tripulación avisa que tu fama lo abarata.
+
 ## 0.68.1 — Fama por capturar  (2026-12-07)
 - Capturar un barco pirata (dejarlo sin tripulación con tu espada o tus marineros) ahora también suma fama, igual que hundirlo.
 - Solo cuenta si pasa cerca de ti (a menos de 400 m). La carta dice «vencidos» en vez de «hundidos».

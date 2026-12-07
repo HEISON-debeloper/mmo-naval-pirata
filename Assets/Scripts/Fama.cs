@@ -63,6 +63,12 @@ public static class Fama
         get { int i = Nivel(Hundidos); return i + 1 < titulos.Length ? titulos[i + 1] : null; }
     }
 
+    // Nivel del título (0 = Grumete … 6 = Terror de los siete mares)
+    public static int NivelActual => Nivel(Hundidos);
+
+    // Los marineros quieren navegar con un capitán famoso: cada título baja 2 de oro el contrato (de 30 hasta 18)
+    public static int PrecioContrato(int baseOro) => Mathf.Max(1, baseOro - 2 * NivelActual);
+
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);
     public static void Reiniciar() => Hundidos = 0;
 }

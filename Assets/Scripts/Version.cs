@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.68.1";
-    public const string Nombre = "Fama por capturar";
+    public const string Numero = "0.68.2";
+    public const string Nombre = "Marineros por tu fama";
     public static string Texto => "v" + Numero;
 }
