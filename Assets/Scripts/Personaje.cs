@@ -456,12 +456,16 @@ public class Personaje : MonoBehaviour
         if (hacia.sqrMagnitude > 0.01f) yaw = Mathf.Atan2(hacia.x, hacia.z) * Mathf.Rad2Deg;
     }
 
-    // Come lo que más falta: coco si tienes más sed, fruta si tienes más hambre
+    // Come lo que más falta: coco si tienes más sed, fruta si tienes más hambre (junto a un horno, carne asada)
     public void Comer()
     {
         if (inv == null || sup == null) return;
         if (Lleno()) { Avisar("Estás lleno: no tienes hambre ni sed"); return; }
         bool prefiereCoco = sup.Sed <= sup.Hambre;
+        // Junto a un horno, si lo que más falta es el hambre, se asa primero la carne de tiburón que lleves encima
+        // (llena más y repone vida); los cocos y la fruta quedan para después
+        if (!prefiereCoco && sup.Hambre < Saciado && Horno.HayCerca(transform.position) && inv.Quitar(Inventario.Carne, 1))
+        { Comido(Inventario.Carne, ""); return; }
         string primero = prefiereCoco ? Inventario.Coco : Inventario.Fruta;
         string segundo = prefiereCoco ? Inventario.Fruta : Inventario.Coco;
         string comido = inv.Quitar(primero, 1) ? primero : inv.Quitar(segundo, 1) ? segundo : null;

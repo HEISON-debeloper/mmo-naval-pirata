@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.66.1 — Asar con la tecla de comer  (2026-12-06)
+- Junto a un horno, si tienes más hambre que sed, la tecla de comer asa primero la carne de tiburón que lleves (+55 hambre, +15 vida).
+- Antes se comía un coco o una fruta y la carne quedaba guardada. Lejos del horno, todo sigue igual.
+
 ## 0.66.0 — Carne asada  (2026-12-06)
 - Si comes carne de tiburón junto a un horno de piedra, se asa: +55 hambre (en vez de +40) y repone 15 de vida.
 - Lejos del horno o comida de la bodega del barco sigue igual (+40 hambre). La descripción de la carne en la mochila lo cuenta.
