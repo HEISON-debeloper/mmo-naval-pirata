@@ -26,6 +26,7 @@ public static class ArranqueEscena
         MundoInfinito.Limpias.Clear();
         Mercader.Recordados.Clear();
         Pecios.Todos.Clear();
+        Fama.Reiniciar();
         OrigenFlotante.Reiniciar();
         Pactos.Activos.Clear(); Pactos.Usados.Clear();
         Apariencia.Jugador = new Apariencia.Datos();

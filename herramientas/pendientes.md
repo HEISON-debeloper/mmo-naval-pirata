@@ -45,7 +45,8 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.63.4) Tiburón: un sonido sordo bajo el agua cuando empieza a embestir, para poder reaccionar.
 
 ## Mejoras grandes (varias horas)
-- [ ] Reputación con la Corona: hundir barcos mercantes sube la búsqueda; con mucha, aparecen armadas de la corona.
+- [x] (0.68.0) Fama pirata: hundir piratas enemigos suma fama y da títulos (se ve en la carta y se guarda). Primer paso de la reputación.
+- [ ] Reputación con la Corona: barcos mercantes de la Corona; hundirlos sube la búsqueda; con mucha, aparecen armadas (usar Fama.cs como base).
 - [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.
 - [x] (0.63.0) Tiburones: espantarlos con un golpe en el hocico y que huelan la sangre si tienes poca vida.
 - [x] (0.63.1) El tiburón atravesaba islas y el fondo al dar vueltas: ahora nada por encima del suelo y cambia de sentido.

@@ -20,6 +20,15 @@ public class VidaBarco : MonoBehaviour
     Vector3 posInicio;
     Quaternion rotInicio;
     float tiempoHundido;
+    VidaBarco ultimoAtacante;   // quién le pegó por última vez (para la fama pirata)
+    float tiempoAtacante;
+
+    // Las balas, barriles y espolones avisan quién pegó antes de hacer daño
+    public void GolpeadoPor(VidaBarco quien)
+    {
+        if (quien == null || quien == this) return;
+        ultimoAtacante = quien; tiempoAtacante = Time.time;
+    }
 
     void Awake()
     {
@@ -50,6 +59,7 @@ public class VidaBarco : MonoBehaviour
             BoxCollider bc = GetComponent<BoxCollider>();
             if (!Cubierta.EsPlana(GetComponent<ControlBarco>())) Pecios.Registrar(gameObject, bc != null ? bc.size.z : 20f);   // queda en el mar para siempre (las balsas no)
             if (flot != null) flot.activa = false;
+            if (ultimoAtacante != null && Time.time - tiempoAtacante < 20f) Fama.Hundido(this, ultimoAtacante);
             Debug.Log(name + " se hundió");
         }
     }
@@ -76,6 +86,7 @@ public class VidaBarco : MonoBehaviour
         transform.SetPositionAndRotation(posInicio, rotInicio);
         vida = vidaMaxima;
         Hundido = false;
+        ultimoAtacante = null;
         if (flot != null) flot.activa = true;
         // Tu barco vuelve a flote, pero la carga de la bodega se fue al fondo, y los piratas que te abordaron no vuelven con él
         Personaje p = Personaje.Instancia;
@@ -103,6 +114,8 @@ public class VidaBarco : MonoBehaviour
         // Espolón: si embestí yo con la proa, mi barco casi no sufre; si me embistieron, sufro mucho más
         Espolon mio = GetComponent<Espolon>();
         if (mio != null && c.rigidbody != null && c.rigidbody.GetComponent<VidaBarco>() != null && mio.Golpea(c)) d *= 0.25f;   // el espolón protege contra barcos, no contra rocas
+        VidaBarco otro = c.rigidbody != null ? c.rigidbody.GetComponent<VidaBarco>() : null;
+        if (otro != null) GolpeadoPor(otro);   // embestida o choque entre barcos
         Espolon suyo = c.rigidbody != null ? c.rigidbody.GetComponent<Espolon>() : null;
         if (suyo != null && suyo != mio && suyo.Golpea(c))
         {

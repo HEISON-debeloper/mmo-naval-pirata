@@ -90,7 +90,7 @@ public class VentanaMapa : Ventana
     {
         Navegacion nav = Navegacion.Instancia;
         Personaje pj = Personaje.Instancia;
-        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj) + Corredera(pj) + Barometro(pj);
+        info.text = (nav != null ? "Islas descubiertas: " + nav.CantidadDescubiertas + "   ·   Marcas: " + nav.Marcas.Count : "") + Posicion(pj) + Corredera(pj) + Barometro(pj) + FamaTexto();
         string idCerca = nav != null && pj != null ? nav.IslaParaNombrar(pj.transform.position, out Navegacion.Conocida cc) : null;
         bool yaTiene = idCerca != null && nav.YaNombrada(idCerca);
         islaCerca.text = idCerca == null ? "Acércate a una isla descubierta para ponerle nombre (es para siempre)"
@@ -124,6 +124,14 @@ public class VentanaMapa : Ventana
         float lon = -70f + m.x / (111120f * Mathf.Cos(lat * Mathf.Deg2Rad));
         lon = Mathf.Repeat(lon + 180f, 360f) - 180f;
         return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
+    }
+
+    // Fama pirata: el título y cuántos piratas hundiste ("Bucanero (4 hundidos, 2 más para Corsario)")
+    static string FamaTexto()
+    {
+        string t = Fama.Titulo + " (" + Fama.Hundidos + (Fama.Hundidos == 1 ? " hundido" : " hundidos")
+            + (Fama.Siguiente != null ? ", " + Fama.Faltan + " más para " + Fama.Siguiente : "") + ")";
+        return "   ·   " + Estilo.Col("Fama: " + t, Estilo.Oro);
     }
 
     // Con una corredera en la mochila y a bordo, la carta dice cuántas millas lleva la travesía ("Corredera: 3,4 millas").

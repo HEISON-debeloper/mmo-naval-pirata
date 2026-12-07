@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.67.1";
-    public const string Nombre = "Encías sangrando";
+    public const string Numero = "0.68.0";
+    public const string Nombre = "Fama pirata";
     public static string Texto => "v" + Numero;
 }

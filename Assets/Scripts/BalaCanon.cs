@@ -141,7 +141,7 @@ public class BalaCanon : MonoBehaviour
         if (barril != null) { barril.Explotar(); Devolver(); return; }
         VidaBarco objetivo = c.collider.GetComponentInParent<VidaBarco>();
         SonidosMundo.Uno("canon_impacto", transform.position, objetivo != null ? 1f : 0.6f, 1f, 180f, 0.05f);
-        if (objetivo != null && objetivo != dueno) objetivo.Dano(dano);
+        if (objetivo != null && objetivo != dueno) { objetivo.GolpeadoPor(dueno); objetivo.Dano(dano); }
         if (objetivo != dueno) Astillas(transform.position);
         Devolver();
     }

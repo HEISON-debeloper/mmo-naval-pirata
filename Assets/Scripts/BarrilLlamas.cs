@@ -131,6 +131,7 @@ public class BarrilLlamas : MonoBehaviour
             if (v == null || v == dueno || !tocados.Add(v)) continue;
             Vector3 cerca = c.ClosestPoint(centro);
             float f = 1f - Mathf.Clamp01(Vector3.Distance(cerca, centro) / Radio) * 0.6f;
+            v.GolpeadoPor(dueno);
             v.Dano(Dano * f);
             Rigidbody r = v.GetComponent<Rigidbody>();
             if (r != null) r.AddExplosionForce(r.mass * 4f, centro, Radio * 2f, 0.5f, ForceMode.Impulse);

@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.0 — Fama pirata  (2026-12-07)
+- Cada barco pirata enemigo que hundes tú (con cañones, barriles en llamas o embistiendo) suma fama.
+- Con la fama ganas títulos: Grumete, Pirata novato, Bucanero, Corsario, Capitán temido, Azote del mar y Terror de los siete mares.
+- La carta muestra tu título, cuántos llevas hundidos y cuántos faltan para el siguiente. Se guarda con la partida.
+
 ## 0.67.1 — Encías sangrando  (2026-12-07)
 - Tras 2 días del juego sin fruta, la barra de vida dice «Encías sangrando: come fruta» hasta que comas una (antes solo salía un aviso que se iba).
 - El menú y la pausa ya muestran el nombre de esta versión (seguían con el de la 0.66.4).
