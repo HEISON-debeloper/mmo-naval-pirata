@@ -22,6 +22,7 @@ public class Supervivencia : MonoBehaviour
     public const float VidaConEscorbuto = 0.7f;
     public float HorasSinFruta { get; private set; }   // se guarda con la partida
     public bool Escorbuto => HorasSinFruta >= HorasEscorbuto;
+    public bool PideFruta => !Escorbuto && HorasSinFruta >= HorasEscorbuto - 24f;   // 2 días sin fruta: encías sangrando
     bool avisoFruta, avisoEscorbuto;
 
     Personaje p;
