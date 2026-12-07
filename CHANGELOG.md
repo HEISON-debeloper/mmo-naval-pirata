@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.67.0 — Escorbuto del pirata  (2026-12-07)
+- Tú también puedes enfermar: si pasas 3 días del juego (3 horas reales) sin comer fruta, te da escorbuto.
+- Con escorbuto la vida no pasa del 70 % y la barra de vida dice «Escorbuto: come fruta». Los cocos y la carne no curan.
+- Al segundo día sin fruta llega un aviso. Comer una fruta te cura al instante. Se guarda con la partida.
+
 ## 0.66.4 — La carne va a la bodega  (2026-12-07)
 - Buceo: si el tiburón se rinde y tu mochila está llena, la carne ya no se pierde: va a la bodega de tu barco si lo tienes a menos de 40 m.
 - El aviso dice cuánta carne fue a la mochila y cuánta a la bodega.

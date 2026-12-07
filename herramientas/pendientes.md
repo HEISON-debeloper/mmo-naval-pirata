@@ -39,7 +39,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.66.1) La tecla de comer, junto al horno y con hambre, asa primero la carne en vez de gastar cocos o fruta.
 - [x] (0.66.2) La tripulación come carne de tiburón de la bodega cuando no quedan cocos ni fruta (no cura el escorbuto).
 - [x] (0.66.3) La descripción de la carne en la mochila seguía diciendo que solo se come sin cocos ni fruta.
-- [ ] El propio pirata también puede enfermar de escorbuto si pasa varios días sin fruta (menos vida máxima hasta comerla).
+- [x] (0.67.0) El propio pirata también puede enfermar de escorbuto si pasa varios días sin fruta (menos vida máxima hasta comerla).
 - [x] (0.66.4) Si la mochila está llena cuando el tiburón se rinde, la carne se pierde: que vaya a la bodega si estás cerca de tu barco.
 - [x] (0.63.4) Tiburón: un sonido sordo bajo el agua cuando empieza a embestir, para poder reaccionar.
 

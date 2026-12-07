@@ -2,6 +2,8 @@ using UnityEngine;
 
 // Hambre y sed del personaje. Al llegar a 0 empiezas a perder vida.
 // En el mar no hay comida: hay que llevarla desde la isla en el inventario.
+// Escorbuto del pirata: los cocos y la carne llenan, pero sin fruta durante 3 días del juego (3 horas reales)
+// te da escorbuto: la vida no pasa del 70 % hasta que comas una fruta. Al segundo día ya avisa.
 [RequireComponent(typeof(Personaje))]
 public class Supervivencia : MonoBehaviour
 {
@@ -14,6 +16,13 @@ public class Supervivencia : MonoBehaviour
 
     public float Hambre { get; private set; } = 100f;
     public float Sed { get; private set; } = 100f;
+
+    const float SegundosPorHora = 150f;      // un día del juego = 1 hora real (como la tripulación)
+    public const float HorasEscorbuto = 72f; // 3 días sin fruta
+    public const float VidaConEscorbuto = 0.7f;
+    public float HorasSinFruta { get; private set; }   // se guarda con la partida
+    public bool Escorbuto => HorasSinFruta >= HorasEscorbuto;
+    bool avisoFruta, avisoEscorbuto;
 
     Personaje p;
     float acumulado;
@@ -28,6 +37,19 @@ public class Supervivencia : MonoBehaviour
         Hambre = Mathf.Max(0f, Hambre - 100f / (minutosHambre * 60f) * dt * Pactos.Hambre);   // pactos: Oro Maldito
         Sed = Mathf.Max(0f, Sed - 100f / (minutosSed * 60f) * dt * Pactos.Sed);              // pactos: Sed del Kraken
 
+        HorasSinFruta += dt / SegundosPorHora;
+        if (Escorbuto)
+        {
+            if (!avisoEscorbuto) { avisoEscorbuto = true; p.Avisar("¡Tienes escorbuto! 3 días sin fruta: la vida no pasa del 70 %. Come una fruta"); }
+            float tope = p.vidaMaxima * VidaConEscorbuto;
+            if (p.Vida > tope) p.FijarVida(tope);
+        }
+        else if (HorasSinFruta >= HorasEscorbuto - 24f && !avisoFruta)
+        {
+            avisoFruta = true;
+            p.Avisar("Llevas 2 días sin probar fruta: te sangran las encías. Come una o mañana tendrás escorbuto");
+        }
+
         if (Hambre <= 0f || Sed <= 0f)
         {
             acumulado += danoPorSegundo * dt;
@@ -39,6 +61,21 @@ public class Supervivencia : MonoBehaviour
     {
         Hambre = Mathf.Min(100f, Hambre + hambre);
         Sed = Mathf.Min(100f, Sed + sed);
+    }
+
+    // Comer fruta cura el escorbuto y reinicia la cuenta
+    public void ComioFruta()
+    {
+        if (Escorbuto) Notificaciones.Mostrar("La fruta te cura el escorbuto", Notificaciones.Tipo.Exito, 4f, "fruta");
+        HorasSinFruta = 0f; avisoFruta = false; avisoEscorbuto = false;
+    }
+
+    // Al cargar la partida (sin avisar otra vez si ya estabas enfermo)
+    public void FijarSinFruta(float horas)
+    {
+        HorasSinFruta = Mathf.Clamp(horas, 0f, 10000f);
+        avisoFruta = HorasSinFruta >= HorasEscorbuto - 24f;
+        avisoEscorbuto = Escorbuto;
     }
 
     public void Reiniciar() { Hambre = 100f; Sed = 100f; }

@@ -289,7 +289,7 @@ public class HudNuevo : MonoBehaviour
 
         // Barras: cada cuadro (animación suave)
         Supervivencia s = p.GetComponent<Supervivencia>();
-        vida.Fijar(p.Vida, p.vidaMaxima);
+        vida.Fijar(p.Vida, p.vidaMaxima, s != null && s.Escorbuto ? "Escorbuto: come fruta" : null);
         if (s != null) { hambre.Fijar(s.Hambre, 100f, s.Hambre <= 0f ? "¡Come algo!" : null); sed.Fijar(s.Sed, 100f, s.Sed <= 0f ? "¡Bebe agua de coco!" : null); }
         bool verAire = p.Buceando || Buceo.Aire < Buceo.AireMaximo - 0.05f;
         aire.style.display = verAire ? DisplayStyle.Flex : DisplayStyle.None;

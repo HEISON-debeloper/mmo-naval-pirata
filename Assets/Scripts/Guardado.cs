@@ -38,6 +38,7 @@ public class Guardado : MonoBehaviour
         public int marineros;              // tu tripulación
         public float moral = -1f;          // -1 = partidas viejas
         public float sinFruta;             // horas de la tripulación sin fruta (escorbuto)
+        public float sinFrutaPirata;       // horas del pirata sin fruta (escorbuto propio)
         public float travesia;             // metros de la travesía actual (corredera); 0 si no ibas a bordo
         public List<Cosa> inventario = new List<Cosa>();
 
@@ -172,7 +173,7 @@ public class Guardado : MonoBehaviour
         Tripulacion tr = Tripulacion.Mia;
         if (tr != null) { d.marineros = tr.marineros; d.moral = tr.moral; d.sinFruta = tr.horasSinFruta; }
         Supervivencia sup = p.GetComponent<Supervivencia>();
-        if (sup != null) { d.hambre = sup.Hambre; d.sed = sup.Sed; }
+        if (sup != null) { d.hambre = sup.Hambre; d.sed = sup.Sed; d.sinFrutaPirata = sup.HorasSinFruta; }
         Inventario inv = p.GetComponent<Inventario>();
         if (inv != null) foreach (var c in inv.Todo) if (c.Value > 0) d.inventario.Add(new Cosa { tipo = c.Key, n = c.Value });
 
@@ -370,7 +371,7 @@ public class Guardado : MonoBehaviour
         if (inv != null) foreach (Cosa c in d.inventario) inv.Fijar(c.tipo, c.n);
         p.FijarVida(d.vida);
         Supervivencia sup = p.GetComponent<Supervivencia>();
-        if (sup != null) sup.Fijar(d.hambre, d.sed);
+        if (sup != null) { sup.Fijar(d.hambre, d.sed); sup.FijarSinFruta(Num(d.sinFrutaPirata, 0f)); }
 
         // Primero se lleva al personaje a donde estaba, para que el mundo infinito arme las islas de esa zona
         Vector3 donde = d.tieneBarco && d.aBordo ? d.posBarco : d.posJugador;

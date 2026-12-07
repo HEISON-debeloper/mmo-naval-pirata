@@ -515,7 +515,7 @@ public class Personaje : MonoBehaviour
             { sup.Comer(55f, 0f); FijarVida(Vida + 15f); Avisar("Carne de tiburón asada: +55 hambre, +15 vida"); }
             else { sup.Comer(40f, 0f); Avisar("Carne de tiburón" + desde + ": +40 hambre (asada junto a un horno llena más)"); }
         }
-        else { sup.Comer(25f, 8f); Avisar("Fruta" + desde + ": +25 hambre, +8 sed"); }
+        else { sup.Comer(25f, 8f); sup.ComioFruta(); Avisar("Fruta" + desde + ": +25 hambre, +8 sed"); }
     }
 
     static bool EsEnemigo(ControlBarco b)
