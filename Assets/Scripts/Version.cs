@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.66.2";
-    public const string Nombre = "La tripulación come carne";
+    public const string Numero = "0.66.3";
+    public const string Nombre = "Descripción de la carne al día";
     public static string Texto => "v" + Numero;
 }

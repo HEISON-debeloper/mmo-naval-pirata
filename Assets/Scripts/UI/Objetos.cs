@@ -32,7 +32,7 @@ public static class Objetos
         Agregar(Inventario.Lingote, "Lingote de hierro", "Hierro fundido y listo para forjar cañones y herrajes.", Categoria.Materiales, "lingote", hierro, "Se funde en el horno");
         Agregar(Inventario.Coco, "Coco", "Quita algo de hambre y bastante sed.", Categoria.Comida, "coco", coco, "Palmeras de la isla");
         Agregar(Inventario.Fruta, "Fruta", "Quita bastante hambre y un poco de sed.", Categoria.Comida, "fruta", fruta, "Arbustos frutales de la isla");
-        Agregar(Inventario.Carne, "Carne de tiburón", "Llena mucho el estómago, pero no quita la sed. Se come cuando no te quedan cocos ni fruta. Comida junto a un horno se asa: llena más y repone vida.", Categoria.Comida, "hambre", new Color(0.80f, 0.45f, 0.42f), "Tiburones que se rinden tras tres golpes en el hocico");
+        Agregar(Inventario.Carne, "Carne de tiburón", "Llena mucho el estómago, pero no quita la sed. Tócala para comerla; la tecla de comer la deja para cuando no quedan cocos ni fruta, salvo junto a un horno, donde se asa: llena más y repone vida.", Categoria.Comida, "hambre", new Color(0.80f, 0.45f, 0.42f), "Tiburones que se rinden tras tres golpes en el hocico");
         Agregar(Inventario.Hacha, "Hacha", "Con ella se cortan árboles para sacar madera.", Categoria.Herramientas, "hacha", hierro, "Se fabrica con palos, piedra y cuerda");
         Agregar(Inventario.Pico, "Pico", "Con él se pican las vetas de hierro.", Categoria.Herramientas, "pico", hierro, "Se fabrica con palos, piedra y cuerda");
         Agregar(Inventario.Sextante, "Sextante", "Instrumento de navegación. Con él la carta te dice tu latitud y longitud.", Categoria.Herramientas, "brujula", Estilo.Oro, "Se fabrica con lingotes, madera y cuerda junto a un horno");
