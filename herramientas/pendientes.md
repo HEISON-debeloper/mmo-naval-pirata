@@ -49,6 +49,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.68.1) Capturar un barco pirata (sin tripulación) también suma fama.
 - [x] (0.68.2) La fama abarata el contrato de marineros (2 de oro menos por título).
 - [x] (0.68.3) Con fama los piratas se rinden antes (quedan a la deriva con más vida).
+- [x] (0.68.4) Con fama los piratas se atreven menos a abordarte (cada título -5 % de probabilidad).
 - [ ] Reputación con la Corona: barcos mercantes de la Corona; hundirlos sube la búsqueda; con mucha, aparecen armadas (usar Fama.cs como base).
 - [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.
 - [x] (0.63.0) Tiburones: espantarlos con un golpe en el hocico y que huelan la sangre si tienes poca vida.

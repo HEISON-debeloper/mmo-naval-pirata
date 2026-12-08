@@ -163,7 +163,8 @@ public class IABarco : MonoBehaviour
             EstadoTexto = "Atacando";
             float aJugador = Mathf.Atan2(hacia.x, hacia.z) * Mathf.Rad2Deg;
             // Al empezar el ataque decide si cañonear de costado o ir directo a abordarte
-            if (!decidido) { decidido = true; quiereAbordar = Random.value < probAbordaje && TripulantesVivos() >= 2; }
+            // Con tu fama se atreven menos a abordarte: cada título baja 5 % la probabilidad (de 40 % a 10 %)
+            if (!decidido) { decidido = true; quiereAbordar = Random.value < Mathf.Max(0.05f, probAbordaje - 0.05f * Fama.NivelActual) && TripulantesVivos() >= 2; }
             float a1 = aJugador + 90f, a2 = aJugador - 90f;
             deseado = Mathf.Abs(Mathf.DeltaAngle(rumbo, a1)) < Mathf.Abs(Mathf.DeltaAngle(rumbo, a2)) ? a1 : a2;
             if (dist > 90f) deseado = aJugador + Mathf.DeltaAngle(aJugador, deseado) * 0.45f;
