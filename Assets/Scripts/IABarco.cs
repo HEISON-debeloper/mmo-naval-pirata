@@ -27,6 +27,7 @@ public class IABarco : MonoBehaviour
     [Tooltip("Cuántos piratas pueden estar a la vez en tu barco.")]
     public int maxAbordando = 3;
     bool decidido, quiereAbordar, avisoAbordaje;
+    bool avisoRendido;   // ya avisó al jugador que se rindió (una sola vez por barco)
     float tAbordaje;
 
     // Todos los enemigos activos (más rápido que buscarlos con FindObjectsByType cada frame)
@@ -162,7 +163,17 @@ public class IABarco : MonoBehaviour
             cb.FijarVelas(0);
             cb.timonExterno = 0f;
             // Ante un capitán muy temido (desde «Capitán temido») se rinden de verdad: no disparan más
-            if (Fama.NivelActual >= 4) { EstadoTexto = "Rendido, a la deriva"; return; }
+            if (Fama.NivelActual >= 4)
+            {
+                EstadoTexto = "Rendido, a la deriva";
+                // La primera vez avisa al jugador si está cerca, para que sepa que puede ir a abordarlo sin peligro
+                if (!avisoRendido && p != null && (p.transform.position - pos).sqrMagnitude < 400f * 400f)
+                {
+                    avisoRendido = true;
+                    p.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "") + " se rinde! Abórdalo y su tripulación se lanzará al agua");
+                }
+                return;
+            }
             EstadoTexto = "Dañado, a la deriva";
             IntentarDisparar(hacia, dist);
             return;

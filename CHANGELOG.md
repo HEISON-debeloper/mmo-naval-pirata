@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.8 — Se rinde  (2026-12-08)
+- Cuando un pirata se rinde ante tu fama (desde «Capitán temido»), te llega un aviso: «¡… se rinde! Abórdalo y su tripulación se lanzará al agua».
+- Solo avisa una vez por barco y si estás a menos de 400 m, así sabes cuándo puedes acercarte sin peligro.
+
 ## 0.68.7 — Precio de pirata  (2026-12-08)
 - Con fama, los mercaderes no te regatean: cada título sube un 2 % lo que te pagan al vender (hasta +12 % con «Terror de los siete mares»).
 - La nota de arriba del mercado avisa cuánto más te pagan por tu fama. Comprar sigue costando igual.
