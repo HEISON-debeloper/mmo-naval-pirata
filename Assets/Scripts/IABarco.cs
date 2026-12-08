@@ -150,9 +150,11 @@ public class IABarco : MonoBehaviour
 
         if (danado)
         {
-            EstadoTexto = "Dañado, a la deriva";
             cb.FijarVelas(0);
             cb.timonExterno = 0f;
+            // Ante un capitán muy temido (desde «Capitán temido») se rinden de verdad: no disparan más
+            if (Fama.NivelActual >= 4) { EstadoTexto = "Rendido, a la deriva"; return; }
+            EstadoTexto = "Dañado, a la deriva";
             IntentarDisparar(hacia, dist);
             return;
         }

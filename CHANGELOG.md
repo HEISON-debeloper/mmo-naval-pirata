@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.5 — Bandera blanca  (2026-12-08)
+- Desde el título «Capitán temido», los piratas que quedan a la deriva se rinden de verdad: dejan de dispararte.
+- Su estado dice «Rendido, a la deriva». Así puedes acercarte a abordarlos sin recibir andanadas.
+
 ## 0.68.4 — No se atreven  (2026-12-07)
 - Con fama, los piratas enemigos se atreven menos a abordarte: cada título baja un 5 % la probabilidad de que vengan directo a saltar a tu cubierta (de 40 % a 10 % con «Terror de los siete mares»).
 - Prefieren cañonear de costado, así que el combate es más de artillería cuanto más famoso eres.
