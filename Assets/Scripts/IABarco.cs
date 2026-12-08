@@ -129,7 +129,8 @@ public class IABarco : MonoBehaviour
 
         Personaje p = Personaje.Instancia;
         bool jugadorABordo = p != null && p.SobreBarco(cb);
-        bool danado = vida != null && vida.vida < vida.vidaMaxima * umbralDanado;
+        // Con tu fama los piratas te temen: se dan por vencidos antes (cada título sube 3 % el umbral, hasta 68 %)
+        bool danado = vida != null && vida.vida < vida.vidaMaxima * (umbralDanado + 0.03f * Fama.NivelActual);
 
         Vector3 pos = transform.position;
         Vector3 adelante = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;

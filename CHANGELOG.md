@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.3 — Te temen  (2026-12-07)
+- Con fama, los piratas enemigos se rinden antes: cada título sube un 3 % la vida a la que se dejan a la deriva (de 50 % a 68 % con «Terror de los siete mares»).
+- Así es más fácil abordarlos y capturarlos cuanto más famoso eres.
+
 ## 0.68.2 — Marineros por tu fama  (2026-12-07)
 - Con fama, contratar marineros sale más barato: cada título baja 2 de oro el contrato (30 de Grumete, 18 de «Terror de los siete mares»).
 - El botón «Contratar» del mercado muestra el precio al día y la nota de la tripulación avisa que tu fama lo abarata.
