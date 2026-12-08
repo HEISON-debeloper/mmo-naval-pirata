@@ -69,6 +69,10 @@ public static class Fama
     // Los marineros quieren navegar con un capitán famoso: cada título baja 2 de oro el contrato (de 30 hasta 18)
     public static int PrecioContrato(int baseOro) => Mathf.Max(1, baseOro - 2 * NivelActual);
 
+    // Los mercaderes no regatean con un pirata temido: cada título sube 2 % lo que te pagan al vender (hasta +12 %).
+    // Siempre por debajo del margen del mercader (30 %), así comprar y revender en la misma isla no da oro gratis.
+    public static float BonoVenta => 1f + 0.02f * NivelActual;
+
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);
     public static void Reiniciar() => Hundidos = 0;
 }

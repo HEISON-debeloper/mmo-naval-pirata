@@ -12,6 +12,7 @@ public class VentanaComercio : Ventana
 
     readonly Componentes.Pestanas pestanas;
     readonly VisualElement listaVender, listaComprar;
+    readonly Label nota;   // la nota de arriba cambia si tu fama sube lo que te pagan
     readonly Label oro, isla, tripEstado, tripNota, rumorTexto;
     readonly Button contratar, despedir, rumor, rumorAltar;
     readonly List<Articulo> articulos = new List<Articulo>();
@@ -40,7 +41,7 @@ public class VentanaComercio : Ventana
         oro = Estilo.Etiqueta("0", Estilo.TamTitulo * 0.85f, Estilo.Oro, Estilo.FuenteNegrita); oro.style.marginLeft = 6f;
         cab.Add(oro);
         Contenido.Add(cab);
-        var nota = Estilo.Pequena("Cada isla paga distinto: lleva lo barato de una a donde es caro. Vender mucho de lo mismo baja el precio un rato.");
+        nota = Estilo.Pequena(NotaBase);
         nota.style.marginBottom = 8f;
         Contenido.Add(nota);
 
@@ -107,6 +108,11 @@ public class VentanaComercio : Ventana
 
     protected override float Refrescos => 4f;
 
+    const string NotaBase = "Cada isla paga distinto: lleva lo barato de una a donde es caro. Vender mucho de lo mismo baja el precio un rato.";
+    static string NotaFama => Fama.NivelActual > 0
+        ? NotaBase + " Por tu fama de «" + Fama.Titulo + "» te pagan un " + Mathf.RoundToInt((Fama.BonoVenta - 1f) * 100f) + " % más al vender."
+        : NotaBase;
+
     // Abrir directamente con un artículo (desde la mochila)
     public void Elegir(string tipo, bool vender) { elegirTipo = tipo; elegirVender = vender; }
 
@@ -126,6 +132,7 @@ public class VentanaComercio : Ventana
         if (m == null || inv == null) { if (Abierta) Ventanas.Cerrar(this); return; }
         Titulo = "Mercado de " + m.isla;
         isla.text = "Mercader de " + Estilo.Col(m.isla, Estilo.Oro);
+        nota.text = NotaFama;
         int o = inv.Cantidad(Inventario.Oro);
         oro.text = o.ToString("N0");
         foreach (var a in articulos) Pintar(a, m, inv, o);

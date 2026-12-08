@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.7 — Precio de pirata  (2026-12-08)
+- Con fama, los mercaderes no te regatean: cada título sube un 2 % lo que te pagan al vender (hasta +12 % con «Terror de los siete mares»).
+- La nota de arriba del mercado avisa cuánto más te pagan por tu fama. Comprar sigue costando igual.
+
 ## 0.68.6 — Al agua  (2026-12-08)
 - Si subes a la cubierta de un pirata rendido (desde «Capitán temido»), su tripulación se lanza al agua sin pelear.
 - El barco queda capturado al instante y suma fama, listo para tomar su timón.

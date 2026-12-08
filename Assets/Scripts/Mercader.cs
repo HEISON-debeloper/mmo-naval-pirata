@@ -84,7 +84,7 @@ public class Mercader : MonoBehaviour
     float Factor(string tipo) => (region.TryGetValue(tipo, out float r) ? r : 1f) * (mercado.TryGetValue(tipo, out float m) ? m : 1f);
 
     // Lo que te paga por n unidades
-    public int PrecioVenta(string tipo, int n) => Mathf.Max(1, Mathf.RoundToInt(PrecioBase[tipo] * Factor(tipo) * n));
+    public int PrecioVenta(string tipo, int n) => Mathf.Max(1, Mathf.RoundToInt(PrecioBase[tipo] * Factor(tipo) * Fama.BonoVenta * n));
     // Lo que te cobra por n unidades
     public int PrecioCompra(string tipo, int n) => Mathf.Max(1, Mathf.RoundToInt(PrecioBase[tipo] * Factor(tipo) * Margen * n));
 
@@ -115,7 +115,7 @@ public class Mercader : MonoBehaviour
         while (n > 0)
         {
             int q = Mathf.Min(lote, n);
-            float precio = PrecioBase[tipo] * r * mk * q * (vender ? 1f : Margen);
+            float precio = PrecioBase[tipo] * r * mk * q * (vender ? Fama.BonoVenta : Margen);   // con fama te pagan un poco más
             // Vender redondea hacia abajo y comprar hacia arriba: si no, comprar un lote y venderlo de a uno daba oro gratis
             total += vender ? Mathf.FloorToInt(precio) : Mathf.Max(1, Mathf.CeilToInt(precio));
             mk = vender ? Mathf.Max(0.5f, mk - CambioPorTrato) : Mathf.Min(1.6f, mk + CambioPorTrato);
@@ -126,7 +126,7 @@ public class Mercader : MonoBehaviour
     }
 
     // Precio de una unidad ahora mismo (para mostrar)
-    public float Unidad(string tipo, bool vender) => PrecioBase.ContainsKey(tipo) ? PrecioBase[tipo] * Factor(tipo) * (vender ? 1f : Margen) : 0f;
+    public float Unidad(string tipo, bool vender) => PrecioBase.ContainsKey(tipo) ? PrecioBase[tipo] * Factor(tipo) * (vender ? Fama.BonoVenta : Margen) : 0f;
 
     // Cuántas unidades se pueden comprar con este oro
     public int MaxCompra(string tipo, int oro)
