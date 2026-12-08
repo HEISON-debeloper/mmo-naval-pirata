@@ -546,6 +546,7 @@ public class Brujula : VisualElement
 {
     const float Ancho = 440f, Alto = 36f, GradosVisibles = 180f, DistanciaIslas = 2500f, DistanciaMarcas = 3000f;
     static readonly Color ColorMarca = new Color(1f, 0.5f, 0.38f);
+    static readonly Color ColorRendido = new Color(0.95f, 0.94f, 0.9f);   // blanco como su bandera
     // Texto bajo cada marca (" m · Pecio de ..."), armado una sola vez por nombre para no crear texto cada cuadro
     readonly Dictionary<string, string> sufijoMarca = new Dictionary<string, string>();
     readonly VisualElement franja, aguja;
@@ -650,7 +651,17 @@ public class Brujula : VisualElement
             if (e == null) continue;
             Vector3 v = Plano(e.transform.position - p.transform.position);
             if (v.magnitude > 600f) continue;
-            Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), " m");
+            if (e.Capturado)
+            {
+                // Ya es tuyo: si no es tu barco ni en el que vas, se marca en oro para no perderlo de vista
+                ControlBarco cb = e.GetComponent<ControlBarco>();
+                if (cb == p.barco || cb == p.BarcoActual) continue;
+                Marcador(n++, rumbo, RumboDe(v), "barco", Estilo.Oro, Mathf.RoundToInt(v.magnitude), " m · capturado");
+            }
+            else if (e.Rendido)   // bandera blanca: se puede abordar sin peligro
+                Marcador(n++, rumbo, RumboDe(v), "bandera", ColorRendido, Mathf.RoundToInt(v.magnitude), " m · rendido");
+            else
+                Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), " m");
         }
         for (int i = n; i < marcadores.Count; i++) { Ver(marcadores[i].icono, false); Ver(marcadores[i].dist, false); }
     }

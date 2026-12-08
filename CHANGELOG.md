@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.11 — Rendidos en la brújula  (2026-12-08)
+- En la brújula, los piratas rendidos salen con una bandera blanca y «rendido» en vez de la calavera roja: sabes a cuál ir a abordar.
+- Los barcos que ya capturaste dejan de salir como enemigos: se marcan en oro con «capturado» (salvo el que llevas).
+
 ## 0.68.10 — Bandera izada al capturar  (2026-12-08)
 - Al capturar un pirata que se había rendido, su bandera blanca baja y vuelve a ondear la pirata: el barco ya es tuyo.
 - Antes seguía con la bandera blanca mientras lo navegabas (y al volver a abrir la partida cambiaba sola).

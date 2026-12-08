@@ -46,6 +46,8 @@ public class IABarco : MonoBehaviour
     Tripulante[] tripulantes = new Tripulante[0];
 
     public bool Capturado { get; private set; }
+    // Rendido ante tu fama (bandera blanca): no dispara y se puede abordar sin pelear
+    public bool Rendido { get; private set; }
     public string EstadoTexto { get; private set; } = "Patrullando";
 
     ControlBarco cb;
@@ -90,6 +92,7 @@ public class IABarco : MonoBehaviour
     void Reiniciar()
     {
         Capturado = false;
+        Rendido = false;
         avisoRendido = false;
         PonerBanderaBlanca(false);   // vuelve a izar su bandera pirata
         cb.controlActivo = false;
@@ -152,6 +155,7 @@ public class IABarco : MonoBehaviour
             cb.timonExterno = 0f;
             if (Personaje.Instancia != null) Personaje.Instancia.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "") + " capturado! Ve a su timón y presiona F");
             Fama.Capturado(this);   // tomar un barco pirata también da fama
+            Rendido = false;
             PonerBanderaBlanca(false);   // ya es tuyo: vuelve a ondear la bandera pirata (no la blanca de rendido)
         }
         if (Capturado) { EstadoTexto = "Capturado"; cb.timonExterno = 0f; return; }
@@ -194,6 +198,7 @@ public class IABarco : MonoBehaviour
             if (Fama.NivelActual >= 4)
             {
                 EstadoTexto = "Rendido, a la deriva";
+                Rendido = true;
                 PonerBanderaBlanca(true);   // se ve de lejos que ya no pelea
                 // La primera vez avisa al jugador si está cerca, para que sepa que puede ir a abordarlo sin peligro
                 if (!avisoRendido && p != null && (p.transform.position - pos).sqrMagnitude < 400f * 400f)
