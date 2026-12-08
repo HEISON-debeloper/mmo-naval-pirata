@@ -142,6 +142,15 @@ public class IABarco : MonoBehaviour
 
         if (jugadorABordo)
         {
+            // Rendidos ante un capitán muy temido: al verte en su cubierta se lanzan al agua sin pelear.
+            // Al quedar sin nadie a bordo, el barco pasa a capturado (con su fama) en el siguiente cuadro.
+            if (danado && Fama.NivelActual >= 4 && TripulantesEnCasa() > 0)
+            {
+                foreach (Tripulante t in tripulantes)
+                    if (t != null && !t.Muerto && t.Barco == cb) Destroy(t.gameObject);
+                SonidosMundo.Uno("chapuzon", pos, 1f, 1.1f, 40f, 0.5f);
+                if (p != null) p.Avisar("¡Se rinden! Su tripulación se lanza al agua");
+            }
             EstadoTexto = "¡Abordaje!";
             cb.FijarVelas(0);
             cb.timonExterno = 0f;
