@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.9 — Bandera blanca en el palo  (2026-12-08)
+- Los piratas que se rinden ante tu fama (desde «Capitán temido») cambian su bandera por una blanca en el palo mayor.
+- Así ves de lejos cuáles ya no pelean y puedes abordarlos sin peligro. Si el barco vuelve a aparecer, iza otra vez su bandera pirata.
+
 ## 0.68.8 — Se rinde  (2026-12-08)
 - Cuando un pirata se rinde ante tu fama (desde «Capitán temido»), te llega un aviso: «¡… se rinde! Abórdalo y su tripulación se lanzará al agua».
 - Solo avisa una vez por barco y si estás a menos de 400 m, así sabes cuándo puedes acercarte sin peligro.

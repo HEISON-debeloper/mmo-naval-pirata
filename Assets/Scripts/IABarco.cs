@@ -28,6 +28,10 @@ public class IABarco : MonoBehaviour
     public int maxAbordando = 3;
     bool decidido, quiereAbordar, avisoAbordaje;
     bool avisoRendido;   // ya avisó al jugador que se rindió (una sola vez por barco)
+    Renderer bandera;      // la bandera del palo mayor (se cambia por una blanca al rendirse)
+    Material banderaOriginal;
+    bool banderaBlanca;
+    static Material matBlanca;
     float tAbordaje;
 
     // Todos los enemigos activos (más rápido que buscarlos con FindObjectsByType cada frame)
@@ -86,9 +90,32 @@ public class IABarco : MonoBehaviour
     void Reiniciar()
     {
         Capturado = false;
+        avisoRendido = false;
+        PonerBanderaBlanca(false);   // vuelve a izar su bandera pirata
         cb.controlActivo = false;
         if (canones != null) canones.controlJugador = false;
         CrearTripulacion();
+    }
+
+    // Cambia la bandera del palo mayor por una blanca (rendido) o devuelve la suya.
+    // Es la misma pieza del barco con otro material: no suma mallas y funciona igual en todos los perfiles.
+    void PonerBanderaBlanca(bool blanca)
+    {
+        if (blanca == banderaBlanca) return;
+        if (bandera == null)
+        {
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+                if (r.name == "Bandera") { bandera = r; banderaOriginal = r.sharedMaterial; break; }
+            if (bandera == null) return;   // barco sin bandera: nada que cambiar
+        }
+        if (blanca && matBlanca == null)
+        {
+            Shader sh = Shader.Find("Universal Render Pipeline/Lit");
+            if (sh == null) sh = Shader.Find("Standard");
+            matBlanca = new Material(sh) { name = "Bandera blanca", color = new Color(0.95f, 0.94f, 0.9f) };
+        }
+        bandera.sharedMaterial = blanca ? matBlanca : banderaOriginal;
+        banderaBlanca = blanca;
     }
 
     // El enemigo más cercano a un punto (para las teclas de prueba y el modo creativo)
@@ -166,6 +193,7 @@ public class IABarco : MonoBehaviour
             if (Fama.NivelActual >= 4)
             {
                 EstadoTexto = "Rendido, a la deriva";
+                PonerBanderaBlanca(true);   // se ve de lejos que ya no pelea
                 // La primera vez avisa al jugador si está cerca, para que sepa que puede ir a abordarlo sin peligro
                 if (!avisoRendido && p != null && (p.transform.position - pos).sqrMagnitude < 400f * 400f)
                 {
