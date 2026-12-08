@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.10 — Bandera izada al capturar  (2026-12-08)
+- Al capturar un pirata que se había rendido, su bandera blanca baja y vuelve a ondear la pirata: el barco ya es tuyo.
+- Antes seguía con la bandera blanca mientras lo navegabas (y al volver a abrir la partida cambiaba sola).
+
 ## 0.68.9 — Bandera blanca en el palo  (2026-12-08)
 - Los piratas que se rinden ante tu fama (desde «Capitán temido») cambian su bandera por una blanca en el palo mayor.
 - Así ves de lejos cuáles ya no pelean y puedes abordarlos sin peligro. Si el barco vuelve a aparecer, iza otra vez su bandera pirata.
