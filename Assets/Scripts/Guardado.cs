@@ -40,6 +40,7 @@ public class Guardado : MonoBehaviour
         public float sinFruta;             // horas de la tripulación sin fruta (escorbuto)
         public float sinFrutaPirata;       // horas del pirata sin fruta (escorbuto propio)
         public int famaHundidos;           // piratas enemigos que hundiste (fama pirata)
+        public int busquedaCorona;         // mercantes de la Corona que hundiste o capturaste (0 en partidas viejas)
         public bool hayEncargo;            // encargo de caza del mercader: celda y nombre del pirata buscado
         public Vector2Int encargoCelda;
         public string encargoNombre = "";
@@ -216,6 +217,7 @@ public class Guardado : MonoBehaviour
                 d.islas.Add(new IslaConocida { id = kv.Key, nombre = kv.Value.nombre, centro = OrigenFlotante.AMundo(kv.Value.centro), orilla = kv.Value.orilla, mercado = kv.Value.mercado, propio = kv.Value.propio });
         if (nav != null) d.travesia = d.aBordo ? nav.TravesiaMetros : 0f;
         d.famaHundidos = Fama.Hundidos;
+        d.busquedaCorona = Fama.Busqueda;
         d.hayEncargo = Fama.EncargoParaGuardar(out d.encargoCelda, out d.encargoNombre, out d.encargoRecompensa);
         if (nav != null) foreach (var m in nav.Marcas) d.marcas.Add(new Navegacion.Marca { nombre = m.nombre, pos = OrigenFlotante.AMundo(m.pos), icono = m.icono });
         // La estela guarda los cortes con y = 1 (NaN no se puede escribir en el archivo)
@@ -380,6 +382,7 @@ public class Guardado : MonoBehaviour
         Supervivencia sup = p.GetComponent<Supervivencia>();
         if (sup != null) { sup.Fijar(d.hambre, d.sed); sup.FijarSinFruta(Num(d.sinFrutaPirata, 0f)); }
         Fama.Fijar(d.famaHundidos);
+        Fama.FijarBusqueda(d.busquedaCorona);
         if (d.hayEncargo) Fama.FijarEncargo(d.encargoCelda, d.encargoNombre, d.encargoRecompensa);
 
         // Primero se lleva al personaje a donde estaba, para que el mundo infinito arme las islas de esa zona

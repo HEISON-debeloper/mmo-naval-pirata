@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.71.0 — La Corona te anota  (2026-12-09)
+- Hundir o capturar un mercante de la Corona ya no queda sin consecuencias: la Corona te anota.
+- Según cuántos lleves: «Te vigilan» (1), «Te buscan» (3) y «Orden de captura» (6). Al subir de nivel te llega un aviso.
+- La carta lo muestra junto a tu fama («Corona: …») y se guarda con la partida. Es el primer paso para que salga la armada.
+
 ## 0.70.0 — Velas de la Corona  (2026-12-09)
 - Nuevos barcos: mercantes de la Corona. En una de cada cuatro zonas con barco, en vez de un pirata navega un mercante con bandera azul.
 - No te atacan: siguen su ruta. En la brújula salen como un barco azul con «Corona».

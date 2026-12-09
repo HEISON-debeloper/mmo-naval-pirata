@@ -64,7 +64,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.69.3) Encargo de caza: al alejarte, su celda se descargaba y el encargo se perdía; ahora espera a que reaparezca.
 - [x] (0.69.4) Encargo de caza: si el buscado te persigue fuera de su celda y guardas (o lo dejas atrás), vuelve a nacer en su celda.
 - [x] (0.70.0) Corona, paso 1: mercantes de la Corona (1 de cada 4 celdas con barco), bandera azul, no atacan, no dan fama.
-- [ ] Corona, paso 2: hundir o capturar mercantes sube la «búsqueda» (guardada); se ve en la carta.
+- [x] (0.71.0) Corona, paso 2: hundir o capturar mercantes sube la «búsqueda» (guardada); se ve en la carta.
 - [ ] Corona, paso 3: el mercante huye a toda vela al recibir un cañonazo.
 - [ ] Corona, paso 4: con mucha búsqueda aparecen barcos de la armada que sí te persiguen.
 - [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.

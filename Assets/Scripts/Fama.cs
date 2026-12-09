@@ -33,7 +33,7 @@ public static class Fama
         if (atacante.gameObject != p.barco.gameObject || victima == atacante) return;
         IABarco ia = victima.GetComponent<IABarco>();
         if (ia == null || ia.Capturado) return;
-        if (ia.deCorona) { p.Avisar("Hundiste un mercante de la Corona: no suma fama pirata"); return; }
+        if (ia.deCorona) { SumarBusqueda("Hundiste un mercante de la Corona"); return; }
         Sumar(p, "Pirata hundido");
         CobrarEncargo(p, ia);
     }
@@ -45,7 +45,7 @@ public static class Fama
         Personaje p = Personaje.Instancia;
         if (ia == null || p == null) return;
         if ((ia.transform.position - p.transform.position).sqrMagnitude > 400f * 400f) return;   // lejos: no fue cosa tuya
-        if (ia.deCorona) return;   // un mercante no es un pirata vencido
+        if (ia.deCorona) { SumarBusqueda("Capturaste un mercante de la Corona"); return; }   // no es un pirata vencido, pero la Corona lo anota
         Sumar(p, "Pirata capturado");
         CobrarEncargo(p, ia);
     }
@@ -208,6 +208,39 @@ public static class Fama
     // Siempre por debajo del margen del mercader (30 %), así comprar y revender en la misma isla no da oro gratis.
     public static float BonoVenta => 1f + 0.02f * NivelActual;
 
+    // ---------- Búsqueda de la Corona ----------
+    // Cada mercante de la Corona que hundes o capturas cerca la anota: no suma fama pirata, pero la Corona te busca.
+    // Se guarda con la partida y sale en la carta. Más adelante, con mucha búsqueda, saldrá la armada a por ti.
+    public static int Busqueda { get; private set; }
+
+    static readonly int[] umbralesBusqueda = { 1, 3, 6 };
+    static readonly string[] nivelesBusqueda = { "Te vigilan", "Te buscan", "Orden de captura" };
+
+    // Cómo te ve la Corona ("" si aún no la has atacado)
+    public static string NivelBusqueda
+    {
+        get
+        {
+            string t = "";
+            for (int i = 0; i < umbralesBusqueda.Length; i++) if (Busqueda >= umbralesBusqueda[i]) t = nivelesBusqueda[i];
+            return t;
+        }
+    }
+
+    static void SumarBusqueda(string que)
+    {
+        string antes = NivelBusqueda;
+        Busqueda++;
+        string ahora = NivelBusqueda;
+        if (ahora != antes)
+            Notificaciones.Mostrar(que + ". La Corona te anota: «" + ahora + "» (" + Busqueda + (Busqueda == 1 ? " mercante" : " mercantes") + ")",
+                Notificaciones.Tipo.Alerta, 6f, "bandera");
+        else if (Personaje.Instancia != null)
+            Personaje.Instancia.Avisar(que + ": la Corona te busca (" + Busqueda + " mercantes)");
+    }
+
+    public static void FijarBusqueda(int n) => Busqueda = Mathf.Clamp(n, 0, 100000);
+
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);
-    public static void Reiniciar() { Hundidos = 0; encargo = null; RecompensaEncargo = 0; pendiente = false; }
+    public static void Reiniciar() { Hundidos = 0; Busqueda = 0; encargo = null; RecompensaEncargo = 0; pendiente = false; }
 }

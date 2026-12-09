@@ -131,7 +131,10 @@ public class VentanaMapa : Ventana
     {
         string t = Fama.Titulo + " (" + Fama.Hundidos + (Fama.Hundidos == 1 ? " vencido" : " vencidos")
             + (Fama.Siguiente != null ? ", " + Fama.Faltan + " más para " + Fama.Siguiente : "") + ")";
-        return "   ·   " + Estilo.Col("Fama: " + t, Estilo.Oro);
+        string corona = Fama.Busqueda > 0
+            ? "   ·   " + Estilo.Col("Corona: " + Fama.NivelBusqueda + " (" + Fama.Busqueda + (Fama.Busqueda == 1 ? " mercante)" : " mercantes)"), Estilo.Mal)
+            : "";
+        return "   ·   " + Estilo.Col("Fama: " + t, Estilo.Oro) + corona;
     }
 
     // Con una corredera en la mochila y a bordo, la carta dice cuántas millas lleva la travesía ("Corredera: 3,4 millas").

@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.70.0";
-    public const string Nombre = "Velas de la Corona";
+    public const string Numero = "0.71.0";
+    public const string Nombre = "La Corona te anota";
     public static string Texto => "v" + Numero;
 }
