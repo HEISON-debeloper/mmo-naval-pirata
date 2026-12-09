@@ -198,6 +198,14 @@ public class IABarco : MonoBehaviour
             if (Fama.NivelActual >= 4)
             {
                 EstadoTexto = "Rendido, a la deriva";
+                bool alAgua = false;
+                if (!Rendido)
+                {
+                    // Los que ya habían saltado a tu cubierta dejan de pelear y se lanzan al agua
+                    foreach (Tripulante t in tripulantes)
+                        if (t != null && !t.Muerto && t.Barco != null && t.Barco != cb) { Destroy(t.gameObject); alAgua = true; }
+                    if (alAgua) SonidosMundo.Uno("chapuzon", pos, 1f, 1.1f, 40f, 0.5f);
+                }
                 Rendido = true;
                 PonerBanderaBlanca(true);   // se ve de lejos que ya no pelea
                 // La primera vez avisa al jugador si está cerca, para que sepa que puede ir a abordarlo sin peligro
@@ -206,6 +214,7 @@ public class IABarco : MonoBehaviour
                     avisoRendido = true;
                     p.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "") + " se rinde! Abórdalo y su tripulación se lanzará al agua");
                 }
+                else if (alAgua && p != null) p.Avisar("Los piratas que te abordaban se rinden y se lanzan al agua");
                 return;
             }
             EstadoTexto = "Dañado, a la deriva";

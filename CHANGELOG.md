@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.68.12 — Abordaje rendido  (2026-12-08)
+- Si un pirata se rinde ante tu fama mientras sus hombres te abordan, los que estaban en tu cubierta dejan de pelear y se lanzan al agua.
+- Antes seguían peleando contigo aunque su barco ya tuviera la bandera blanca.
+
 ## 0.68.11 — Rendidos en la brújula  (2026-12-08)
 - En la brújula, los piratas rendidos salen con una bandera blanca y «rendido» en vez de la calavera roja: sabes a cuál ir a abordar.
 - Los barcos que ya capturaste dejan de salir como enemigos: se marcan en oro con «capturado» (salvo el que llevas).
