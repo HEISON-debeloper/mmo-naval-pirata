@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.69.3";
-    public const string Nombre = "El buscado espera";
+    public const string Numero = "0.69.4";
+    public const string Nombre = "El buscado vuelve";
     public static string Texto => "v" + Numero;
 }

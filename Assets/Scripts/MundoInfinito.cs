@@ -137,7 +137,7 @@ public class MundoInfinito : MonoBehaviour
                 IABarco ia = g.GetComponent<IABarco>();
                 if (ia != null && ia.Capturado) { sueltos.RemoveAt(i); continue; }
                 Vector3 d = g.transform.position - foco;
-                if (d.x * d.x + d.z * d.z > 1500f * 1500f) { Destroy(g); sueltos.RemoveAt(i); }
+                if (d.x * d.x + d.z * d.z > 1500f * 1500f) { Fama.AlPerderse(ia); Destroy(g); sueltos.RemoveAt(i); }   // el buscado vuelve a su celda
             }
             foreach (var kv in celdas)
                 foreach (GameObject g in kv.Value)
