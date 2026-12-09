@@ -244,6 +244,8 @@ public class MundoInfinito : MonoBehaviour
         // Si mientras se armaba te alejaste y la celda se quitó, el barco sobra
         if (!celdas.TryGetValue(c, out List<GameObject> lista) || Limpias.Contains(c)) { Destroy(e); yield break; }
         lista.Add(e); celdaDe[e] = c;
+        IABarco ia = e.GetComponent<IABarco>();
+        if (ia != null) { ia.celda = c; ia.deCelda = true; Fama.AlAparecer(ia); }   // ¿es el pirata de un encargo guardado?
     }
 
     void OnDisable() => armando = false;   // una corrutina cortada no deja el mundo sin piratas

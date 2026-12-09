@@ -18,6 +18,9 @@ public class IABarco : MonoBehaviour
     [Tooltip("Si es del mundo infinito: patrulla alrededor de este punto en vez de alrededor del jugador.")]
     public bool patrullaPropia;
     public Vector3 casa;
+    // Celda del mundo infinito donde nació (para reconocer al pirata del encargo de caza al volver a abrir la partida)
+    [HideInInspector] public Vector2Int celda;
+    [HideInInspector] public bool deCelda;
     public float radioPatrulla = 250f;
     public float distanciaDisparo = 100f;
     [Tooltip("Por debajo de esta fracción del casco, arría velas (queda a la deriva).")]

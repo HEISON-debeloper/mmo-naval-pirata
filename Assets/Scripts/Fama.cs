@@ -50,9 +50,13 @@ public static class Fama
 
     // ---------- Encargo de caza ----------
     // El mercader señala un pirata que asola su ruta y paga una recompensa si lo hundes o lo capturas tú.
-    // No se guarda con la partida: al volver a abrirla, el encargo se pierde.
+    // Se guarda con la partida por la celda donde nace el pirata: el mundo sale igual, así que al volver a abrirla
+    // el mismo pirata reaparece en su celda y vuelve a ser el buscado (si lo hundiste o se fue de su celda, se pierde).
     static IABarco encargo;
     public static int RecompensaEncargo { get; private set; }
+    static bool pendiente;              // encargo cargado de la partida cuyo pirata aún no aparece
+    static Vector2Int celdaPendiente;
+    static string nombrePendiente;
 
     // El pirata buscado (null si no hay encargo o ya no sirve: destruido o capturado lejos de ti)
     public static IABarco Encargo
@@ -60,8 +64,37 @@ public static class Fama
         get
         {
             if (encargo != null && encargo.Capturado) encargo = null;
+            if (pendiente && MundoInfinito.Limpias.Contains(celdaPendiente)) { pendiente = false; RecompensaEncargo = 0; }   // su celda quedó vacía
             return encargo;
         }
+    }
+
+    // Para guardar: la celda y el nombre del pirata buscado (también si aún no reaparece tras cargar)
+    public static bool EncargoParaGuardar(out Vector2Int celda, out string nombre, out int recompensa)
+    {
+        IABarco e = Encargo;
+        if (e != null && e.deCelda) { celda = e.celda; nombre = e.name; recompensa = RecompensaEncargo; return true; }
+        celda = celdaPendiente; nombre = nombrePendiente; recompensa = RecompensaEncargo;
+        return e == null && pendiente;
+    }
+
+    // Al cargar la partida: el encargo queda esperando a que su pirata aparezca (o se toma ya si está creado)
+    public static void FijarEncargo(Vector2Int celda, string nombre, int recompensa)
+    {
+        encargo = null; pendiente = false; RecompensaEncargo = 0;
+        if (string.IsNullOrEmpty(nombre) || recompensa <= 0 || MundoInfinito.Limpias.Contains(celda)) return;
+        celdaPendiente = celda; nombrePendiente = nombre; pendiente = true;
+        RecompensaEncargo = Mathf.Clamp(recompensa, 1, 100000);
+        foreach (IABarco e in IABarco.Registrados) { AlAparecer(e); if (!pendiente) break; }
+    }
+
+    // Lo llama MundoInfinito al crear un pirata en su celda
+    public static void AlAparecer(IABarco ia)
+    {
+        if (!pendiente || ia == null || !ia.deCelda || ia.Capturado) return;
+        if (ia.celda != celdaPendiente || ia.name != nombrePendiente) return;
+        encargo = ia;
+        pendiente = false;
     }
 
     public static string NombreDe(IABarco ia) => ia == null ? "" : ia.name.Replace(" enemigo", "").Replace(" pirata", "");
@@ -83,6 +116,7 @@ public static class Fama
         }
         if (mejor == null) return false;
         encargo = mejor;
+        pendiente = false;
         // Más paga cuanto más tripulación lleva (de 4 marineros: 90 de oro)
         RecompensaEncargo = 50 + 10 * Mathf.Max(1, mejor.tripulacion);
         return true;
@@ -127,5 +161,5 @@ public static class Fama
     public static float BonoVenta => 1f + 0.02f * NivelActual;
 
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);
-    public static void Reiniciar() { Hundidos = 0; encargo = null; RecompensaEncargo = 0; }
+    public static void Reiniciar() { Hundidos = 0; encargo = null; RecompensaEncargo = 0; pendiente = false; }
 }
