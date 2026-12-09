@@ -34,6 +34,7 @@ public static class Fama
         IABarco ia = victima.GetComponent<IABarco>();
         if (ia == null || ia.Capturado) return;
         Sumar(p, "Pirata hundido");
+        CobrarEncargo(p, ia);
     }
 
     // Lo llama IABarco cuando un barco pirata se queda sin tripulación (capturado).
@@ -44,6 +45,58 @@ public static class Fama
         if (ia == null || p == null) return;
         if ((ia.transform.position - p.transform.position).sqrMagnitude > 400f * 400f) return;   // lejos: no fue cosa tuya
         Sumar(p, "Pirata capturado");
+        CobrarEncargo(p, ia);
+    }
+
+    // ---------- Encargo de caza ----------
+    // El mercader señala un pirata que asola su ruta y paga una recompensa si lo hundes o lo capturas tú.
+    // No se guarda con la partida: al volver a abrirla, el encargo se pierde.
+    static IABarco encargo;
+    public static int RecompensaEncargo { get; private set; }
+
+    // El pirata buscado (null si no hay encargo o ya no sirve: destruido o capturado lejos de ti)
+    public static IABarco Encargo
+    {
+        get
+        {
+            if (encargo != null && encargo.Capturado) encargo = null;
+            return encargo;
+        }
+    }
+
+    public static string NombreDe(IABarco ia) => ia == null ? "" : ia.name.Replace(" enemigo", "").Replace(" pirata", "");
+
+    // Busca el pirata más cercano al mercader (entre 150 m y 3 km) que siga peleando. Devuelve false si no hay ninguno.
+    public static bool Encargar(Vector3 desde)
+    {
+        IABarco mejor = null;
+        float dMejor = float.MaxValue;
+        foreach (IABarco e in IABarco.Registrados)
+        {
+            if (e == null || e.Capturado || e.Rendido) continue;
+            VidaBarco v = e.GetComponent<VidaBarco>();
+            if (v != null && v.Hundido) continue;
+            Vector3 d = e.transform.position - desde; d.y = 0f;
+            float m = d.magnitude;
+            if (m < 150f || m > 3000f || m >= dMejor) continue;
+            dMejor = m; mejor = e;
+        }
+        if (mejor == null) return false;
+        encargo = mejor;
+        // Más paga cuanto más tripulación lleva (de 4 marineros: 90 de oro)
+        RecompensaEncargo = 50 + 10 * Mathf.Max(1, mejor.tripulacion);
+        return true;
+    }
+
+    static void CobrarEncargo(Personaje p, IABarco ia)
+    {
+        if (ia == null || ia != encargo) return;
+        Inventario inv = p.GetComponent<Inventario>();
+        if (inv != null) inv.Agregar(Inventario.Oro, RecompensaEncargo);
+        Notificaciones.Mostrar("¡Encargo cumplido! El mercader te paga " + RecompensaEncargo + " de oro por " + NombreDe(ia),
+            Notificaciones.Tipo.Exito, 6f, "moneda");
+        encargo = null;
+        RecompensaEncargo = 0;
     }
 
     static void Sumar(Personaje p, string que)
@@ -74,5 +127,5 @@ public static class Fama
     public static float BonoVenta => 1f + 0.02f * NivelActual;
 
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);
-    public static void Reiniciar() => Hundidos = 0;
+    public static void Reiniciar() { Hundidos = 0; encargo = null; RecompensaEncargo = 0; }
 }

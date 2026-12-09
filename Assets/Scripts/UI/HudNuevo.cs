@@ -650,7 +650,8 @@ public class Brujula : VisualElement
         {
             if (e == null) continue;
             Vector3 v = Plano(e.transform.position - p.transform.position);
-            if (v.magnitude > 600f) continue;
+            bool buscado = e == Fama.Encargo;   // el pirata del encargo del mercader se ve desde más lejos
+            if (v.magnitude > (buscado ? 3000f : 600f)) continue;
             if (e.Capturado)
             {
                 // Ya es tuyo: si no es tu barco ni en el que vas, se marca en oro para no perderlo de vista
@@ -661,7 +662,7 @@ public class Brujula : VisualElement
             else if (e.Rendido)   // bandera blanca: se puede abordar sin peligro
                 Marcador(n++, rumbo, RumboDe(v), "bandera", ColorRendido, Mathf.RoundToInt(v.magnitude), " m · rendido");
             else
-                Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), " m");
+                Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), buscado ? " m · se busca" : " m");
         }
         for (int i = n; i < marcadores.Count; i++) { Ver(marcadores[i].icono, false); Ver(marcadores[i].dist, false); }
     }

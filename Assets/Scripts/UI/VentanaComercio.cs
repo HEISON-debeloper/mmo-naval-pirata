@@ -13,8 +13,8 @@ public class VentanaComercio : Ventana
     readonly Componentes.Pestanas pestanas;
     readonly VisualElement listaVender, listaComprar;
     readonly Label nota;   // la nota de arriba cambia si tu fama sube lo que te pagan
-    readonly Label oro, isla, tripEstado, tripNota, rumorTexto;
-    readonly Button contratar, despedir, rumor, rumorAltar;
+    readonly Label oro, isla, tripEstado, tripNota, rumorTexto, encargoTexto;
+    readonly Button contratar, despedir, rumor, rumorAltar, encargo;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -101,6 +101,16 @@ public class VentanaComercio : Ventana
         rumorAltar = Componentes.Boton("Rumor de altar (" + PrecioRumorAltar + " oro)", ComprarRumorAltar, "pergamino", Componentes.Variante.Normal, 36f);
         rumorAltar.style.marginTop = 8f; rumorAltar.style.alignSelf = Align.FlexStart;
         cr.Add(rumorAltar);
+        // Encargo de caza: el mercader señala un pirata que asola su ruta y paga si lo hundes o lo capturas
+        var re = Estilo.Pequena("Hay piratas que asaltan a los mercaderes. Pide un encargo (gratis): te dicen cuál y te pagan una recompensa si lo hundes o lo capturas. En la brújula sale con «se busca».");
+        re.style.whiteSpace = WhiteSpace.Normal; re.style.marginTop = 16f;
+        cr.Add(re);
+        encargoTexto = Estilo.Etiqueta("", Estilo.TamTexto, Estilo.Texto, Estilo.FuenteMedia);
+        encargoTexto.style.whiteSpace = WhiteSpace.Normal; encargoTexto.style.marginTop = 8f;
+        cr.Add(encargoTexto);
+        encargo = Componentes.Boton("Pedir un encargo", PedirEncargo, "calavera", Componentes.Variante.Normal, 36f);
+        encargo.style.marginTop = 8f; encargo.style.alignSelf = Align.FlexStart;
+        cr.Add(encargo);
 
         foreach (string t in Mercader.SeVende) Crear(t, true, listaVender);
         foreach (string t in Mercader.SeCompra) Crear(t, false, listaComprar);
@@ -147,6 +157,7 @@ public class VentanaComercio : Ventana
 
     void PintarRumor(int oroTengo)
     {
+        PintarEncargo();
         rumorAltar.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorAltar);
         Pecios.Pecio pend = Pecios.PecioDeRumor;
         Personaje yo = P;
@@ -175,6 +186,34 @@ public class VentanaComercio : Ventana
         if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Pactos.MarcaAltar + " (" + isla + ")", pos = centro });
         Notificaciones.Mostrar("«En " + isla + ", " + Lugar(centro - yo.transform.position) + ", brilla un altar verde. Cuidado con lo que pidas.» Quedó marcado en tu carta.",
             Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
+        Actualizar();
+    }
+
+    // ---------- Encargo de caza ----------
+    void PintarEncargo()
+    {
+        IABarco buscado = Fama.Encargo;
+        Personaje yo = P;
+        if (buscado != null && yo != null)
+        {
+            encargoTexto.text = "Se busca: " + Estilo.Col(Fama.NombreDe(buscado), Estilo.Oro) + ", " + Lugar(buscado.transform.position - yo.transform.position) +
+                ". Recompensa: " + Fama.RecompensaEncargo + " de oro.";
+            encargo.SetEnabled(false);
+            return;
+        }
+        encargoTexto.text = "";
+        encargo.SetEnabled(true);
+    }
+
+    void PedirEncargo()
+    {
+        Mercader m = M; Personaje yo = P;
+        if (m == null || yo == null || Fama.Encargo != null) return;
+        if (!Fama.Encargar(m.transform.position))
+        { Notificaciones.Info("«Hoy no hay piratas cerca de esta isla.» Prueba más tarde o en otro puerto."); return; }
+        IABarco buscado = Fama.Encargo;
+        Notificaciones.Mostrar("«" + Fama.NombreDe(buscado) + " nos asalta " + Lugar(buscado.transform.position - yo.transform.position) +
+            ". Húndelo o captúralo y te pago " + Fama.RecompensaEncargo + " de oro.»", Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
         Actualizar();
     }
 

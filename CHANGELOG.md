@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.69.0 — Se busca  (2026-12-08)
+- Nuevo encargo de caza: en la pestaña «Rumores» del mercado, «Pedir un encargo» (gratis). El mercader te dice qué pirata asalta su ruta y dónde está.
+- Si lo hundes o lo capturas tú, te paga una recompensa (50 de oro más 10 por cada pirata de su tripulación).
+- En la brújula ese pirata sale con «se busca» y se ve hasta 3 km (los demás, a 600 m). El encargo no se guarda con la partida.
+
 ## 0.68.12 — Abordaje rendido  (2026-12-08)
 - Si un pirata se rinde ante tu fama mientras sus hombres te abordan, los que estaban en tu cubierta dejan de pelear y se lanzan al agua.
 - Antes seguían peleando contigo aunque su barco ya tuviera la bandera blanca.
