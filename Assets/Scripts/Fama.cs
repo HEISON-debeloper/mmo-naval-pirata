@@ -57,6 +57,26 @@ public static class Fama
     static bool pendiente;              // encargo cargado de la partida cuyo pirata aún no aparece
     static Vector2Int celdaPendiente;
     static string nombrePendiente;
+    static Vector2Int encargoCelda;     // celda y nombre del buscado, apuntados al tomarlo (el barco destruido ya no los da)
+    static string encargoNombre;
+    static bool encargoDeCelda;
+
+    // Nombre del pirata buscado mientras su barco no está cargado (te alejaste de su zona); "" si no hay
+    public static string NombrePendiente
+    {
+        get
+        {
+            IABarco e = Encargo;   // actualiza el estado
+            return e == null && pendiente && RecompensaEncargo > 0 ? nombrePendiente.Replace(" enemigo", "").Replace(" pirata", "") : "";
+        }
+    }
+
+    static void Tomar(IABarco ia)
+    {
+        encargo = ia;
+        pendiente = false;
+        encargoDeCelda = ia.deCelda; encargoCelda = ia.celda; encargoNombre = ia.name;
+    }
 
     // El pirata buscado (null si no hay encargo o ya no sirve: destruido o capturado lejos de ti)
     public static IABarco Encargo
@@ -64,6 +84,13 @@ public static class Fama
         get
         {
             if (encargo != null && encargo.Capturado) encargo = null;
+            // Te alejaste y su celda se descargó (el barco se destruyó sin hundirse): el encargo espera a que reaparezca
+            if (!ReferenceEquals(encargo, null) && encargo == null)
+            {
+                if (encargoDeCelda && !MundoInfinito.Limpias.Contains(encargoCelda))
+                { celdaPendiente = encargoCelda; nombrePendiente = encargoNombre; pendiente = true; }
+                encargo = null;
+            }
             if (pendiente && MundoInfinito.Limpias.Contains(celdaPendiente)) { pendiente = false; RecompensaEncargo = 0; }   // su celda quedó vacía
             return encargo;
         }
@@ -93,8 +120,7 @@ public static class Fama
     {
         if (!pendiente || ia == null || !ia.deCelda || ia.Capturado) return;
         if (ia.celda != celdaPendiente || ia.name != nombrePendiente) return;
-        encargo = ia;
-        pendiente = false;
+        Tomar(ia);
     }
 
     public static string NombreDe(IABarco ia) => ia == null ? "" : ia.name.Replace(" enemigo", "").Replace(" pirata", "");
@@ -115,8 +141,7 @@ public static class Fama
             dMejor = m; mejor = e;
         }
         if (mejor == null) return false;
-        encargo = mejor;
-        pendiente = false;
+        Tomar(mejor);
         // Más paga cuanto más tripulación lleva (de 4 marineros: 90 de oro)
         RecompensaEncargo = 50 + 10 * Mathf.Max(1, mejor.tripulacion);
         return true;

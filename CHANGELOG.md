@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.69.3 — El buscado espera  (2026-12-09)
+- Si te alejas mucho del pirata del encargo de caza, el encargo ya no se pierde: cuando vuelves a su zona, su barco reaparece y sigue siendo el buscado.
+- Mientras está lejos, el mercader lo recuerda en «Rumores» («Se busca: …, lejos de aquí») con su recompensa. Pedir otro encargo lo reemplaza.
+
 ## 0.69.2 — Encargo guardado  (2026-12-09)
 - El encargo de caza ya se guarda con la partida: al volver a abrir el juego, el mismo pirata sigue siendo el buscado, con su recompensa.
 - Vuelve a salir con «se busca» en la brújula y en la carta en cuanto su barco reaparece cerca. Si se había ido de su zona persiguiéndote, el encargo se pierde.

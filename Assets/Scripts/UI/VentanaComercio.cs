@@ -201,7 +201,11 @@ public class VentanaComercio : Ventana
             encargo.SetEnabled(false);
             return;
         }
-        encargoTexto.text = "";
+        // Te alejaste de su zona: el encargo sigue en pie y el pirata vuelve a salir al regresar (pedir otro lo reemplaza)
+        string lejos = Fama.NombrePendiente;
+        encargoTexto.text = lejos.Length > 0
+            ? "Se busca: " + Estilo.Col(lejos, Estilo.Oro) + ", lejos de aquí (vuelve a su zona para verlo). Recompensa: " + Fama.RecompensaEncargo + " de oro."
+            : "";
         encargo.SetEnabled(true);
     }
 
