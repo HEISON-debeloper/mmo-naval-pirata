@@ -33,6 +33,7 @@ public static class Fama
         if (atacante.gameObject != p.barco.gameObject || victima == atacante) return;
         IABarco ia = victima.GetComponent<IABarco>();
         if (ia == null || ia.Capturado) return;
+        if (ia.deCorona) { p.Avisar("Hundiste un mercante de la Corona: no suma fama pirata"); return; }
         Sumar(p, "Pirata hundido");
         CobrarEncargo(p, ia);
     }
@@ -44,6 +45,7 @@ public static class Fama
         Personaje p = Personaje.Instancia;
         if (ia == null || p == null) return;
         if ((ia.transform.position - p.transform.position).sqrMagnitude > 400f * 400f) return;   // lejos: no fue cosa tuya
+        if (ia.deCorona) return;   // un mercante no es un pirata vencido
         Sumar(p, "Pirata capturado");
         CobrarEncargo(p, ia);
     }
@@ -116,6 +118,8 @@ public static class Fama
     {
         encargo = null; pendiente = false; RecompensaEncargo = 0;
         if (string.IsNullOrEmpty(nombre) || recompensa <= 0) return;
+        // Partida de antes de la 0.70.0: si en su celda ahora navega un mercante de la Corona, el buscado ya no sale
+        if (MundoInfinito.Instancia != null && MundoInfinito.Instancia.EsDeCorona(celda)) return;
         // Si te perseguía fuera de su zona al guardar, su celda quedó marcada como vacía; el buscado sigue vivo
         // (hundido o capturado no se guarda), así que vuelve a nacer en su celda
         MundoInfinito.Limpias.Remove(celda);
@@ -151,7 +155,7 @@ public static class Fama
         float dMejor = float.MaxValue;
         foreach (IABarco e in IABarco.Registrados)
         {
-            if (e == null || e.Capturado || e.Rendido) continue;
+            if (e == null || e.Capturado || e.Rendido || e.deCorona) continue;
             VidaBarco v = e.GetComponent<VidaBarco>();
             if (v != null && v.Hundido) continue;
             Vector3 d = e.transform.position - desde; d.y = 0f;

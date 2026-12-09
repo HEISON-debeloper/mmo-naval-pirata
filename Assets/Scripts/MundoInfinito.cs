@@ -189,6 +189,10 @@ public class MundoInfinito : MonoBehaviour
         }
     }
 
+    // Una de cada cuatro celdas lleva un mercante de la Corona en vez de un pirata (siempre la misma celda).
+    // No usa las tiradas de la celda, así las islas y los piratas de siempre salen igual que antes.
+    public bool EsDeCorona(Vector2Int c) => (Hash(c, 4241) & 0x7fffffff) % 100 < 25;
+
     void Generar(Vector2Int c)
     {
         var lista = new List<GameObject>();
@@ -285,7 +289,8 @@ public class MundoInfinito : MonoBehaviour
             while (it.MoveNext()) yield return null;
             GameObject g = res.barco;
             if (g == null) yield break;
-            g.name = FormaBarco.Nombre(molde, a, b, cp) + " pirata";
+            bool corona = EsDeCorona(c);
+            g.name = FormaBarco.Nombre(molde, a, b, cp) + (corona ? " de la Corona" : " pirata");
 
             // Cañones: entre la mitad y todas las ranuras, y a veces los de proa y popa
             Canones cn = g.GetComponent<Canones>();
@@ -301,6 +306,7 @@ public class MundoInfinito : MonoBehaviour
             ia.materialTripulante = tripulante;
             ia.materialEspada = espada;
             ia.patrullaPropia = true;
+            ia.deCorona = corona;   // mercante: navega su ruta y no ataca
             ia.casa = g.transform.position;   // (si el origen flotante se corrió mientras se armaba, pos ya no vale)
             ia.radioPatrulla = 220f;
             ia.distanciaAlerta = 260f + L * 2f;

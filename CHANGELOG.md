@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.70.0 — Velas de la Corona  (2026-12-09)
+- Nuevos barcos: mercantes de la Corona. En una de cada cuatro zonas con barco, en vez de un pirata navega un mercante con bandera azul.
+- No te atacan: siguen su ruta. En la brújula salen como un barco azul con «Corona».
+- Puedes abordarlos o hundirlos (su tripulación se defiende), pero no suman fama pirata ni sirven para el encargo de caza.
+
 ## 0.69.4 — El buscado vuelve  (2026-12-09)
 - Si el pirata del encargo de caza te persigue lejos de su zona y guardas la partida, el encargo ya no se pierde: al volver a abrirla, su barco reaparece en su zona y sigue siendo el buscado.
 - Lo mismo si lo dejas muy atrás mientras te persigue: vuelve a su zona y el encargo espera.

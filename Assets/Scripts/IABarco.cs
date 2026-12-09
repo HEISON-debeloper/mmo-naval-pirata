@@ -21,6 +21,8 @@ public class IABarco : MonoBehaviour
     // Celda del mundo infinito donde nació (para reconocer al pirata del encargo de caza al volver a abrir la partida)
     [HideInInspector] public Vector2Int celda;
     [HideInInspector] public bool deCelda;
+    // Mercante de la Corona: navega su ruta sin atacarte, lleva bandera azul y hundirlo no da fama pirata
+    [HideInInspector] public bool deCorona;
     public float radioPatrulla = 250f;
     public float distanciaDisparo = 100f;
     [Tooltip("Por debajo de esta fracción del casco, arría velas (queda a la deriva).")]
@@ -34,7 +36,7 @@ public class IABarco : MonoBehaviour
     Renderer bandera;      // la bandera del palo mayor (se cambia por una blanca al rendirse)
     Material banderaOriginal;
     bool banderaBlanca;
-    static Material matBlanca;
+    static Material matBlanca, matCorona;
     float tAbordaje;
 
     // Todos los enemigos activos (más rápido que buscarlos con FindObjectsByType cada frame)
@@ -71,6 +73,7 @@ public class IABarco : MonoBehaviour
         puntoRuta = NuevoPunto();
         CrearTripulacion();
         if (GetComponent<Botin>() == null) gameObject.AddComponent<Botin>();   // lo que lleva en la bodega
+        if (deCorona) PonerBanderaCorona();
         Invoke(nameof(ArmarExtremos), 0.2f);   // después de que Canones reparta los de costado
     }
 
@@ -122,6 +125,24 @@ public class IABarco : MonoBehaviour
         }
         bandera.sharedMaterial = blanca ? matBlanca : banderaOriginal;
         banderaBlanca = blanca;
+    }
+
+    // Los mercantes de la Corona llevan su bandera azul (la misma pieza con otro material, como la blanca).
+    // Queda como su bandera propia: al rendirse cambia a blanca y al capturarlo vuelve la azul.
+    void PonerBanderaCorona()
+    {
+        if (bandera == null)
+            foreach (Renderer r in GetComponentsInChildren<Renderer>(true))
+                if (r.name == "Bandera") { bandera = r; break; }
+        if (bandera == null) return;
+        if (matCorona == null)
+        {
+            Shader sh = Shader.Find("Universal Render Pipeline/Lit");
+            if (sh == null) sh = Shader.Find("Standard");
+            matCorona = new Material(sh) { name = "Bandera de la Corona", color = new Color(0.16f, 0.27f, 0.62f) };
+        }
+        banderaOriginal = matCorona;
+        if (!banderaBlanca) bandera.sharedMaterial = matCorona;
     }
 
     // El enemigo más cercano a un punto (para las teclas de prueba y el modo creativo)
@@ -252,7 +273,7 @@ public class IABarco : MonoBehaviour
         }
         else
         {
-            EstadoTexto = "Patrullando";
+            EstadoTexto = deCorona ? "Mercante de la Corona" : "Patrullando";
             decidido = false;
             Vector3 r = puntoRuta - pos; r.y = 0f;
             if (r.magnitude < 40f) { puntoRuta = NuevoPunto(); r = puntoRuta - pos; }
@@ -328,7 +349,7 @@ public class IABarco : MonoBehaviour
     Rigidbody Objetivo()
     {
         Personaje p = Personaje.Instancia;
-        if (p == null) return null;
+        if (p == null || deCorona) return null;   // un mercante no busca pelea
         // El barco donde vas (el tuyo o uno capturado); si estás abordando a otro pirata, tu barco propio
         ControlBarco suyo = null;
         ControlBarco abordo = p.estado != Personaje.Estado.Libre ? p.BarcoActual : null;

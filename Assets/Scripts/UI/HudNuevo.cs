@@ -547,6 +547,7 @@ public class Brujula : VisualElement
     const float Ancho = 440f, Alto = 36f, GradosVisibles = 180f, DistanciaIslas = 2500f, DistanciaMarcas = 3000f;
     static readonly Color ColorMarca = new Color(1f, 0.5f, 0.38f);
     static readonly Color ColorRendido = new Color(0.95f, 0.94f, 0.9f);   // blanco como su bandera
+    static readonly Color ColorCorona = new Color(0.45f, 0.62f, 0.95f);   // azul como la bandera de la Corona
     // Texto bajo cada marca (" m · Pecio de ..."), armado una sola vez por nombre para no crear texto cada cuadro
     readonly Dictionary<string, string> sufijoMarca = new Dictionary<string, string>();
     readonly VisualElement franja, aguja;
@@ -661,6 +662,8 @@ public class Brujula : VisualElement
             }
             else if (e.Rendido)   // bandera blanca: se puede abordar sin peligro
                 Marcador(n++, rumbo, RumboDe(v), "bandera", ColorRendido, Mathf.RoundToInt(v.magnitude), " m · rendido");
+            else if (e.deCorona)   // mercante: no ataca
+                Marcador(n++, rumbo, RumboDe(v), "barco", ColorCorona, Mathf.RoundToInt(v.magnitude), " m · Corona");
             else
                 Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), buscado ? " m · se busca" : " m");
         }
