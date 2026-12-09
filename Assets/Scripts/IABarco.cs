@@ -38,6 +38,8 @@ public class IABarco : MonoBehaviour
     bool banderaBlanca;
     static Material matBlanca, matCorona;
     float tAbordaje;
+    // Mercante de la Corona: al recibir un cañonazo iza todo el trapo y huye un rato
+    float vidaVista = -1f, tHuir;
 
     // Todos los enemigos activos (más rápido que buscarlos con FindObjectsByType cada frame)
     public static readonly System.Collections.Generic.List<IABarco> Todos = new System.Collections.Generic.List<IABarco>();
@@ -100,6 +102,7 @@ public class IABarco : MonoBehaviour
         Capturado = false;
         Rendido = false;
         avisoRendido = false;
+        vidaVista = -1f; tHuir = 0f;   // el mercante que reaparece ya no huye
         PonerBanderaBlanca(false);   // vuelve a izar su bandera pirata
         cb.controlActivo = false;
         if (canones != null) canones.controlJugador = false;
@@ -197,6 +200,19 @@ public class IABarco : MonoBehaviour
         hacia.y = 0f;
         float dist = hacia.magnitude;
 
+        // Mercante de la Corona: si pierde casco (un cañonazo), huye a toda vela unos 40 s
+        if (deCorona && vida != null)
+        {
+            if (vidaVista >= 0f && vida.vida < vidaVista - 0.01f)
+            {
+                if (tHuir <= 0f && !danado && p != null && (p.transform.position - pos).sqrMagnitude < 400f * 400f)
+                    p.Avisar("¡" + name.Replace(" de la Corona", "") + " de la Corona iza todo el trapo y huye!");
+                tHuir = 40f;
+            }
+            vidaVista = vida.vida;
+            if (tHuir > 0f) tHuir -= Time.deltaTime;
+        }
+
         if (jugadorABordo)
         {
             // Rendidos ante un capitán muy temido: al verte en su cubierta se lanzan al agua sin pelear.
@@ -273,12 +289,24 @@ public class IABarco : MonoBehaviour
         }
         else
         {
-            EstadoTexto = deCorona ? "Mercante de la Corona" : "Patrullando";
             decidido = false;
-            Vector3 r = puntoRuta - pos; r.y = 0f;
-            if (r.magnitude < 40f) { puntoRuta = NuevoPunto(); r = puntoRuta - pos; }
-            deseado = Mathf.Atan2(r.x, r.z) * Mathf.Rad2Deg;
-            cb.FijarVelas(1);
+            Vector3 lejos = p != null ? pos - p.transform.position : Vector3.zero;
+            lejos.y = 0f;
+            if (deCorona && tHuir > 0f && lejos.sqrMagnitude > 0.01f)
+            {
+                // Huye: popa hacia ti y todas las velas (sigue esquivando islas, abajo)
+                EstadoTexto = "Huyendo a toda vela";
+                deseado = Mathf.Atan2(lejos.x, lejos.z) * Mathf.Rad2Deg;
+                cb.FijarVelas(cb.nivelesVela);
+            }
+            else
+            {
+                EstadoTexto = deCorona ? "Mercante de la Corona" : "Patrullando";
+                Vector3 r = puntoRuta - pos; r.y = 0f;
+                if (r.magnitude < 40f) { puntoRuta = NuevoPunto(); r = puntoRuta - pos; }
+                deseado = Mathf.Atan2(r.x, r.z) * Mathf.Rad2Deg;
+                cb.FijarVelas(1);
+            }
         }
 
         // Esquivar islas: mira 70 m al frente (5 veces por segundo alcanza; un barco no gira tan rápido)

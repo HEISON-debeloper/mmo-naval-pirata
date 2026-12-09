@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.72.0 — El mercante huye  (2026-12-09)
+- Los mercantes de la Corona ya no se quedan quietos bajo tus cañones: al recibir un cañonazo izan todo el trapo y huyen de ti unos 40 segundos.
+- Te llega un aviso («… iza todo el trapo y huye»). Si queda muy dañado, igual queda a la deriva.
+
 ## 0.71.0 — La Corona te anota  (2026-12-09)
 - Hundir o capturar un mercante de la Corona ya no queda sin consecuencias: la Corona te anota.
 - Según cuántos lleves: «Te vigilan» (1), «Te buscan» (3) y «Orden de captura» (6). Al subir de nivel te llega un aviso.
