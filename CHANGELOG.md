@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.69.1 — Se busca en la carta  (2026-12-09)
+- El pirata del encargo de caza ahora sale en la carta: un anillo rojo con una cruz y su nombre («Se busca: …»).
+- La marca sigue al barco mientras navega, así puedes planear la ruta para interceptarlo.
+
 ## 0.69.0 — Se busca  (2026-12-08)
 - Nuevo encargo de caza: en la pestaña «Rumores» del mercado, «Pedir un encargo» (gratis). El mercader te dice qué pirata asalta su ruta y dónde está.
 - Si lo hundes o lo capturas tú, te paga una recompensa (50 de oro más 10 por cada pirata de su tripulación).

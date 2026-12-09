@@ -102,7 +102,7 @@ public class VentanaComercio : Ventana
         rumorAltar.style.marginTop = 8f; rumorAltar.style.alignSelf = Align.FlexStart;
         cr.Add(rumorAltar);
         // Encargo de caza: el mercader señala un pirata que asola su ruta y paga si lo hundes o lo capturas
-        var re = Estilo.Pequena("Hay piratas que asaltan a los mercaderes. Pide un encargo (gratis): te dicen cuál y te pagan una recompensa si lo hundes o lo capturas. En la brújula sale con «se busca».");
+        var re = Estilo.Pequena("Hay piratas que asaltan a los mercaderes. Pide un encargo (gratis): te dicen cuál y te pagan una recompensa si lo hundes o lo capturas. En la brújula y en la carta sale con «se busca».");
         re.style.whiteSpace = WhiteSpace.Normal; re.style.marginTop = 16f;
         cr.Add(re);
         encargoTexto = Estilo.Etiqueta("", Estilo.TamTexto, Estilo.Texto, Estilo.FuenteMedia);

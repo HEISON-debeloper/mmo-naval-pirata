@@ -189,6 +189,8 @@ public class VentanaMapa : Ventana
             lista.Add((p + new Vector2(0f, rr + 4f), kv.Value.nombre, Estilo.Tinta));
         }
         foreach (var m in nav.Marcas) lista.Add((carta.APantalla(m.pos) + new Vector2(0f, 8f), m.nombre, new Color(0.55f, 0.12f, 0.1f)));
+        IABarco buscado = Fama.Encargo;   // el pirata del encargo de caza, con su nombre
+        if (buscado != null) lista.Add((carta.APantalla(buscado.transform.position) + new Vector2(0f, 11f), "Se busca: " + Fama.NombreDe(buscado), new Color(0.7f, 0.1f, 0.08f)));
         Vector2 c = carta.contentRect.center;
         lista.Sort((a, b) => (a.p - c).sqrMagnitude.CompareTo((b.p - c).sqrMagnitude));
         Rect area = carta.contentRect;
@@ -435,6 +437,20 @@ public class VentanaMapa : Ventana
                     p.BeginPath(); p.MoveTo(c + new Vector2(0f, 4f)); p.LineTo(c + new Vector2(-6f, -8f)); p.Arc(c + new Vector2(0f, -10f), 6f, 160f, 380f); p.ClosePath(); p.Fill();
                     p.fillColor = Estilo.Pergamino; Circulo(p, c + new Vector2(0f, -10f), 2.2f); p.Fill();
                 }
+
+            // Pirata del encargo de caza: anillo rojo con una cruz, sigue al barco mientras navega
+            IABarco buscado = Fama.Encargo;
+            if (buscado != null)
+            {
+                Vector2 c = APantalla(buscado.transform.position);
+                if (r.Contains(c))
+                {
+                    Color rojo = new Color(0.7f, 0.1f, 0.08f);
+                    p.fillColor = new Color(rojo.r, rojo.g, rojo.b, 0.18f); Circulo(p, c, 9f); p.Fill();
+                    p.strokeColor = rojo; p.lineWidth = 2f; Circulo(p, c, 9f); p.Stroke();
+                    p.BeginPath(); p.MoveTo(c + new Vector2(-4.5f, -4.5f)); p.LineTo(c + new Vector2(4.5f, 4.5f)); p.MoveTo(c + new Vector2(4.5f, -4.5f)); p.LineTo(c + new Vector2(-4.5f, 4.5f)); p.Stroke();
+                }
+            }
 
             Personaje yo = Personaje.Instancia;
             if (yo != null)

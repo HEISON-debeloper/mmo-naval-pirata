@@ -59,7 +59,8 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.68.11) Brújula: rendidos con bandera blanca y capturados en oro (antes todos salían como calavera).
 - [x] (0.68.12) Al rendirse un pirata, sus hombres que te abordaban seguían peleando: ahora se lanzan al agua.
 - [x] (0.69.0) Encargo de caza: el mercader paga una recompensa por hundir o capturar un pirata concreto (marcado «se busca» en la brújula).
-- [ ] Encargo de caza: guardarlo con la partida y marcar al buscado también en la carta.
+- [x] (0.69.1) Encargo de caza: marcar al buscado también en la carta (anillo rojo con su nombre).
+- [ ] Encargo de caza: guardarlo con la partida (hoy se pierde al volver a abrir el juego).
 - [ ] Reputación con la Corona: barcos mercantes de la Corona; hundirlos sube la búsqueda; con mucha, aparecen armadas (usar Fama.cs como base).
 - [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.
 - [x] (0.63.0) Tiburones: espantarlos con un golpe en el hocico y que huelan la sangre si tienes poca vida.
