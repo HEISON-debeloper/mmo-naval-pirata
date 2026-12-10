@@ -126,13 +126,15 @@ public class VentanaMapa : Ventana
         return "   ·   " + Estilo.Col(Grados(lat, "N", "S") + " · " + Grados(lon, "E", "O"), Estilo.Oro);
     }
 
-    // Fama pirata: el título y cuántos piratas venciste ("Bucanero (4 vencidos, 2 más para Corsario)")
+    // Fama pirata: el título y cuántos piratas venciste ("Bucanero (4 vencidos, 2 más para Corsario)").
+    // Si la Corona te busca, también cuántos mercantes te anotó y en cuántos días olvida uno.
     static string FamaTexto()
     {
         string t = Fama.Titulo + " (" + Fama.Hundidos + (Fama.Hundidos == 1 ? " vencido" : " vencidos")
             + (Fama.Siguiente != null ? ", " + Fama.Faltan + " más para " + Fama.Siguiente : "") + ")";
         string corona = Fama.Busqueda > 0
-            ? "   ·   " + Estilo.Col("Corona: " + Fama.NivelBusqueda + " (" + Fama.Busqueda + (Fama.Busqueda == 1 ? " mercante)" : " mercantes)"), Estilo.Mal)
+            ? "   ·   " + Estilo.Col("Corona: " + Fama.NivelBusqueda + " (" + Fama.Busqueda + (Fama.Busqueda == 1 ? " mercante" : " mercantes")
+                + ", olvida uno en " + Fama.DiasParaOlvido + (Fama.DiasParaOlvido == 1 ? " día)" : " días)"), Estilo.Mal)
             : "";
         return "   ·   " + Estilo.Col("Fama: " + t, Estilo.Oro) + corona;
     }
