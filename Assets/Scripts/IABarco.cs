@@ -191,8 +191,10 @@ public class IABarco : MonoBehaviour
 
         Personaje p = Personaje.Instancia;
         bool jugadorABordo = p != null && p.SobreBarco(cb);
-        // Con tu fama los piratas te temen: se dan por vencidos antes (cada título sube 3 % el umbral, hasta 68 %)
-        bool danado = vida != null && vida.vida < vida.vidaMaxima * (umbralDanado + 0.03f * Fama.NivelActual);
+        // Con tu fama los piratas te temen: se dan por vencidos antes (cada título sube 3 % el umbral, hasta 68 %).
+        // La armada de la Corona no le teme a la fama pirata: para ella cuenta como sin títulos.
+        int fama = deArmada ? 0 : Fama.NivelActual;
+        bool danado = vida != null && vida.vida < vida.vidaMaxima * (umbralDanado + 0.03f * fama);
 
         Vector3 pos = transform.position;
         Vector3 adelante = Vector3.ProjectOnPlane(transform.forward, Vector3.up).normalized;
@@ -219,7 +221,7 @@ public class IABarco : MonoBehaviour
         {
             // Rendidos ante un capitán muy temido: al verte en su cubierta se lanzan al agua sin pelear.
             // Al quedar sin nadie a bordo, el barco pasa a capturado (con su fama) en el siguiente cuadro.
-            if (danado && Fama.NivelActual >= 4 && TripulantesEnCasa() > 0)
+            if (danado && fama >= 4 && TripulantesEnCasa() > 0)
             {
                 foreach (Tripulante t in tripulantes)
                     if (t != null && !t.Muerto && t.Barco == cb) Destroy(t.gameObject);
@@ -237,7 +239,7 @@ public class IABarco : MonoBehaviour
             cb.FijarVelas(0);
             cb.timonExterno = 0f;
             // Ante un capitán muy temido (desde «Capitán temido») se rinden de verdad: no disparan más
-            if (Fama.NivelActual >= 4)
+            if (fama >= 4)
             {
                 EstadoTexto = "Rendido, a la deriva";
                 bool alAgua = false;
@@ -271,7 +273,7 @@ public class IABarco : MonoBehaviour
             float aJugador = Mathf.Atan2(hacia.x, hacia.z) * Mathf.Rad2Deg;
             // Al empezar el ataque decide si cañonear de costado o ir directo a abordarte
             // Con tu fama se atreven menos a abordarte: cada título baja 5 % la probabilidad (de 40 % a 10 %)
-            if (!decidido) { decidido = true; quiereAbordar = Random.value < Mathf.Max(0.05f, probAbordaje - 0.05f * Fama.NivelActual) && TripulantesVivos() >= 2; }
+            if (!decidido) { decidido = true; quiereAbordar = Random.value < Mathf.Max(0.05f, probAbordaje - 0.05f * fama) && TripulantesVivos() >= 2; }
             float a1 = aJugador + 90f, a2 = aJugador - 90f;
             deseado = Mathf.Abs(Mathf.DeltaAngle(rumbo, a1)) < Mathf.Abs(Mathf.DeltaAngle(rumbo, a2)) ? a1 : a2;
             if (dist > 90f) deseado = aJugador + Mathf.DeltaAngle(aJugador, deseado) * 0.45f;

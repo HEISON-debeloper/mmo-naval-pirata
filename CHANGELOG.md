@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.73.1 — La armada no se rinde  (2026-12-09)
+- La armada de la Corona no le teme a tu fama pirata: no se rinde antes, no iza bandera blanca y sigue disparando aunque quede a la deriva.
+- Tampoco duda en abordarte por tus títulos. Para tomarla hay que vencer a su tripulación.
+
 ## 0.73.0 — La armada zarpa  (2026-12-09)
 - Cuando la Corona te busca («Te buscan», 3 mercantes), sale su armada: en la mitad de sus zonas navega un barco de guerra en vez de un mercante (casi todas con «Orden de captura»).
 - La armada lleva bandera azul y todos sus cañones, te ve desde más lejos y sí te persigue y ataca.
