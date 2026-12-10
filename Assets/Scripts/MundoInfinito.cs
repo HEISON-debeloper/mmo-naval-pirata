@@ -290,11 +290,15 @@ public class MundoInfinito : MonoBehaviour
             GameObject g = res.barco;
             if (g == null) yield break;
             bool corona = EsDeCorona(c);
-            g.name = FormaBarco.Nombre(molde, a, b, cp) + (corona ? " de la Corona" : " pirata");
+            // Si la Corona te busca, en parte de sus celdas navega la armada en vez de un mercante.
+            // Tirada aparte (no usa rnd), así el resto de la celda sale igual que siempre.
+            bool armada = corona && (Hash(c, 4243) & 0x7fffffff) % 100 < Fama.ProbArmada;
+            g.name = FormaBarco.Nombre(molde, a, b, cp) + (armada ? " de la Armada" : corona ? " de la Corona" : " pirata");
 
             // Cañones: entre la mitad y todas las ranuras, y a veces los de proa y popa
             Canones cn = g.GetComponent<Canones>();
             float f = 0.5f + (float)rnd.NextDouble() * 0.5f;
+            if (armada) f = 1f;   // la armada sale con todas sus ranuras artilladas
             cn.controlJugador = false;
             cn.recarga = 3.6f;
             cn.Fijar(Mathf.Max(1, Mathf.RoundToInt(cn.RanurasLado(LadoCanon.Babor) * f)),
@@ -307,10 +311,12 @@ public class MundoInfinito : MonoBehaviour
             ia.materialEspada = espada;
             ia.patrullaPropia = true;
             ia.deCorona = corona;   // mercante: navega su ruta y no ataca
+            ia.deArmada = armada;   // armada: te persigue desde más lejos
             ia.casa = g.transform.position;   // (si el origen flotante se corrió mientras se armaba, pos ya no vale)
             ia.radioPatrulla = 220f;
             ia.distanciaAlerta = 260f + L * 2f;
             ia.distanciaAtaque = Mathf.Max(170f, L * 3f);
+            if (armada) { ia.distanciaAlerta += 200f; ia.distanciaAtaque += 60f; ia.radioPatrulla = 320f; }
 
             VidaBarco vb = g.GetComponent<VidaBarco>();
             if (vb != null) vb.reaparece = false;   // hundido, se va al fondo (su celda queda limpia)

@@ -23,6 +23,8 @@ public class IABarco : MonoBehaviour
     [HideInInspector] public bool deCelda;
     // Mercante de la Corona: navega su ruta sin atacarte, lleva bandera azul y hundirlo no da fama pirata
     [HideInInspector] public bool deCorona;
+    // Barco de la armada de la Corona (con deCorona): sale cuando la Corona te busca y sí te persigue y ataca
+    [HideInInspector] public bool deArmada;
     public float radioPatrulla = 250f;
     public float distanciaDisparo = 100f;
     [Tooltip("Por debajo de esta fracción del casco, arría velas (queda a la deriva).")]
@@ -180,7 +182,7 @@ public class IABarco : MonoBehaviour
             Capturado = true;
             cb.FijarVelas(0);
             cb.timonExterno = 0f;
-            if (Personaje.Instancia != null) Personaje.Instancia.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "") + " capturado! Ve a su timón y presiona F");
+            if (Personaje.Instancia != null) Personaje.Instancia.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "").Replace(" de la Armada", "") + " capturado! Ve a su timón y presiona F");
             Fama.Capturado(this);   // tomar un barco pirata también da fama
             Rendido = false;
             PonerBanderaBlanca(false);   // ya es tuyo: vuelve a ondear la bandera pirata (no la blanca de rendido)
@@ -201,7 +203,7 @@ public class IABarco : MonoBehaviour
         float dist = hacia.magnitude;
 
         // Mercante de la Corona: si pierde casco (un cañonazo), huye a toda vela unos 40 s
-        if (deCorona && vida != null)
+        if (deCorona && !deArmada && vida != null)
         {
             if (vidaVista >= 0f && vida.vida < vidaVista - 0.01f)
             {
@@ -252,7 +254,7 @@ public class IABarco : MonoBehaviour
                 if (!avisoRendido && p != null && (p.transform.position - pos).sqrMagnitude < 400f * 400f)
                 {
                     avisoRendido = true;
-                    p.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "") + " se rinde! Abórdalo y su tripulación se lanzará al agua");
+                    p.Avisar("¡" + name.Replace(" enemigo", "").Replace(" pirata", "").Replace(" de la Armada", "") + " se rinde! Abórdalo y su tripulación se lanzará al agua");
                 }
                 else if (alAgua && p != null) p.Avisar("Los piratas que te abordaban se rinden y se lanzan al agua");
                 return;
@@ -292,7 +294,7 @@ public class IABarco : MonoBehaviour
             decidido = false;
             Vector3 lejos = p != null ? pos - p.transform.position : Vector3.zero;
             lejos.y = 0f;
-            if (deCorona && tHuir > 0f && lejos.sqrMagnitude > 0.01f)
+            if (deCorona && !deArmada && tHuir > 0f && lejos.sqrMagnitude > 0.01f)
             {
                 // Huye: popa hacia ti y todas las velas (sigue esquivando islas, abajo)
                 EstadoTexto = "Huyendo a toda vela";
@@ -301,7 +303,7 @@ public class IABarco : MonoBehaviour
             }
             else
             {
-                EstadoTexto = deCorona ? "Mercante de la Corona" : "Patrullando";
+                EstadoTexto = deArmada ? "Armada de la Corona" : deCorona ? "Mercante de la Corona" : "Patrullando";
                 Vector3 r = puntoRuta - pos; r.y = 0f;
                 if (r.magnitude < 40f) { puntoRuta = NuevoPunto(); r = puntoRuta - pos; }
                 deseado = Mathf.Atan2(r.x, r.z) * Mathf.Rad2Deg;
@@ -377,7 +379,7 @@ public class IABarco : MonoBehaviour
     Rigidbody Objetivo()
     {
         Personaje p = Personaje.Instancia;
-        if (p == null || deCorona) return null;   // un mercante no busca pelea
+        if (p == null || (deCorona && !deArmada)) return null;   // un mercante no busca pelea (la armada sí)
         // El barco donde vas (el tuyo o uno capturado); si estás abordando a otro pirata, tu barco propio
         ControlBarco suyo = null;
         ControlBarco abordo = p.estado != Personaje.Estado.Libre ? p.BarcoActual : null;

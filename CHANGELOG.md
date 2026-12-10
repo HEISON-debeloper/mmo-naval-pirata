@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.73.0 — La armada zarpa  (2026-12-09)
+- Cuando la Corona te busca («Te buscan», 3 mercantes), sale su armada: en la mitad de sus zonas navega un barco de guerra en vez de un mercante (casi todas con «Orden de captura»).
+- La armada lleva bandera azul y todos sus cañones, te ve desde más lejos y sí te persigue y ataca.
+- En la brújula sale en rojo con «Armada». Hundirla o capturarla también te anota con la Corona.
+
 ## 0.72.0 — El mercante huye  (2026-12-09)
 - Los mercantes de la Corona ya no se quedan quietos bajo tus cañones: al recibir un cañonazo izan todo el trapo y huyen de ti unos 40 segundos.
 - Te llega un aviso («… iza todo el trapo y huye»). Si queda muy dañado, igual queda a la deriva.

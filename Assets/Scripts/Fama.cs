@@ -33,7 +33,7 @@ public static class Fama
         if (atacante.gameObject != p.barco.gameObject || victima == atacante) return;
         IABarco ia = victima.GetComponent<IABarco>();
         if (ia == null || ia.Capturado) return;
-        if (ia.deCorona) { SumarBusqueda("Hundiste un mercante de la Corona"); return; }
+        if (ia.deCorona) { SumarBusqueda(ia.deArmada ? "Hundiste un barco de la Armada" : "Hundiste un mercante de la Corona"); return; }
         Sumar(p, "Pirata hundido");
         CobrarEncargo(p, ia);
     }
@@ -45,7 +45,7 @@ public static class Fama
         Personaje p = Personaje.Instancia;
         if (ia == null || p == null) return;
         if ((ia.transform.position - p.transform.position).sqrMagnitude > 400f * 400f) return;   // lejos: no fue cosa tuya
-        if (ia.deCorona) { SumarBusqueda("Capturaste un mercante de la Corona"); return; }   // no es un pirata vencido, pero la Corona lo anota
+        if (ia.deCorona) { SumarBusqueda(ia.deArmada ? "Capturaste un barco de la Armada" : "Capturaste un mercante de la Corona"); return; }   // no es un pirata vencido, pero la Corona lo anota
         Sumar(p, "Pirata capturado");
         CobrarEncargo(p, ia);
     }
@@ -217,6 +217,10 @@ public static class Fama
     static readonly string[] nivelesBusqueda = { "Te vigilan", "Te buscan", "Orden de captura" };
 
     // Cómo te ve la Corona ("" si aún no la has atacado)
+    // Desde «Te buscan» la Corona manda la armada: en parte de sus celdas navega un barco de guerra en vez de un mercante
+    // (la mitad con «Te buscan», casi todas con «Orden de captura»).
+    public static int ProbArmada => Busqueda >= umbralesBusqueda[2] ? 80 : Busqueda >= umbralesBusqueda[1] ? 50 : 0;
+
     public static string NivelBusqueda
     {
         get

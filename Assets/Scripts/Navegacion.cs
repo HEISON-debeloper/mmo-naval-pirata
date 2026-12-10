@@ -261,7 +261,7 @@ public class Navegacion : MonoBehaviour
         {
             Vector3 v = Plano(e.transform.position - p.transform.position);
             if (v.magnitude > 600f) continue;
-            Marcador(cx, porGrado, r, rumbo, Rumbo(v), "▼", e.deCorona ? Estilo.Info : Hud.Mal, Mathf.RoundToInt(v.magnitude) + " m");
+            Marcador(cx, porGrado, r, rumbo, Rumbo(v), "▼", e.deCorona && !e.deArmada ? Estilo.Info : Hud.Mal, Mathf.RoundToInt(v.magnitude) + " m");
         }
 
         // Aguja central y rumbo en grados

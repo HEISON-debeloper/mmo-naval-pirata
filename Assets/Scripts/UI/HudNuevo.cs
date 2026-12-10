@@ -662,6 +662,8 @@ public class Brujula : VisualElement
             }
             else if (e.Rendido)   // bandera blanca: se puede abordar sin peligro
                 Marcador(n++, rumbo, RumboDe(v), "bandera", ColorRendido, Mathf.RoundToInt(v.magnitude), " m · rendido");
+            else if (e.deArmada)   // armada de la Corona: te persigue
+                Marcador(n++, rumbo, RumboDe(v), "barco", Estilo.Mal, Mathf.RoundToInt(v.magnitude), " m · Armada");
             else if (e.deCorona)   // mercante: no ataca
                 Marcador(n++, rumbo, RumboDe(v), "barco", ColorCorona, Mathf.RoundToInt(v.magnitude), " m · Corona");
             else
