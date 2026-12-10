@@ -73,6 +73,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.75.1) La carta muestra en cuántos días la Corona olvida un mercante.
 - [x] (0.76.0) Botín de la Corona: mercantes con más oro, hierro y fruta; la armada con más oro y cañones rescatables.
 - [x] (0.77.0) Rumor «Ruta de la Corona»: el mercader marca en la carta dónde navega un mercante de la Corona (se quita al hundirlo o capturarlo).
+- [x] (0.77.1) La «Ruta de la Corona» podía marcar una zona cercana donde ya navegaba la armada (salida con más búsqueda).
 - [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.
 - [x] (0.63.0) Tiburones: espantarlos con un golpe en el hocico y que huelan la sangre si tienes poca vida.
 - [x] (0.63.1) El tiburón atravesaba islas y el fondo al dar vueltas: ahora nada por encima del suelo y cambia de sentido.

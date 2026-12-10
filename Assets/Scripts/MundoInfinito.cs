@@ -224,7 +224,12 @@ public class MundoInfinito : MonoBehaviour
                 Vector3 cm = new Vector3((c.x + 0.5f) * tamanoCelda, 0f, (c.y + 0.5f) * tamanoCelda);
                 float d = Vector3.Distance(cm, m);
                 if (d < 600f || d > 3000f || d >= mejor) continue;
-                if (!EsDeCorona(c) || (Hash(c, 4243) & 0x7fffffff) % 100 < Fama.ProbArmada || !TraeBarco(c)) continue;   // la armada no se vende
+                if (!EsDeCorona(c) || !TraeBarco(c)) continue;
+                // La armada no se vende. Si la celda ya está cargada, manda el barco que de verdad navega ahí
+                // (pudo salir armada cuando te buscaban más, aunque hoy la Corona ya te haya olvidado un poco).
+                IABarco ya = BarcoDeCelda(c);
+                if (ya != null) { VidaBarco v = ya.GetComponent<VidaBarco>(); if (ya.deArmada || ya.Capturado || (v != null && v.Hundido)) continue; }
+                else if ((Hash(c, 4243) & 0x7fffffff) % 100 < Fama.ProbArmada) continue;
                 Vector3 l = OrigenFlotante.ALocal(cm); l.y = 0f;
                 bool marcado = false;
                 if (nav != null)
@@ -234,6 +239,19 @@ public class MundoInfinito : MonoBehaviour
                 mejor = d; centro = l; hay = true;
             }
         return hay;
+    }
+
+    // El barco que ya navega en una celda cargada (null si no está cargada o aún no se arma)
+    IABarco BarcoDeCelda(Vector2Int c)
+    {
+        if (!celdas.TryGetValue(c, out List<GameObject> lista)) return null;
+        foreach (GameObject g in lista)
+        {
+            if (g == null) continue;
+            IABarco ia = g.GetComponent<IABarco>();
+            if (ia != null) return ia;
+        }
+        return null;
     }
 
     void Generar(Vector2Int c)
