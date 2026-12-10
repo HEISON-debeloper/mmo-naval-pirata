@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.75.1";
-    public const string Nombre = "La carta cuenta los días";
+    public const string Numero = "0.76.0";
+    public const string Nombre = "Bodegas de la Corona";
     public static string Texto => "v" + Numero;
 }

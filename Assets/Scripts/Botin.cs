@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Botín de un barco pirata: lo que lleva en su bodega. Depende del molde, del tamaño y de los cañones.
+// Los mercantes de la Corona llevan más oro, hierro y fruta; la armada, más oro y cañones.
 // - Si lo HUNDES: suelta cajas que flotan (60 % del botín). Pasa cerca, a pie, nadando o con tu barco, y se recogen solas.
 // - Si lo CAPTURAS (sin tripulación viva): todo el botín va directo a tu mochila.
 // Cuando el pirata reaparece, trae botín nuevo. IABarco agrega este componente solo.
@@ -33,17 +34,22 @@ public class Botin : MonoBehaviour
         int molde = 0, a = 0, b = 0, c = 0;
         if (cb != null) FormaBarco.Leer(cb, out molde, out a, out b, out c);
         float v = (molde + 1) * (1f + 0.15f * (a + b + c));   // más grande el barco, más botín
-        Poner(Inventario.Oro, Mathf.RoundToInt(Random.Range(5f, 15f) * v));   // su cofre
+        // Los mercantes de la Corona llevan carga de comercio (el doble de oro, hierro y fruta de las colonias);
+        // la armada lleva la paga de su tripulación y más cañones que se pueden rescatar
+        bool mercante = ia != null && ia.deCorona && !ia.deArmada;
+        bool armada = ia != null && ia.deArmada;
+        float oro = mercante ? 2f : armada ? 1.5f : 1f;
+        Poner(Inventario.Oro, Mathf.RoundToInt(Random.Range(5f, 15f) * v * oro));   // su cofre
         Poner(Inventario.Madera, Mathf.RoundToInt(Random.Range(6f, 12f) * v));
         Poner(Inventario.Cuerda, Mathf.RoundToInt(Random.Range(2f, 5f) * v));
-        if (molde >= 2) Poner(Inventario.Lingote, Mathf.RoundToInt(Random.Range(1f, 3f) * v * 0.5f));
+        if (molde >= 2 || mercante) Poner(Inventario.Lingote, Mathf.Max(mercante ? 2 : 0, Mathf.RoundToInt(Random.Range(1f, 3f) * v * 0.5f)));
         Poner(Inventario.Mineral, Random.Range(0, 4));
         Poner(Inventario.Coco, Random.Range(1, 5));
-        Poner(Inventario.Fruta, Random.Range(1, 5));
-        // Algunos de sus cañones se pueden rescatar
+        Poner(Inventario.Fruta, mercante ? Random.Range(6, 13) : Random.Range(1, 5));
+        // Algunos de sus cañones se pueden rescatar (de la armada, la mitad)
         Canones cn = GetComponent<Canones>();
         int instalados = cn != null ? cn.Instalados : 0;
-        if (instalados > 0) Poner(Inventario.Canon, Mathf.Max(Random.value < 0.5f ? 1 : 0, Mathf.RoundToInt(instalados * 0.25f)));
+        if (instalados > 0) Poner(Inventario.Canon, Mathf.Max(Random.value < 0.5f ? 1 : 0, Mathf.RoundToInt(instalados * (armada ? 0.5f : 0.25f))));
     }
 
     void Poner(string tipo, int n) { if (n > 0) carga[tipo] = n; }

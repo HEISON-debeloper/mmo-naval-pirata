@@ -71,6 +71,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.74.0) Armada: sobornar a la Corona en el mercado (60 de oro) baja la búsqueda en 1.
 - [x] (0.75.0) Armada: que la búsqueda de la Corona baje sola con el tiempo (p. ej. 1 por cada 3 días sin atacarla).
 - [x] (0.75.1) La carta muestra en cuántos días la Corona olvida un mercante.
+- [x] (0.76.0) Botín de la Corona: mercantes con más oro, hierro y fruta; la armada con más oro y cañones rescatables.
 - [x] (0.62.0) Tiburones bajo el agua en aguas hondas: rondan, embisten y muerden.
 - [x] (0.63.0) Tiburones: espantarlos con un golpe en el hocico y que huelan la sangre si tienes poca vida.
 - [x] (0.63.1) El tiburón atravesaba islas y el fondo al dar vueltas: ahora nada por encima del suelo y cambia de sentido.

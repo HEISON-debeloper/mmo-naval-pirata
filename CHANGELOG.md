@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.76.0 — Bodegas de la Corona  (2026-12-10)
+- Los mercantes de la Corona ya valen el riesgo: llevan el doble de oro, siempre algo de hierro y mucha fruta (6 a 12).
+- La armada lleva más oro (la paga de su tripulación) y deja rescatar la mitad de sus cañones.
+- Vale igual si los hundes (cajas flotando) o si los capturas (directo a la mochila).
+
 ## 0.75.1 — La carta cuenta los días  (2026-12-10)
 - La carta ahora dice en cuántos días la Corona te olvida un mercante («Corona: Te buscan (3 mercantes, olvida uno en 2 días)»), sin tener que ir al mercado.
 
