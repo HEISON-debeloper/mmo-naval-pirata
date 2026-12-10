@@ -14,7 +14,7 @@ public class VentanaComercio : Ventana
     readonly VisualElement listaVender, listaComprar;
     readonly Label nota;   // la nota de arriba cambia si tu fama sube lo que te pagan
     readonly Label oro, isla, tripEstado, tripNota, rumorTexto, encargoTexto, sobornoTexto;
-    readonly Button contratar, despedir, rumor, rumorAltar, encargo, soborno;
+    readonly Button contratar, despedir, rumor, rumorAltar, rumorCorona, encargo, soborno;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -101,6 +101,13 @@ public class VentanaComercio : Ventana
         rumorAltar = Componentes.Boton("Rumor de altar (" + PrecioRumorAltar + " oro)", ComprarRumorAltar, "pergamino", Componentes.Variante.Normal, 36f);
         rumorAltar.style.marginTop = 8f; rumorAltar.style.alignSelf = Align.FlexStart;
         cr.Add(rumorAltar);
+        // Rumor de la Corona: por dónde navega un mercante con la bodega llena (la armada no se vende)
+        var rc = Estilo.Pequena("Y saben las rutas de la Corona. Por " + PrecioRumorCorona + " de oro te dicen por dónde navega uno de sus mercantes, cargado de oro, hierro y fruta. Ojo: atacarlo te anota con la Corona.");
+        rc.style.whiteSpace = WhiteSpace.Normal; rc.style.marginTop = 16f;
+        cr.Add(rc);
+        rumorCorona = Componentes.Boton("Ruta de la Corona (" + PrecioRumorCorona + " oro)", ComprarRumorCorona, "pergamino", Componentes.Variante.Normal, 36f);
+        rumorCorona.style.marginTop = 8f; rumorCorona.style.alignSelf = Align.FlexStart;
+        cr.Add(rumorCorona);
         // Encargo de caza: el mercader señala un pirata que asola su ruta y paga si lo hundes o lo capturas
         var re = Estilo.Pequena("Hay piratas que asaltan a los mercaderes. Pide un encargo (gratis): te dicen cuál y te pagan una recompensa si lo hundes o lo capturas. En la brújula y en la carta sale con «se busca».");
         re.style.whiteSpace = WhiteSpace.Normal; re.style.marginTop = 16f;
@@ -170,6 +177,7 @@ public class VentanaComercio : Ventana
         PintarEncargo();
         PintarSoborno(oroTengo);
         rumorAltar.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorAltar);
+        rumorCorona.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorCorona);
         Pecios.Pecio pend = Pecios.PecioDeRumor;
         Personaje yo = P;
         if (pend != null && yo != null)
@@ -196,6 +204,24 @@ public class VentanaComercio : Ventana
         Navegacion nav = Navegacion.Instancia;
         if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Pactos.MarcaAltar + " (" + isla + ")", pos = centro });
         Notificaciones.Mostrar("«En " + isla + ", " + Lugar(centro - yo.transform.position) + ", brilla un altar verde. Cuidado con lo que pidas.» Quedó marcado en tu carta.",
+            Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
+        Actualizar();
+    }
+
+    const int PrecioRumorCorona = 25;
+    void ComprarRumorCorona()
+    {
+        Mercader m = M; Inventario inv = Inv; Personaje yo = P;
+        MundoInfinito mundo = MundoInfinito.Instancia;
+        if (m == null || inv == null || yo == null) return;
+        if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRumorCorona)
+        { Notificaciones.Alerta("Te falta oro: una ruta de la Corona cuesta " + PrecioRumorCorona); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
+        if (mundo == null || !mundo.MercanteParaRumor(m.transform.position, out Vector3 centro))
+        { Notificaciones.Info("El mercader no sabe de ningún mercante de la Corona por aquí. Prueba en otro puerto."); return; }   // no cobra
+        if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioRumorCorona);
+        Navegacion nav = Navegacion.Instancia;
+        if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Fama.MarcaMercante, pos = centro });
+        Notificaciones.Mostrar("«Un mercante de la Corona navega " + Lugar(centro - yo.transform.position) + ", con la bodega llena.» Quedó marcado en tu carta.",
             Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
         Actualizar();
     }

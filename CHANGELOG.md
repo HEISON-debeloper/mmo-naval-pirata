@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.77.0 — Rutas de la Corona  (2026-12-10)
+- Nuevo rumor en el mercado: «Ruta de la Corona» (25 de oro) te dice por dónde navega un mercante de la Corona y lo marca en tu carta (y en la brújula).
+- Nunca te vende la armada. Si no sabe de ninguno cerca, no te cobra.
+- Al hundir o capturar ese mercante, su marca se quita de la carta.
+
 ## 0.76.0 — Bodegas de la Corona  (2026-12-10)
 - Los mercantes de la Corona ya valen el riesgo: llevan el doble de oro, siempre algo de hierro y mucha fruta (6 a 12).
 - La armada lleva más oro (la paga de su tripulación) y deja rescatar la mitad de sus cañones.

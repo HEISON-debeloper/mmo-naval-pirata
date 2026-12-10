@@ -33,7 +33,7 @@ public static class Fama
         if (atacante.gameObject != p.barco.gameObject || victima == atacante) return;
         IABarco ia = victima.GetComponent<IABarco>();
         if (ia == null || ia.Capturado) return;
-        if (ia.deCorona) { SumarBusqueda(ia.deArmada ? "Hundiste un barco de la Armada" : "Hundiste un mercante de la Corona"); return; }
+        if (ia.deCorona) { QuitarMarcaMercante(ia); SumarBusqueda(ia.deArmada ? "Hundiste un barco de la Armada" : "Hundiste un mercante de la Corona"); return; }
         Sumar(p, "Pirata hundido");
         CobrarEncargo(p, ia);
     }
@@ -45,9 +45,22 @@ public static class Fama
         Personaje p = Personaje.Instancia;
         if (ia == null || p == null) return;
         if ((ia.transform.position - p.transform.position).sqrMagnitude > 400f * 400f) return;   // lejos: no fue cosa tuya
-        if (ia.deCorona) { SumarBusqueda(ia.deArmada ? "Capturaste un barco de la Armada" : "Capturaste un mercante de la Corona"); return; }   // no es un pirata vencido, pero la Corona lo anota
+        if (ia.deCorona) { QuitarMarcaMercante(ia); SumarBusqueda(ia.deArmada ? "Capturaste un barco de la Armada" : "Capturaste un mercante de la Corona"); return; }   // no es un pirata vencido, pero la Corona lo anota
         Sumar(p, "Pirata capturado");
         CobrarEncargo(p, ia);
+    }
+
+    // Rumor de la Corona: la marca de la carta donde el mercader dijo que navega un mercante.
+    // Al hundirlo o capturarlo se quita (la de su celda).
+    public const string MarcaMercante = "Mercante de la Corona";
+
+    static void QuitarMarcaMercante(IABarco ia)
+    {
+        Navegacion nav = Navegacion.Instancia;
+        MundoInfinito mundo = MundoInfinito.Instancia;
+        if (nav == null || mundo == null || ia == null || !ia.deCelda) return;
+        for (int k = nav.Marcas.Count - 1; k >= 0; k--)
+            if (nav.Marcas[k].nombre == MarcaMercante && mundo.Celda(nav.Marcas[k].pos) == ia.celda) nav.Marcas.RemoveAt(k);
     }
 
     // ---------- Encargo de caza ----------

@@ -193,6 +193,49 @@ public class MundoInfinito : MonoBehaviour
     // No usa las tiradas de la celda, así las islas y los piratas de siempre salen igual que antes.
     public bool EsDeCorona(Vector2Int c) => (Hash(c, 4241) & 0x7fffffff) % 100 < 25;
 
+    // Probabilidad de que una celda traiga barco, según lo lejos que esté del inicio (menos barcos = menos carga)
+    static float ProbBarco(float dist) => Mathf.Clamp(0.12f + dist / 8000f, 0.12f, 0.45f);
+
+    // ¿Esta celda trae barco? Mismas tiradas que Generar, sin crear nada (si ya lo hundiste o capturaste, no).
+    public bool TraeBarco(Vector2Int c)
+    {
+        Vector2 cc = new Vector2((c.x + 0.5f) * tamanoCelda, (c.y + 0.5f) * tamanoCelda);
+        if (cc.magnitude <= zonaSegura || Limpias.Contains(c)) return false;
+        var rnd = new System.Random(Hash(c));
+        Planear(c, rnd);
+        return rnd.NextDouble() < ProbBarco(cc.magnitude);
+    }
+
+    // Rumor de la Corona: la celda más cercana (entre 600 m y 3 km) por donde navega un mercante de la Corona
+    // que no esté ya marcado en la carta. centro queda en las coordenadas de la escena (para la carta).
+    public bool MercanteParaRumor(Vector3 desde, out Vector3 centro)
+    {
+        centro = Vector3.zero;
+        Navegacion nav = Navegacion.Instancia;
+        Vector3 m = OrigenFlotante.AMundo(desde); m.y = 0f;
+        Vector2Int c0 = Celda(desde);
+        int radio = Mathf.CeilToInt(3000f / tamanoCelda) + 1;
+        float mejor = float.MaxValue;
+        bool hay = false;
+        for (int dx = -radio; dx <= radio; dx++)
+            for (int dz = -radio; dz <= radio; dz++)
+            {
+                Vector2Int c = new Vector2Int(c0.x + dx, c0.y + dz);
+                Vector3 cm = new Vector3((c.x + 0.5f) * tamanoCelda, 0f, (c.y + 0.5f) * tamanoCelda);
+                float d = Vector3.Distance(cm, m);
+                if (d < 600f || d > 3000f || d >= mejor) continue;
+                if (!EsDeCorona(c) || (Hash(c, 4243) & 0x7fffffff) % 100 < Fama.ProbArmada || !TraeBarco(c)) continue;   // la armada no se vende
+                Vector3 l = OrigenFlotante.ALocal(cm); l.y = 0f;
+                bool marcado = false;
+                if (nav != null)
+                    foreach (Navegacion.Marca mk in nav.Marcas)
+                        if (mk.nombre == Fama.MarcaMercante && Celda(mk.pos) == c) { marcado = true; break; }
+                if (marcado) continue;
+                mejor = d; centro = l; hay = true;
+            }
+        return hay;
+    }
+
     void Generar(Vector2Int c)
     {
         var lista = new List<GameObject>();
@@ -218,8 +261,7 @@ public class MundoInfinito : MonoBehaviour
         float dist = centroCelda.magnitude;
         if (dist > zonaSegura && !Limpias.Contains(c))
         {
-            float prob = Mathf.Clamp(0.12f + dist / 8000f, 0.12f, 0.45f);   // menos barcos = menos carga
-            if (rnd.NextDouble() < prob) enemigosPendientes.Add((c, hechas));   // se arma en otro cuadro
+            if (rnd.NextDouble() < ProbBarco(dist)) enemigosPendientes.Add((c, hechas));   // se arma en otro cuadro
         }
     }
 
