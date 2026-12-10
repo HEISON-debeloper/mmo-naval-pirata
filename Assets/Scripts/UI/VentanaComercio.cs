@@ -239,7 +239,7 @@ public class VentanaComercio : Ventana
     {
         int b = Fama.Busqueda;
         sobornoTexto.text = b > 0
-            ? "La Corona: " + Estilo.Col(Fama.NivelBusqueda, Estilo.Ambar) + " (" + b + (b == 1 ? " mercante" : " mercantes") + " en su lista)."
+            ? "La Corona: " + Estilo.Col(Fama.NivelBusqueda, Estilo.Ambar) + " (" + b + (b == 1 ? " mercante" : " mercantes") + " en su lista). Olvida uno en " + Fama.DiasParaOlvido + (Fama.DiasParaOlvido == 1 ? " día" : " días") + " sin atacarla."
             : "La Corona no te busca.";
         soborno.SetEnabled(b > 0 && (ModoCreativo.Activo || oroTengo >= PrecioSoborno));
     }

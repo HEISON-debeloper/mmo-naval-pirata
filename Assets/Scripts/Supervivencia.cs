@@ -39,6 +39,7 @@ public class Supervivencia : MonoBehaviour
         Sed = Mathf.Max(0f, Sed - 100f / (minutosSed * 60f) * dt * Pactos.Sed);              // pactos: Sed del Kraken
 
         HorasSinFruta += dt / SegundosPorHora;
+        Fama.PasarHoras(dt / SegundosPorHora);   // la Corona olvida con los días
         if (Escorbuto)
         {
             if (!avisoEscorbuto) { avisoEscorbuto = true; p.Avisar("¡Tienes escorbuto! 3 días sin fruta: la vida no pasa del 70 %. Come una fruta"); }

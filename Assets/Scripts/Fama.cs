@@ -235,6 +235,7 @@ public static class Fama
     {
         string antes = NivelBusqueda;
         Busqueda++;
+        HorasCalma = 0f;   // la Corona vuelve a contar desde cero
         string ahora = NivelBusqueda;
         if (ahora != antes)
             Notificaciones.Mostrar(que + ". La Corona te anota: «" + ahora + "» (" + Busqueda + (Busqueda == 1 ? " mercante" : " mercantes") + ")",
@@ -253,6 +254,29 @@ public static class Fama
 
     public static void FijarBusqueda(int n) => Busqueda = Mathf.Clamp(n, 0, 100000);
 
+    // La Corona olvida con el tiempo: cada 3 días del juego (3 horas reales) sin atacarla te borra un mercante de la lista.
+    // Lo llama Supervivencia cada cuadro con las horas del juego que pasaron (no corre con el menú abierto). Se guarda con la partida.
+    public const float HorasOlvido = 72f;
+    public static float HorasCalma { get; private set; }
+
+    public static void PasarHoras(float horas)
+    {
+        if (Busqueda <= 0) { HorasCalma = 0f; return; }
+        HorasCalma += horas;
+        if (HorasCalma < HorasOlvido) return;
+        HorasCalma = 0f;
+        Busqueda--;
+        string nivel = NivelBusqueda;
+        Notificaciones.Mostrar(nivel.Length > 0
+            ? "Tres días sin atacar a la Corona: te borra un mercante de la lista. La Corona: «" + nivel + "» (" + Busqueda + ")"
+            : "Tres días sin atacar a la Corona: ya no te busca.", Notificaciones.Tipo.Info, 6f, "bandera");
+    }
+
+    // Días del juego (redondeados hacia arriba) que faltan para que la Corona olvide un mercante
+    public static int DiasParaOlvido => Mathf.Max(1, Mathf.CeilToInt((HorasOlvido - HorasCalma) / 24f));
+
+    public static void FijarCalma(float horas) => HorasCalma = float.IsNaN(horas) || float.IsInfinity(horas) ? 0f : Mathf.Clamp(horas, 0f, HorasOlvido);
+
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);
-    public static void Reiniciar() { Hundidos = 0; Busqueda = 0; encargo = null; RecompensaEncargo = 0; pendiente = false; }
+    public static void Reiniciar() { Hundidos = 0; Busqueda = 0; HorasCalma = 0f; encargo = null; RecompensaEncargo = 0; pendiente = false; }
 }
