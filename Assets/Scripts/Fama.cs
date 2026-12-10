@@ -243,6 +243,14 @@ public static class Fama
             Personaje.Instancia.Avisar(que + ": la Corona te busca (" + Busqueda + " mercantes)");
     }
 
+    // Soborno en un puerto: el mercader hace llegar oro a la Corona y te borra un mercante de la lista.
+    // Devuelve el nivel nuevo ("" si ya no te busca). Las armadas que ya navegan no se van, pero salen menos.
+    public static string BajarBusqueda()
+    {
+        if (Busqueda > 0) Busqueda--;
+        return NivelBusqueda;
+    }
+
     public static void FijarBusqueda(int n) => Busqueda = Mathf.Clamp(n, 0, 100000);
 
     public static void Fijar(int n) => Hundidos = Mathf.Clamp(n, 0, 100000);

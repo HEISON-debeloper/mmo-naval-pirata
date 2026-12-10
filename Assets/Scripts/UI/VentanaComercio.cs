@@ -13,8 +13,8 @@ public class VentanaComercio : Ventana
     readonly Componentes.Pestanas pestanas;
     readonly VisualElement listaVender, listaComprar;
     readonly Label nota;   // la nota de arriba cambia si tu fama sube lo que te pagan
-    readonly Label oro, isla, tripEstado, tripNota, rumorTexto, encargoTexto;
-    readonly Button contratar, despedir, rumor, rumorAltar, encargo;
+    readonly Label oro, isla, tripEstado, tripNota, rumorTexto, encargoTexto, sobornoTexto;
+    readonly Button contratar, despedir, rumor, rumorAltar, encargo, soborno;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -111,6 +111,16 @@ public class VentanaComercio : Ventana
         encargo = Componentes.Boton("Pedir un encargo", PedirEncargo, "calavera", Componentes.Variante.Normal, 36f);
         encargo.style.marginTop = 8f; encargo.style.alignSelf = Align.FlexStart;
         cr.Add(encargo);
+        // Soborno: si la Corona te busca, el mercader le hace llegar oro y te borra un mercante de su lista
+        var rs = Estilo.Pequena("Si la Corona te busca, el mercader conoce a quién pagar. Por " + PrecioSoborno + " de oro te borran un mercante de la lista: baja la búsqueda y sale menos armada.");
+        rs.style.whiteSpace = WhiteSpace.Normal; rs.style.marginTop = 16f;
+        cr.Add(rs);
+        sobornoTexto = Estilo.Etiqueta("", Estilo.TamTexto, Estilo.Texto, Estilo.FuenteMedia);
+        sobornoTexto.style.whiteSpace = WhiteSpace.Normal; sobornoTexto.style.marginTop = 8f;
+        cr.Add(sobornoTexto);
+        soborno = Componentes.Boton("Sobornar a la Corona (" + PrecioSoborno + " oro)", PagarSoborno, "moneda", Componentes.Variante.Normal, 36f);
+        soborno.style.marginTop = 8f; soborno.style.alignSelf = Align.FlexStart;
+        cr.Add(soborno);
 
         foreach (string t in Mercader.SeVende) Crear(t, true, listaVender);
         foreach (string t in Mercader.SeCompra) Crear(t, false, listaComprar);
@@ -158,6 +168,7 @@ public class VentanaComercio : Ventana
     void PintarRumor(int oroTengo)
     {
         PintarEncargo();
+        PintarSoborno(oroTengo);
         rumorAltar.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorAltar);
         Pecios.Pecio pend = Pecios.PecioDeRumor;
         Personaje yo = P;
@@ -218,6 +229,32 @@ public class VentanaComercio : Ventana
         IABarco buscado = Fama.Encargo;
         Notificaciones.Mostrar("«" + Fama.NombreDe(buscado) + " nos asalta " + Lugar(buscado.transform.position - yo.transform.position) +
             ". Húndelo o captúralo y te pago " + Fama.RecompensaEncargo + " de oro.»", Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
+        Actualizar();
+    }
+
+    // ---------- Soborno a la Corona ----------
+    const int PrecioSoborno = 60;
+
+    void PintarSoborno(int oroTengo)
+    {
+        int b = Fama.Busqueda;
+        sobornoTexto.text = b > 0
+            ? "La Corona: " + Estilo.Col(Fama.NivelBusqueda, Estilo.Ambar) + " (" + b + (b == 1 ? " mercante" : " mercantes") + " en su lista)."
+            : "La Corona no te busca.";
+        soborno.SetEnabled(b > 0 && (ModoCreativo.Activo || oroTengo >= PrecioSoborno));
+    }
+
+    void PagarSoborno()
+    {
+        Inventario inv = Inv;
+        if (M == null || inv == null || Fama.Busqueda <= 0) return;
+        if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioSoborno)
+        { Notificaciones.Alerta("Te falta oro: el soborno cuesta " + PrecioSoborno); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
+        if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioSoborno);
+        string nivel = Fama.BajarBusqueda();
+        Notificaciones.Mostrar(nivel.Length > 0
+            ? "«Hecho: un mercante menos en la lista.» La Corona: «" + nivel + "» (" + Fama.Busqueda + ")"
+            : "«Hecho: la Corona ya no te busca.»", Notificaciones.Tipo.Comercio, 6f, "moneda");
         Actualizar();
     }
 

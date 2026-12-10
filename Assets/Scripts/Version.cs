@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.73.1";
-    public const string Nombre = "La armada no se rinde";
+    public const string Numero = "0.74.0";
+    public const string Nombre = "El precio del perdón";
     public static string Texto => "v" + Numero;
 }

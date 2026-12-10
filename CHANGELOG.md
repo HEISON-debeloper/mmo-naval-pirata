@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.74.0 — El precio del perdón  (2026-12-10)
+- La búsqueda de la Corona ya se puede bajar: en la pestaña «Rumores» del mercado, «Sobornar a la Corona» (60 de oro) te borra un mercante de su lista.
+- Ahí mismo ves cómo te ve la Corona y cuántos mercantes te anotó. Con menos búsqueda sale menos armada (las que ya navegan siguen ahí).
+
 ## 0.73.1 — La armada no se rinde  (2026-12-09)
 - La armada de la Corona no le teme a tu fama pirata: no se rinde antes, no iza bandera blanca y sigue disparando aunque quede a la deriva.
 - Tampoco duda en abordarte por tus títulos. Para tomarla hay que vencer a su tripulación.
