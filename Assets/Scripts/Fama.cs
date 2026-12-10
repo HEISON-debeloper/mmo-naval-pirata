@@ -63,6 +63,23 @@ public static class Fama
             if (nav.Marcas[k].nombre == MarcaMercante && mundo.Celda(nav.Marcas[k].pos) == ia.celda) nav.Marcas.RemoveAt(k);
     }
 
+    // Al armarse el barco de una celda: si el mercader la vendió como ruta de la Corona pero ahí no navega
+    // un mercante (salió la armada porque te buscan más, o no cupo ningún barco), la marca se quita con aviso.
+    public static void RevisarRutaCorona(Vector2Int celda, IABarco ia)
+    {
+        if (ia != null && ia.deCorona && !ia.deArmada) return;   // ahí está el mercante: la marca vale
+        Navegacion nav = Navegacion.Instancia;
+        MundoInfinito mundo = MundoInfinito.Instancia;
+        if (nav == null || mundo == null) return;
+        bool quitada = false;
+        for (int k = nav.Marcas.Count - 1; k >= 0; k--)
+            if (nav.Marcas[k].nombre == MarcaMercante && mundo.Celda(nav.Marcas[k].pos) == celda) { nav.Marcas.RemoveAt(k); quitada = true; }
+        if (!quitada) return;
+        Notificaciones.Mostrar(ia != null && ia.deArmada
+            ? "La ruta de la Corona cambió: donde iba el mercante ahora navega la Armada. Se quitó de tu carta."
+            : "El mercante de la Corona ya no pasa por ahí. Se quitó de tu carta.", Notificaciones.Tipo.Info, 6f, "pergamino");
+    }
+
     // ---------- Encargo de caza ----------
     // El mercader señala un pirata que asola su ruta y paga una recompensa si lo hundes o lo capturas tú.
     // Se guarda con la partida por la celda donde nace el pirata: el mundo sale igual, así que al volver a abrirla

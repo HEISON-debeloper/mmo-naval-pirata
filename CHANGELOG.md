@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.77.2 — La ruta se corrige  (2026-12-10)
+- Si compraste una «Ruta de la Corona» y al llegar ahí navega la armada (porque ahora te buscan más), la marca se quita de la carta con aviso, en vez de quedarse para siempre.
+- Lo mismo si el mercante no llega a salir en esa zona.
+
 ## 0.77.1 — La ruta no miente  (2026-12-10)
 - El rumor «Ruta de la Corona» ya no te manda a un barco de la armada: si la zona está cerca y ahí ya navega la armada (salió cuando te buscaban más), el mercader no la vende.
 - Tampoco te vende una zona cuyo barco ya hundiste o capturaste.

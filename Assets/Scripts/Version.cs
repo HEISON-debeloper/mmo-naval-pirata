@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.77.1";
-    public const string Nombre = "La ruta no miente";
+    public const string Numero = "0.77.2";
+    public const string Nombre = "La ruta se corrige";
     public static string Texto => "v" + Numero;
 }

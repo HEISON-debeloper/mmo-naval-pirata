@@ -304,12 +304,17 @@ public class MundoInfinito : MonoBehaviour
         }
         armando = false;
         GameObject e = res.barco;
-        if (e == null) yield break;
+        if (e == null)
+        {
+            // No cupo el barco en la celda (sin agua libre): si el mercader la vendió como ruta de la Corona, se quita
+            if (celdas.ContainsKey(c)) Fama.RevisarRutaCorona(c, null);
+            yield break;
+        }
         // Si mientras se armaba te alejaste y la celda se quitó, el barco sobra
         if (!celdas.TryGetValue(c, out List<GameObject> lista) || Limpias.Contains(c)) { Destroy(e); yield break; }
         lista.Add(e); celdaDe[e] = c;
         IABarco ia = e.GetComponent<IABarco>();
-        if (ia != null) { ia.celda = c; ia.deCelda = true; Fama.AlAparecer(ia); }   // ¿es el pirata de un encargo guardado?
+        if (ia != null) { ia.celda = c; ia.deCelda = true; Fama.AlAparecer(ia); Fama.RevisarRutaCorona(c, ia); }   // ¿es el pirata de un encargo guardado? ¿o una ruta vendida?
     }
 
     void OnDisable() => armando = false;   // una corrutina cortada no deja el mundo sin piratas
