@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.78.0 — El kraken despierta  (2026-12-11)
+- En aguas lejanas (a más de 6 km del inicio) vive el kraken. Mientras navegas en tu barco, a veces el agua hierve bajo el casco: es el aviso.
+- Si no escapas, asoman 3 o 4 tentáculos alrededor y golpean el barco unos 14 segundos (cada golpe quita un poco de casco y lo sacude; en el celular vibra).
+- Si navegas rápido y te alejas, lo dejas atrás. Después tarda varios minutos en volver.
+
 ## 0.77.4 — Ruta sin barco  (2026-12-10)
 - Si el mercante de una «Ruta de la Corona» que compraste lo hunde otro barco (o lo capturan lejos de ti), la marca se quita de la carta con aviso, en vez de quedarse para siempre.
 - También se limpian al cargar las marcas viejas que ya no llevaban a ningún barco.

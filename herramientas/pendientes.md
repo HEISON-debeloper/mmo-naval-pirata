@@ -82,6 +82,9 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.63.3) El tiburón podía aparecer dentro de una isla o roca cercana: ahora busca agua libre o no aparece.
 - [x] (0.77.3) El mercante de una «Ruta de la Corona» comprada se ve en la brújula desde 3 km, con «Corona (ruta)».
 - [x] (0.77.4) La marca de una «Ruta de la Corona» se quedaba si otro hundía el mercante o lo capturaban lejos de ti.
-- [ ] Kraken en aguas lejanas.
+- [x] (0.78.0) Kraken, paso 1: en aguas lejanas (>6 km) el agua hierve, asoman tentáculos y golpean el barco; si huyes rápido lo dejas atrás.
+- [ ] Kraken, paso 2: los cañonazos y la espada lo hieren; con suficiente daño se retira antes.
+- [ ] Kraken, paso 3: al vencerlo deja botín raro (tinta, ámbar) que el mercader paga bien.
+- [ ] Kraken, paso 4: el barómetro o un rumor del mercader avisan de las aguas del kraken.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
