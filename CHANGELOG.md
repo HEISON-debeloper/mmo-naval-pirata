@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.81.0 — Aguas del kraken  (2026-12-11)
+- Con un barómetro en la mochila, al entrar en aguas del kraken (a más de 6 km del inicio) llega un aviso: «el mercurio tiembla sin tormenta». Al salir, otro.
+- Mientras estás en ellas, la carta lo dice junto al barómetro: «Aguas del kraken».
+
 ## 0.80.0 — Tinta de kraken  (2026-12-11)
 - Vencer al kraken ahora paga: al hundirse herido suelta de 2 a 4 «Tinta de kraken» (a la mochila; si no cabe, a la bodega del barco).
 - La tinta no sirve a bordo, pero el mercader la compra cara (unas 45 de oro cada una, según la isla).

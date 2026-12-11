@@ -151,7 +151,7 @@ public class VentanaMapa : Ventana
     }
 
     // Con un barómetro en la mochila, la carta dice si el tiempo de tu zona va a mejorar o empeorar
-    // ("Barómetro: baja, empeora en 4 min"). Sin él no dice nada.
+    // ("Barómetro: baja, empeora en 4 min"). Sin él no dice nada. En aguas del kraken (a más de 6 km) también lo dice.
     static string Barometro(Personaje pj)
     {
         if (pj == null) return "";
@@ -161,7 +161,9 @@ public class VentanaMapa : Ventana
         string texto = t == "baja" ? "Barómetro: baja, empeora en " + min + " min"
                      : t == "sube" ? "Barómetro: sube, mejora en " + min + " min"
                      : "Barómetro: estable";
-        return "   ·   " + Estilo.Col(texto, t == "baja" ? new Color(1f, 0.6f, 0.4f) : Estilo.Oro);
+        string kraken = Kraken.AguasDelKraken(OrigenFlotante.AMundo(pj.transform.position))
+            ? "   ·   " + Estilo.Col("Aguas del kraken", new Color(1f, 0.45f, 0.45f)) : "";
+        return "   ·   " + Estilo.Col(texto, t == "baja" ? new Color(1f, 0.6f, 0.4f) : Estilo.Oro) + kraken;
     }
 
     static string Grados(float g, string pos, string neg)

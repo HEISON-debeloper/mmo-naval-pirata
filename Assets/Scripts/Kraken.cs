@@ -8,6 +8,8 @@ using UnityEngine;
 // Paso 2: los cañonazos y la espada hieren los tentáculos; con suficiente daño el kraken suelta el barco antes
 // (y tarda más en volver). No usa colisionadores: se mide la distancia a la espina de cada tentáculo.
 // Paso 3: si lo vences (no si escapas o se cansa), deja tinta de kraken, botín raro que el mercader paga bien.
+// Paso 4: con un barómetro en la mochila, al cruzar a las aguas del kraken (o salir de ellas) llega un aviso,
+// y la carta dice «aguas del kraken» mientras estás en ellas.
 public class Kraken : MonoBehaviour
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -49,6 +51,32 @@ public class Kraken : MonoBehaviour
 
     public bool Activo => fase != Fase.Nada;
 
+    // Paso 4: ¿esta posición (del mundo, no la local del origen flotante) está en aguas del kraken?
+    public static bool AguasDelKraken(Vector3 mundo) => new Vector2(mundo.x, mundo.z).magnitude >= DistanciaMinima;
+
+    // Aviso del barómetro al cruzar el límite. Para salir hay que volver 100 m más adentro, así no avisa
+    // una y otra vez si navegas justo por la orilla. La primera vez solo toma nota (al cargar no avisa).
+    int estadoAguas = -1;           // -1 sin mirar, 0 fuera, 1 dentro
+    Inventario invAviso;
+    void AvisoBarometro(Personaje p)
+    {
+        if (p == null) return;
+        Vector3 m = OrigenFlotante.AMundo(p.transform.position);
+        float lejos = new Vector2(m.x, m.z).magnitude;
+        int ahora = lejos >= DistanciaMinima ? 1 : lejos < DistanciaMinima - 100f ? 0 : estadoAguas;
+        if (ahora == -1) ahora = 0;
+        if (ahora == estadoAguas) return;
+        bool primera = estadoAguas == -1;
+        estadoAguas = ahora;
+        if (primera) return;
+        if (invAviso == null) invAviso = p.GetComponent<Inventario>();
+        if (!ModoCreativo.Activo && (invAviso == null || !invAviso.Tiene(Inventario.Barometro))) return;
+        if (ahora == 1)
+            Notificaciones.Mostrar("El mercurio del barómetro tiembla sin tormenta: entras en aguas del kraken", Notificaciones.Tipo.Alerta, 5f);
+        else
+            Notificaciones.Mostrar("El barómetro se calma: dejas atrás las aguas del kraken", Notificaciones.Tipo.Info, 3f);
+    }
+
     void Update()
     {
         float dt = Time.deltaTime;
@@ -57,6 +85,7 @@ public class Kraken : MonoBehaviour
         ControlBarco b = p != null ? p.barco : null;
         bool enSuBarco = b != null && p.BarcoActual == b;
         VidaBarco vida = b != null ? b.GetComponent<VidaBarco>() : null;
+        AvisoBarometro(p);
 
         if (fase == Fase.Nada)
         {
