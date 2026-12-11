@@ -238,7 +238,8 @@ public class Personaje : MonoBehaviour
         // (el clic que recaptura el cursor no cuenta como golpe)
         if (atacar && estado != Estado.Timon && !Nadando && tEspada <= 0f && !Fabricacion.Abierto && CamaraBarco.CursorCapturado)
         {
-            if (EnemigoCerca()) Atacar();
+            if (KrakenAlAlcance()) TajoAlKraken();
+            else if (EnemigoCerca()) Atacar();
             else Golpear();
         }
         // Buceando: el mismo clic (o botón de espada) da un golpe en el hocico al tiburón si está cerca
@@ -408,6 +409,21 @@ public class Personaje : MonoBehaviour
             if (d < dMejor) { dMejor = d; mejor = r; }
         }
         return mejor;
+    }
+
+    // Un tentáculo del kraken a mano (desde la cubierta): la espada también lo hiere
+    bool KrakenAlAlcance()
+    {
+        Kraken k = Kraken.I;
+        return k != null && k.Activo && estado == Estado.Cubierta
+               && k.Herir(transform.position + Vector3.up * 1.2f, alcanceEspada, Kraken.DanoEspada);
+    }
+
+    void TajoAlKraken()
+    {
+        tEspada = recargaEspada;
+        tAnim = 0.22f;
+        SonidosMundo.Uno("espada_aire", transform.position + Vector3.up, 0.6f, 1f, 15f);
     }
 
     bool EnemigoCerca()

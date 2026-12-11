@@ -5,6 +5,8 @@ using UnityEngine;
 // el barco se sacude y el celular vibra). Si navegas rápido cuando hierve el agua, lo dejas atrás.
 // Los tentáculos son mallas sencillas hechas por código (unos cientos de vértices), así que existe en todos los
 // perfiles gráficos, Android incluido (en el perfil Bajo no hacen sombra).
+// Paso 2: los cañonazos y la espada hieren los tentáculos; con suficiente daño el kraken suelta el barco antes
+// (y tarda más en volver). No usa colisionadores: se mide la distancia a la espina de cada tentáculo.
 public class Kraken : MonoBehaviour
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -22,14 +24,19 @@ public class Kraken : MonoBehaviour
     const float RadioEscape = 30f;         // si el barco se aleja esto del sitio, lo deja atrás
     const float DanoGolpe = 0.04f;         // parte de la vida del casco que quita cada golpe
     const float LargoTentaculo = 9f;
+    const float VidaAtaque = 100f;         // aguante del kraken en cada ataque
+    public const float DanoBala = 20f;     // cada cañonazo que da en un tentáculo
+    public const float DanoEspada = 9f;    // cada tajo de espada
 
     enum Fase { Nada, Aviso, Ataque, Hundirse }
 
     Fase fase;
-    float tFase, tChequeo = EsperaPrimera, tGolpe, tLejos;
+    float tFase, tChequeo = EsperaPrimera, tGolpe, tLejos, vidaKraken;
     Vector3 centro;                 // dónde está el kraken (se corre con el origen flotante)
     Transform[] tentaculos;
-    float[] fases, golpeT;          // fase del vaivén de cada tentáculo y cuánto le queda al golpe en curso
+    float[] fases, golpeT, dolorT;  // fase del vaivén, cuánto le queda al golpe en curso y al respingo de dolor
+    static Vector3[] espina;        // puntos del centro del tentáculo (en su espacio local) y su grosor
+    static float[] grosor;
     ControlBarco victima;
     static Mesh malla;
     static Material material;
@@ -127,6 +134,8 @@ public class Kraken : MonoBehaviour
         tentaculos = new Transform[n];
         fases = new float[n];
         golpeT = new float[n];
+        dolorT = new float[n];
+        vidaKraken = VidaAtaque;
         bool sombras = PerfilGrafico.Actual != PerfilGrafico.Nivel.Bajo;
         float a0 = Random.Range(0f, Mathf.PI * 2f);
         int puestos = 0;
@@ -185,6 +194,44 @@ public class Kraken : MonoBehaviour
         Vibrar();
     }
 
+    // Hiere al tentáculo que pase a menos de 'radio' de 'punto' (bala o espada). Devuelve si le dio.
+    // Solo mientras ataca: al hundirse ya no se le puede herir.
+    public bool Herir(Vector3 punto, float radio, float dano)
+    {
+        if (fase != Fase.Ataque || tentaculos == null || espina == null) return false;
+        for (int i = 0; i < tentaculos.Length; i++)
+        {
+            Transform tr = tentaculos[i];
+            if (tr == null) continue;
+            Vector3 local = tr.InverseTransformPoint(punto);
+            if (local.sqrMagnitude > (LargoTentaculo + radio) * (LargoTentaculo + radio)) continue;
+            for (int k = 0; k < espina.Length; k++)
+            {
+                float r = grosor[k] + radio;
+                if ((local - espina[k]).sqrMagnitude > r * r) continue;
+                Herido(i, tr.TransformPoint(espina[k]), dano);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    void Herido(int i, Vector3 donde, float dano)
+    {
+        dolorT[i] = 0.6f;
+        golpeT[i] = 0f;
+        vidaKraken -= dano;
+        SonidosMundo.Uno("espada_golpe", donde, 0.9f, Random.Range(0.45f, 0.6f), 40f, 0.1f);
+        SonidosMundo.Uno("chapuzon", donde, 0.5f, 0.7f, 40f, 0.2f);
+        if (vidaKraken <= 0f)
+        {
+            EmpezarHundirse("¡El kraken, herido, suelta tu barco y se hunde en lo hondo!");
+            tChequeo = Random.Range(600f, 900f);   // escarmentado, tarda más en volver
+        }
+        else if (vidaKraken < VidaAtaque * 0.5f && vidaKraken + dano >= VidaAtaque * 0.5f)
+            Notificaciones.Mostrar("¡El kraken sangra tinta! Sigue golpeando", Notificaciones.Tipo.Info, 2f, null, "kraken_herido");
+    }
+
     void EmpezarHundirse(string aviso)
     {
         fase = Fase.Hundirse;
@@ -221,6 +268,8 @@ public class Kraken : MonoBehaviour
             float vaiven = Mathf.Sin(t * 1.3f + fases[i]) * 12f;
             golpeT[i] = Mathf.Max(0f, golpeT[i] - dt);
             float golpe = golpeT[i] > 0f ? Mathf.Sin(golpeT[i] / 0.9f * Mathf.PI) * 40f : 0f;
+            dolorT[i] = Mathf.Max(0f, dolorT[i] - dt);
+            golpe -= dolorT[i] > 0f ? Mathf.Sin(dolorT[i] / 0.6f * Mathf.PI) * 35f : 0f;   // herido, se echa atrás
             tr.rotation = Quaternion.LookRotation(haciaBarco.normalized, Vector3.up)
                           * Quaternion.Euler(vaiven * 0.5f + golpe, Mathf.Sin(t * 0.9f + fases[i] * 2f) * 15f, vaiven);
         }
@@ -250,6 +299,8 @@ public class Kraken : MonoBehaviour
         var tri = new int[tramos * lados * 6 + lados * 3];
         Vector3 punto = Vector3.zero;
         float paso = LargoTentaculo / tramos;
+        espina = new Vector3[tramos + 1];
+        grosor = new float[tramos + 1];
         for (int s = 0; s <= tramos; s++)
         {
             float f = (float)s / tramos;
@@ -258,6 +309,8 @@ public class Kraken : MonoBehaviour
             Vector3 lado = Vector3.right;
             Vector3 normal = Vector3.Cross(lado, dir);
             float r = Mathf.Lerp(radioBase, radioPunta, f);
+            espina[s] = punto;
+            grosor[s] = Mathf.Max(r, 0.25f);   // la punta es fina: se le da un poco de margen
             for (int l = 0; l < lados; l++)
             {
                 float a = l * Mathf.PI * 2f / lados;

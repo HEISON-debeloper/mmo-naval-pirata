@@ -107,6 +107,9 @@ public class BalaCanon : MonoBehaviour
             Devolver();
             return;
         }
+        // Un tentáculo del kraken en el camino también recibe el cañonazo
+        Kraken k = Kraken.I;
+        if (k != null && k.Activo && k.Herir(b, 0.3f, Kraken.DanoBala)) { Devolver(); return; }
     }
 
     // El cuerpo es un cilindro de ~1,8 m: se mide al tronco, no a los pies

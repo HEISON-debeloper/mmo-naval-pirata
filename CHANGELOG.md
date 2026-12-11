@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.79.0 — El kraken sangra  (2026-12-11)
+- Ya puedes pelear con el kraken: los cañonazos que dan en un tentáculo lo hieren, y desde la cubierta también la espada (clic o botón de espada cerca de un tentáculo).
+- El tentáculo herido se echa atrás. A media vida «sangra tinta»; con suficiente daño suelta tu barco antes de tiempo y tarda más en volver.
+
 ## 0.78.1 — El kraken se va  (2026-12-11)
 - Si tu barco se hundía (o lo cambiabas) mientras el kraken atacaba, sus tentáculos se quedaban en el agua para siempre y el kraken no volvía a salir. Ahora se hunden y se van a los 3 segundos.
 
