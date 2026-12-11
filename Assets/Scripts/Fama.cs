@@ -63,6 +63,18 @@ public static class Fama
             if (nav.Marcas[k].nombre == MarcaMercante && mundo.Celda(nav.Marcas[k].pos) == ia.celda) nav.Marcas.RemoveAt(k);
     }
 
+    // ¿Este barco es el mercante de una ruta de la Corona que compraste? (la brújula lo sigue desde más lejos)
+    public static bool EsDeRuta(IABarco ia)
+    {
+        if (ia == null || !ia.deCelda || !ia.deCorona || ia.deArmada || ia.Capturado) return false;
+        Navegacion nav = Navegacion.Instancia;
+        MundoInfinito mundo = MundoInfinito.Instancia;
+        if (nav == null || mundo == null) return false;
+        foreach (Navegacion.Marca mk in nav.Marcas)
+            if (mk != null && mk.nombre == MarcaMercante && mundo.Celda(mk.pos) == ia.celda) return true;
+        return false;
+    }
+
     // Al armarse el barco de una celda: si el mercader la vendió como ruta de la Corona pero ahí no navega
     // un mercante (salió la armada porque te buscan más, o no cupo ningún barco), la marca se quita con aviso.
     public static void RevisarRutaCorona(Vector2Int celda, IABarco ia)

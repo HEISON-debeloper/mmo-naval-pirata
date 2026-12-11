@@ -80,6 +80,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.63.1) El tiburón atravesaba islas y el fondo al dar vueltas: ahora nada por encima del suelo y cambia de sentido.
 - [x] (0.63.2) Al embestir, el tiburón atravesaba rocas y el fondo: ahora pasa por encima o desiste si hay roca en medio.
 - [x] (0.63.3) El tiburón podía aparecer dentro de una isla o roca cercana: ahora busca agua libre o no aparece.
+- [x] (0.77.3) El mercante de una «Ruta de la Corona» comprada se ve en la brújula desde 3 km, con «Corona (ruta)».
 - [ ] Kraken en aguas lejanas.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

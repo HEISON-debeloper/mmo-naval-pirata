@@ -652,7 +652,8 @@ public class Brujula : VisualElement
             if (e == null) continue;
             Vector3 v = Plano(e.transform.position - p.transform.position);
             bool buscado = e == Fama.Encargo;   // el pirata del encargo del mercader se ve desde más lejos
-            if (v.magnitude > (buscado ? 3000f : 600f)) continue;
+            bool ruta = !buscado && e.deCorona && !e.deArmada && Fama.EsDeRuta(e);   // y el mercante de una ruta comprada
+            if (v.magnitude > (buscado || ruta ? 3000f : 600f)) continue;
             if (e.Capturado)
             {
                 // Ya es tuyo: si no es tu barco ni en el que vas, se marca en oro para no perderlo de vista
@@ -665,7 +666,7 @@ public class Brujula : VisualElement
             else if (e.deArmada)   // armada de la Corona: te persigue
                 Marcador(n++, rumbo, RumboDe(v), "barco", Estilo.Mal, Mathf.RoundToInt(v.magnitude), " m · Armada");
             else if (e.deCorona)   // mercante: no ataca
-                Marcador(n++, rumbo, RumboDe(v), "barco", ColorCorona, Mathf.RoundToInt(v.magnitude), " m · Corona");
+                Marcador(n++, rumbo, RumboDe(v), "barco", ColorCorona, Mathf.RoundToInt(v.magnitude), ruta ? " m · Corona (ruta)" : " m · Corona");
             else
                 Marcador(n++, rumbo, RumboDe(v), "calavera", Estilo.Mal, Mathf.RoundToInt(v.magnitude), buscado ? " m · se busca" : " m");
         }
