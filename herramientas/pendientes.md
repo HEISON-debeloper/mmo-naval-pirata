@@ -87,7 +87,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.79.0) Kraken, paso 2: los cañonazos y la espada lo hieren; con suficiente daño se retira antes.
 - [ ] Kraken: probar en Unity el alcance de la espada desde cubierta (se mide a la espina del tentáculo, margen 2,2 m).
 - [x] (0.80.0) Kraken, paso 3: al vencerlo deja 2 a 4 «Tinta de kraken» que el mercader paga bien (unas 45 de oro).
-- [ ] Kraken: ámbar u otro botín raro más escaso (quizá en pecios de aguas del kraken).
+- [x] (0.83.0) Ámbar: a veces en cofres de pecios de aguas del kraken (1–2, unas 70 de oro).
 - [x] (0.81.0) Kraken, paso 4: el barómetro avisa al entrar y salir de las aguas del kraken, y la carta lo muestra.
 - [x] (0.82.0) Kraken: de noche sale casi el doble de seguido (y la carta lo dice).
 - [ ] Kraken: rumor del mercader sobre el kraken (dónde lo han visto).

@@ -20,6 +20,7 @@ public class Inventario : MonoBehaviour
     public const string Carne = "Carne de tiburón";   // la deja un tiburón que se rinde: llena mucho, no quita la sed
     // Botín raro
     public const string Tinta = "Tinta de kraken";   // la suelta el kraken al vencerlo: el mercader la paga bien
+    public const string Ambar = "Ámbar";             // a veces en cofres de pecios hundidos en aguas del kraken
     // Moneda (se gana vendiendo al mercader y con el botín)
     public const string Oro = "Oro";
     // Herramientas

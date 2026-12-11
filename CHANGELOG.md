@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.83.0 — Ámbar del fondo  (2026-12-11)
+- Los cofres de pecios hundidos en aguas del kraken (a más de 6 km del inicio) a veces guardan 1 o 2 «Ámbar».
+- El ámbar es el botín más caro del mercado (unas 70 de oro cada uno, según la isla). El resto del cofre no cambia.
+
 ## 0.82.0 — El kraken de noche  (2026-12-11)
 - De noche el kraken sube con más ganas: en aguas lejanas sale casi el doble de seguido que de día.
 - Con barómetro, la carta lo avisa de noche: «Aguas del kraken (de noche se agita)».

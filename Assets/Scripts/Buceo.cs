@@ -192,6 +192,12 @@ public class Buceo : MonoBehaviour
             if (n > 0) extra = " y " + n + " lingote" + (n > 1 ? "s" : "") + " de hierro";
         }
         if (pe.largo >= 24f && r.NextDouble() < 0.25 && inv.Recibir(Inventario.Canon, 1) > 0) extra += (extra == "" ? " y" : ",") + " un cañón";
+        // En aguas del kraken, a veces el cofre guarda ámbar (botín raro). Se tira al final: el resto del botín no cambia.
+        if (Kraken.AguasDelKraken(OrigenFlotante.AMundo(pe.pos)) && r.NextDouble() < 0.35)
+        {
+            int a = inv.Recibir(Inventario.Ambar, 1 + (r.NextDouble() < 0.3 ? 1 : 0));
+            if (a > 0) extra += (extra == "" ? " y" : ",") + " " + a + " ámbar";
+        }
         pe.saqueado = true;
         Pecios.Rearmar(pe);
         // Pecio de un rumor: se quita la marca roja que puso el mercader (queda la cruz del pecio en la carta)
