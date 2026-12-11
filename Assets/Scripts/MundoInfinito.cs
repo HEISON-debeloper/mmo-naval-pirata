@@ -129,6 +129,7 @@ public class MundoInfinito : MonoBehaviour
                 if ((v != null && v.Hundido) || (ia != null && ia.Capturado)) Limpias.Add(kv.Value);
             }
             if (borrar != null) foreach (GameObject g in borrar) celdaDe.Remove(g);
+            Fama.LimpiarRutasPerdidas();   // ruta comprada cuyo mercante ya no está (hundido por otro o capturado lejos)
             // Perseguidores que se quedaron muy atrás
             for (int i = sueltos.Count - 1; i >= 0; i--)
             {

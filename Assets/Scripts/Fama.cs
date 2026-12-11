@@ -92,6 +92,21 @@ public static class Fama
             : "El mercante de la Corona ya no pasa por ahí. Se quitó de tu carta.", Notificaciones.Tipo.Info, 6f, "pergamino");
     }
 
+    // Lo llama MundoInfinito cada medio segundo: si la celda de una ruta comprada quedó vacía (otro hundió el mercante,
+    // lo capturaron lejos de ti o la partida se guardó así), la marca ya no lleva a nada y se quita con aviso.
+    public static void LimpiarRutasPerdidas()
+    {
+        Navegacion nav = Navegacion.Instancia;
+        MundoInfinito mundo = MundoInfinito.Instancia;
+        if (nav == null || mundo == null || MundoInfinito.Limpias.Count == 0) return;
+        bool quitada = false;
+        for (int k = nav.Marcas.Count - 1; k >= 0; k--)
+            if (nav.Marcas[k] != null && nav.Marcas[k].nombre == MarcaMercante && MundoInfinito.Limpias.Contains(mundo.Celda(nav.Marcas[k].pos)))
+            { nav.Marcas.RemoveAt(k); quitada = true; }
+        if (quitada)
+            Notificaciones.Mostrar("El mercante de tu ruta de la Corona ya no navega por ahí. Se quitó de tu carta.", Notificaciones.Tipo.Info, 6f, "pergamino");
+    }
+
     // ---------- Encargo de caza ----------
     // El mercader señala un pirata que asola su ruta y paga una recompensa si lo hundes o lo capturas tú.
     // Se guarda con la partida por la celda donde nace el pirata: el mundo sale igual, así que al volver a abrirla

@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.77.4 — Ruta sin barco  (2026-12-10)
+- Si el mercante de una «Ruta de la Corona» que compraste lo hunde otro barco (o lo capturan lejos de ti), la marca se quita de la carta con aviso, en vez de quedarse para siempre.
+- También se limpian al cargar las marcas viejas que ya no llevaban a ningún barco.
+
 ## 0.77.3 — La ruta a la vista  (2026-12-10)
 - El mercante de una «Ruta de la Corona» que compraste sale en la brújula desde 3 km (antes solo a 600 m), con «Corona (ruta)», así lo sigues aunque se aleje de la marca.
 
