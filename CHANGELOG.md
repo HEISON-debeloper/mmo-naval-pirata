@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.82.0 — El kraken de noche  (2026-12-11)
+- De noche el kraken sube con más ganas: en aguas lejanas sale casi el doble de seguido que de día.
+- Con barómetro, la carta lo avisa de noche: «Aguas del kraken (de noche se agita)».
+
 ## 0.81.0 — Aguas del kraken  (2026-12-11)
 - Con un barómetro en la mochila, al entrar en aguas del kraken (a más de 6 km del inicio) llega un aviso: «el mercurio tiembla sin tormenta». Al salir, otro.
 - Mientras estás en ellas, la carta lo dice junto al barómetro: «Aguas del kraken».

@@ -162,7 +162,7 @@ public class VentanaMapa : Ventana
                      : t == "sube" ? "Barómetro: sube, mejora en " + min + " min"
                      : "Barómetro: estable";
         string kraken = Kraken.AguasDelKraken(OrigenFlotante.AMundo(pj.transform.position))
-            ? "   ·   " + Estilo.Col("Aguas del kraken", new Color(1f, 0.45f, 0.45f)) : "";
+            ? "   ·   " + Estilo.Col(CicloDia.EsDeNoche ? "Aguas del kraken (de noche se agita)" : "Aguas del kraken", new Color(1f, 0.45f, 0.45f)) : "";
         return "   ·   " + Estilo.Col(texto, t == "baja" ? new Color(1f, 0.6f, 0.4f) : Estilo.Oro) + kraken;
     }
 

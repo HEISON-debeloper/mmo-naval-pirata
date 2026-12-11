@@ -89,6 +89,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.80.0) Kraken, paso 3: al vencerlo deja 2 a 4 «Tinta de kraken» que el mercader paga bien (unas 45 de oro).
 - [ ] Kraken: ámbar u otro botín raro más escaso (quizá en pecios de aguas del kraken).
 - [x] (0.81.0) Kraken, paso 4: el barómetro avisa al entrar y salir de las aguas del kraken, y la carta lo muestra.
-- [ ] Kraken: rumor del mercader sobre el kraken (dónde lo han visto) o que salga con más ganas de noche.
+- [x] (0.82.0) Kraken: de noche sale casi el doble de seguido (y la carta lo dice).
+- [ ] Kraken: rumor del mercader sobre el kraken (dónde lo han visto).
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

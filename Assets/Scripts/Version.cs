@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.81.0";
-    public const string Nombre = "Aguas del kraken";
+    public const string Numero = "0.82.0";
+    public const string Nombre = "El kraken de noche";
     public static string Texto => "v" + Numero;
 }

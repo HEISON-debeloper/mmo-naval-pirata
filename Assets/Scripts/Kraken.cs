@@ -21,6 +21,7 @@ public class Kraken : MonoBehaviour
     const float EsperaPrimera = 60f;       // segundos en aguas lejanas antes del primer chequeo
     const float CadaChequeo = 20f;         // cada cuánto se mira si aparece
     const float Probabilidad = 0.12f;      // en cada chequeo
+    const float ProbabilidadNoche = 0.22f; // de noche sube con más ganas
     const float TiempoAviso = 6f;          // segundos que hierve el agua antes de que asomen los tentáculos
     const float TiempoAtaque = 14f;        // segundos que golpea
     const float TiempoHundirse = 3f;       // lo que tardan en volver al fondo
@@ -95,7 +96,7 @@ public class Kraken : MonoBehaviour
             tChequeo -= dt;
             if (tChequeo > 0f) return;
             tChequeo = CadaChequeo;
-            if (Random.value > Probabilidad) return;
+            if (Random.value > (CicloDia.EsDeNoche ? ProbabilidadNoche : Probabilidad)) return;
             Empezar(b);
             return;
         }
