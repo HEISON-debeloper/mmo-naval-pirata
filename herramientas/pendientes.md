@@ -83,6 +83,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.77.3) El mercante de una «Ruta de la Corona» comprada se ve en la brújula desde 3 km, con «Corona (ruta)».
 - [x] (0.77.4) La marca de una «Ruta de la Corona» se quedaba si otro hundía el mercante o lo capturaban lejos de ti.
 - [x] (0.78.0) Kraken, paso 1: en aguas lejanas (>6 km) el agua hierve, asoman tentáculos y golpean el barco; si huyes rápido lo dejas atrás.
+- [x] (0.78.1) Si el barco se hundía durante el ataque del kraken, los tentáculos se quedaban para siempre y no volvía a salir.
 - [ ] Kraken, paso 2: los cañonazos y la espada lo hieren; con suficiente daño se retira antes.
 - [ ] Kraken, paso 3: al vencerlo deja botín raro (tinta, ámbar) que el mercader paga bien.
 - [ ] Kraken, paso 4: el barómetro o un rumor del mercader avisan de las aguas del kraken.

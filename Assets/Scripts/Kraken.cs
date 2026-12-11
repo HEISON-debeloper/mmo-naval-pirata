@@ -67,6 +67,10 @@ public class Kraken : MonoBehaviour
         {
             if (fase != Fase.Hundirse) EmpezarHundirse(null);
             Animar(dt, null);
+            // Antes el tiempo no corría aquí: si el barco se hundía durante el ataque, los tentáculos
+            // se quedaban para siempre y el kraken no volvía a salir
+            tFase -= dt;
+            if (tFase <= 0f) { Quitar(); fase = Fase.Nada; }
             return;
         }
 

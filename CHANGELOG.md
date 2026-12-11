@@ -6,6 +6,9 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.78.1 — El kraken se va  (2026-12-11)
+- Si tu barco se hundía (o lo cambiabas) mientras el kraken atacaba, sus tentáculos se quedaban en el agua para siempre y el kraken no volvía a salir. Ahora se hunden y se van a los 3 segundos.
+
 ## 0.78.0 — El kraken despierta  (2026-12-11)
 - En aguas lejanas (a más de 6 km del inicio) vive el kraken. Mientras navegas en tu barco, a veces el agua hierve bajo el casco: es el aviso.
 - Si no escapas, asoman 3 o 4 tentáculos alrededor y golpean el barco unos 14 segundos (cada golpe quita un poco de casco y lo sacude; en el celular vibra).
