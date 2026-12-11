@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.80.0 — Tinta de kraken  (2026-12-11)
+- Vencer al kraken ahora paga: al hundirse herido suelta de 2 a 4 «Tinta de kraken» (a la mochila; si no cabe, a la bodega del barco).
+- La tinta no sirve a bordo, pero el mercader la compra cara (unas 45 de oro cada una, según la isla).
+- Si escapas o el kraken se cansa solo, no deja nada.
+
 ## 0.79.0 — El kraken sangra  (2026-12-11)
 - Ya puedes pelear con el kraken: los cañonazos que dan en un tentáculo lo hieren, y desde la cubierta también la espada (clic o botón de espada cerca de un tentáculo).
 - El tentáculo herido se echa atrás. A media vida «sangra tinta»; con suficiente daño suelta tu barco antes de tiempo y tarda más en volver.

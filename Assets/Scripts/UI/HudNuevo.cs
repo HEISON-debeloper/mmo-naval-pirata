@@ -56,7 +56,7 @@ public class HudNuevo : MonoBehaviour
     static readonly string[] OrdenMochila =
     {
         Inventario.Madera, Inventario.Palo, Inventario.Fibra, Inventario.Cuerda, Inventario.Piedra,
-        Inventario.Mineral, Inventario.Lingote, Inventario.Canon, Inventario.Coco, Inventario.Fruta, Inventario.Carne
+        Inventario.Mineral, Inventario.Lingote, Inventario.Canon, Inventario.Coco, Inventario.Fruta, Inventario.Carne, Inventario.Tinta
     };
 
     void Construir()

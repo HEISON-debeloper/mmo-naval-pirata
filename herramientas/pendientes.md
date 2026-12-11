@@ -86,7 +86,8 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.78.1) Si el barco se hundía durante el ataque del kraken, los tentáculos se quedaban para siempre y no volvía a salir.
 - [x] (0.79.0) Kraken, paso 2: los cañonazos y la espada lo hieren; con suficiente daño se retira antes.
 - [ ] Kraken: probar en Unity el alcance de la espada desde cubierta (se mide a la espina del tentáculo, margen 2,2 m).
-- [ ] Kraken, paso 3: al vencerlo deja botín raro (tinta, ámbar) que el mercader paga bien.
+- [x] (0.80.0) Kraken, paso 3: al vencerlo deja 2 a 4 «Tinta de kraken» que el mercader paga bien (unas 45 de oro).
+- [ ] Kraken: ámbar u otro botín raro más escaso (quizá en pecios de aguas del kraken).
 - [ ] Kraken, paso 4: el barómetro o un rumor del mercader avisan de las aguas del kraken.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

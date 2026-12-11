@@ -40,6 +40,7 @@ public static class Objetos
         Agregar(Inventario.Cuadrante, "Cuadrante", "Instrumento de navegación sencillo. Con él la carta te dice tu latitud, pero no la longitud.", Categoria.Herramientas, "brujula", Estilo.Oro, "Se fabrica con madera, cuerda y piedra, en cualquier parte");
         Agregar(Inventario.Corredera, "Corredera", "Cuerda con nudos y una tablilla. Con ella la carta te dice cuántas millas llevas en esta travesía.", Categoria.Herramientas, "cuerda", Estilo.Oro, "Se fabrica con madera y cuerda, en cualquier parte");
         Agregar(Inventario.Canon, "Cañón", "Pieza de artillería. Se instala en una porta del barco.", Categoria.Armamento, "canon", new Color(0.45f, 0.45f, 0.48f), "Se forja con lingotes y madera");
+        Agregar(Inventario.Tinta, "Tinta de kraken", "Tinta negra y espesa del kraken. No sirve para nada a bordo, pero los mercaderes la pagan muy bien.", Categoria.Valor, "rombo", new Color(0.42f, 0.30f, 0.55f), "El kraken, al vencerlo con cañones o espada");
         Agregar(Inventario.Oro, "Oro", "Monedas. Se ganan vendiendo al mercader y con el botín de otros barcos.", Categoria.Valor, "moneda", oro, "Mercaderes y botín");
         catalogo[Inventario.Hacha].apilable = false;
         catalogo[Inventario.Pico].apilable = false;
@@ -109,7 +110,7 @@ public static class Objetos
     public static string Plural(string tipo, int n)
     {
         string c = Corto(tipo);
-        if (n == 1 || tipo == Inventario.Carne) return c;   // «2 carne de tiburón», no «tiburones»
+        if (n == 1 || tipo == Inventario.Carne || tipo == Inventario.Tinta) return c;   // «2 carne de tiburón», no «tiburones»
         if (c.EndsWith("ón")) return c.Substring(0, c.Length - 2) + "ones";
         if (c.EndsWith("z")) return c.Substring(0, c.Length - 1) + "ces";
         if (c.EndsWith("n") || c.EndsWith("r") || c.EndsWith("l") || c.EndsWith("d")) return c + "es";

@@ -7,6 +7,7 @@ using UnityEngine;
 // perfiles gráficos, Android incluido (en el perfil Bajo no hacen sombra).
 // Paso 2: los cañonazos y la espada hieren los tentáculos; con suficiente daño el kraken suelta el barco antes
 // (y tarda más en volver). No usa colisionadores: se mide la distancia a la espina de cada tentáculo.
+// Paso 3: si lo vences (no si escapas o se cansa), deja tinta de kraken, botín raro que el mercader paga bien.
 public class Kraken : MonoBehaviour
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -27,6 +28,7 @@ public class Kraken : MonoBehaviour
     const float VidaAtaque = 100f;         // aguante del kraken en cada ataque
     public const float DanoBala = 20f;     // cada cañonazo que da en un tentáculo
     public const float DanoEspada = 9f;    // cada tajo de espada
+    const int TintaMin = 2, TintaMax = 4;  // tinta que deja al vencerlo
 
     enum Fase { Nada, Aviso, Ataque, Hundirse }
 
@@ -225,11 +227,32 @@ public class Kraken : MonoBehaviour
         SonidosMundo.Uno("chapuzon", donde, 0.5f, 0.7f, 40f, 0.2f);
         if (vidaKraken <= 0f)
         {
-            EmpezarHundirse("¡El kraken, herido, suelta tu barco y se hunde en lo hondo!");
+            EmpezarHundirse(null);
+            Notificaciones.Mostrar("¡El kraken, herido, suelta tu barco y se hunde en lo hondo! " + DarTinta(), Notificaciones.Tipo.Info, 5f);
             tChequeo = Random.Range(600f, 900f);   // escarmentado, tarda más en volver
         }
         else if (vidaKraken < VidaAtaque * 0.5f && vidaKraken + dano >= VidaAtaque * 0.5f)
             Notificaciones.Mostrar("¡El kraken sangra tinta! Sigue golpeando", Notificaciones.Tipo.Info, 2f, null, "kraken_herido");
+    }
+
+    // Paso 3: vencido, deja tinta (botín raro que el mercader paga bien). Va a la mochila y, si no cabe, a la bodega del barco.
+    string DarTinta()
+    {
+        int total = Random.Range(TintaMin, TintaMax + 1);
+        Personaje p = Personaje.Instancia;
+        Inventario inv = p != null ? p.GetComponent<Inventario>() : null;
+        int n = inv != null ? inv.Recibir(Inventario.Tinta, total) : 0;
+        int aBodega = 0;
+        Bodega bd = victima != null ? victima.GetComponent<Bodega>() : null;
+        if (n < total && bd != null)
+        {
+            aBodega = Mathf.Min(total - n, bd.Libre);
+            if (aBodega > 0) bd.Fijar(Inventario.Tinta, bd.Cantidad(Inventario.Tinta) + aBodega);
+        }
+        return n > 0 && aBodega > 0 ? "+" + n + " tinta de kraken (y " + aBodega + " a la bodega)"
+             : n > 0 ? "+" + n + " tinta de kraken"
+             : aBodega > 0 ? "+" + aBodega + " tinta de kraken a la bodega (mochila llena)"
+             : "Su tinta se pierde en el agua (no te cabe en la mochila ni en la bodega)";
     }
 
     void EmpezarHundirse(string aviso)

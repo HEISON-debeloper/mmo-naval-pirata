@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.79.0";
-    public const string Nombre = "El kraken sangra";
+    public const string Numero = "0.80.0";
+    public const string Nombre = "Tinta de kraken";
     public static string Texto => "v" + Numero;
 }
