@@ -100,5 +100,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.88.0) Delfines de buena suerte: al aparecer suben 5 la moral de la tripulación.
 - [x] (0.89.0) Los cañonazos (propios o enemigos, a menos de 80 m del barco) espantan a los delfines.
 - [x] (0.90.0) Con tormenta no salen delfines; si llega mientras te acompañan, se van con aviso.
+- [x] (0.91.0) Catalejo: mientras miras, la brújula marca barcos hasta ~900 m (la niebla lo acorta).
+- [ ] Catalejo: probar en Unity que los marcadores lejanos salen y se van al soltar Ctrl.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

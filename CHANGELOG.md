@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.91.0 — Barcos en el catalejo  (2026-12-12)
+- Mientras miras por el catalejo, la brújula marca los barcos hasta unos 900 m (a simple vista, 600 m).
+- Con niebla o lluvia el catalejo no ve más allá de lo que deja la bruma.
+
 ## 0.90.0 — Delfines y tormenta  (2026-12-12)
 - Con tormenta en tu zona ya no aparecen delfines.
 - Si te acompañaban y llega la tormenta, se sumergen y se van con un aviso: «Se acerca la tormenta: los delfines se sumergen y se van».

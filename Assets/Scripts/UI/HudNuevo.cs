@@ -545,6 +545,7 @@ public class HudNuevo : MonoBehaviour
 public class Brujula : VisualElement
 {
     const float Ancho = 440f, Alto = 36f, GradosVisibles = 180f, DistanciaIslas = 2500f, DistanciaMarcas = 3000f;
+    const float DistanciaBarcos = 600f, DistanciaCatalejo = 900f;   // barcos a simple vista y con el catalejo
     static readonly Color ColorMarca = new Color(1f, 0.5f, 0.38f);
     static readonly Color ColorRendido = new Color(0.95f, 0.94f, 0.9f);   // blanco como su bandera
     static readonly Color ColorCorona = new Color(0.45f, 0.62f, 0.95f);   // azul como la bandera de la Corona
@@ -647,13 +648,22 @@ public class Brujula : VisualElement
             Vector3 v = Plano(p.barco.transform.position - p.transform.position);
             Marcador(n++, rumbo, RumboDe(v), "barco", Estilo.Oro, Mathf.RoundToInt(v.magnitude), " m · tu barco");
         }
+        // Mirando por el catalejo se distinguen barcos más lejos (los que siguen despiertos, unos 900 m),
+        // salvo los que esconde la niebla o la lluvia
+        float alcanceBarcos = DistanciaBarcos;
+        if (CamaraBarco.Mirando)
+        {
+            alcanceBarcos = DistanciaCatalejo;
+            if (RenderSettings.fog && RenderSettings.fogMode == FogMode.Linear)
+                alcanceBarcos = Mathf.Clamp(RenderSettings.fogEndDistance, DistanciaBarcos, DistanciaCatalejo);
+        }
         foreach (IABarco e in enemigos)
         {
             if (e == null) continue;
             Vector3 v = Plano(e.transform.position - p.transform.position);
             bool buscado = e == Fama.Encargo;   // el pirata del encargo del mercader se ve desde más lejos
             bool ruta = !buscado && e.deCorona && !e.deArmada && Fama.EsDeRuta(e);   // y el mercante de una ruta comprada
-            if (v.magnitude > (buscado || ruta ? 3000f : 600f)) continue;
+            if (v.magnitude > (buscado || ruta ? 3000f : alcanceBarcos)) continue;
             if (e.Capturado)
             {
                 // Ya es tuyo: si no es tu barco ni en el que vas, se marca en oro para no perderlo de vista
