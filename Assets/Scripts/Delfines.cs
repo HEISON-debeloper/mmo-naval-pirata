@@ -20,6 +20,7 @@ public class Delfines : MonoBehaviour
     const float TiempoCompania = 28f;     // segundos que acompañan (más o menos)
     const float TiempoLlegar = 3f;        // lo que tardan en ponerse a la par (y en irse)
     const float LibreDeTierra = 12f;      // sin roca ni isla a esta distancia de cada delfín
+    const float FondoLibre = 5f;          // lo que está más hondo que esto (p. ej. un pecio) no cuenta como tierra
 
     enum Fase { Nada, Llegar, Acompanar, Irse }
 
@@ -113,7 +114,7 @@ public class Delfines : MonoBehaviour
         manada.Clear();
     }
 
-    // ¿Hay roca o isla cerca de la proa o de los costados? (ignora el propio barco)
+    // ¿Hay roca o isla cerca de la proa o de los costados? (ignora el propio barco y lo hundido hondo)
     bool CercaDeTierra()
     {
         if (barco == null) return true;
@@ -128,6 +129,9 @@ public class Delfines : MonoBehaviour
             {
                 if (col.attachedRigidbody != null || col is CharacterController) continue;   // barcos, barriles, gente
                 if (col.transform.IsChildOf(barco.transform)) continue;
+                // Lo que queda hundido bien hondo (cascos de pecios, rocas del fondo) no estorba:
+                // los delfines nadan a pocos metros de la superficie y pasan por encima
+                if (col.bounds.max.y < agua - FondoLibre) continue;
                 return true;   // lo que no se mueve es tierra, roca o muelle
             }
         }
