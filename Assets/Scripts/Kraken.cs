@@ -98,11 +98,12 @@ public class Kraken : MonoBehaviour
             if (!enSuBarco || vida == null || vida.Hundido) return;
             Vector3 m = OrigenFlotante.AMundo(b.transform.position);
             if (new Vector2(m.x, m.z).magnitude < DistanciaMinima) { tChequeo = Mathf.Max(tChequeo, EsperaPrimera * 0.5f); return; }
+            bool enMarca = AvisoMarca(b.transform.position);
             tChequeo -= dt;
             if (tChequeo > 0f) return;
             tChequeo = CadaChequeo;
             float prob = CicloDia.EsDeNoche ? ProbabilidadNoche : Probabilidad;
-            if (MarcaCerca(b.transform.position) >= 0) prob = Mathf.Max(prob, ProbabilidadAvistado);
+            if (enMarca) prob = Mathf.Max(prob, ProbabilidadAvistado);
             if (Random.value > prob) return;
             Empezar(b);
             return;
@@ -290,6 +291,40 @@ public class Kraken : MonoBehaviour
             if (d.sqrMagnitude < RadioAvistado * RadioAvistado) return k;
         }
         return -1;
+    }
+
+    // Al llegar navegando a la marca del rumor: un aviso (una vez por visita) y el kraken deja de hacerse esperar,
+    // así el rumor cumple aunque vengas de otro encuentro. Para volver a avisar hay que alejarse 100 m más del radio.
+    bool enZonaMarca;
+    bool AvisoMarca(Vector3 local)
+    {
+        bool dentro = MarcaCerca(local) >= 0;
+        if (dentro)
+        {
+            if (!enZonaMarca)
+            {
+                enZonaMarca = true;
+                tChequeo = Mathf.Min(tChequeo, CadaChequeo);
+                Notificaciones.Mostrar("Llegas a donde vieron al kraken: el agua está demasiado quieta. Ten listos los cañones",
+                    Notificaciones.Tipo.Alerta, 5f, null, "kraken_marca");
+            }
+            return true;
+        }
+        if (enZonaMarca && !MarcaCercaRadio(local, RadioAvistado + 100f)) enZonaMarca = false;
+        return false;
+    }
+
+    static bool MarcaCercaRadio(Vector3 local, float radio)
+    {
+        Navegacion nav = Navegacion.Instancia;
+        if (nav == null) return false;
+        foreach (Navegacion.Marca mk in nav.Marcas)
+        {
+            if (mk == null || mk.nombre != MarcaAvistado) continue;
+            Vector3 d = mk.pos - local; d.y = 0f;
+            if (d.sqrMagnitude < radio * radio) return true;
+        }
+        return false;
     }
 
     // ¿Ya hay una marca del kraken en la carta? (el mercader no vende otra hasta vencerlo o borrarla)

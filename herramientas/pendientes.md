@@ -91,6 +91,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.81.0) Kraken, paso 4: el barómetro avisa al entrar y salir de las aguas del kraken, y la carta lo muestra.
 - [x] (0.82.0) Kraken: de noche sale casi el doble de seguido (y la carta lo dice).
 - [x] (0.84.0) Kraken: rumor del mercader sobre el kraken (dónde lo han visto); cerca de la marca sale mucho más seguido.
+- [x] (0.85.0) Aviso al llegar a la marca del kraken; ahí ya no se hace esperar tras otro encuentro.
 - [ ] Rumor del kraken: probar en Unity que la marca sale bien en la carta y que se quita al vencerlo cerca.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
