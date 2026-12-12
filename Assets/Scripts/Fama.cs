@@ -238,6 +238,21 @@ public static class Fama
         RecompensaEncargo = 0;
     }
 
+    // Vencer al kraken es una hazaña que se cuenta en todos los puertos: vale como 3 piratas vencidos
+    public const int FamaKraken = 3;
+    public static void KrakenVencido()
+    {
+        Personaje p = Personaje.Instancia;
+        if (p == null) return;
+        int antes = Nivel(Hundidos);
+        Hundidos += FamaKraken;
+        int ahora = Nivel(Hundidos);
+        if (ahora > antes)
+            Notificaciones.Mostrar("¡Venciste al kraken! Ahora te llaman «" + titulos[ahora] + "» (" + Hundidos + " vencidos)", Notificaciones.Tipo.Exito, 6f, "bandera");
+        else
+            p.Avisar("Venciste al kraken: en los puertos ya se cuenta la historia (+" + FamaKraken + " de fama, " + Hundidos + " vencidos)");
+    }
+
     static void Sumar(Personaje p, string que)
     {
         int antes = Nivel(Hundidos);

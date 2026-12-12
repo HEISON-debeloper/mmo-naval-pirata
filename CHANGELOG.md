@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.86.0 — La leyenda del kraken  (2026-12-12)
+- Vencer al kraken ahora suma fama pirata: vale como 3 piratas vencidos y puede darte un título nuevo.
+- La hazaña se ve en la carta (con la cuenta de vencidos) y se guarda con la partida.
+
 ## 0.85.0 — El agua quieta  (2026-12-11)
 - Al llegar navegando a la marca «Kraken avistado» sale un aviso: «el agua está demasiado quieta». Una vez por visita.
 - Desde ese momento el kraken ya no se hace esperar: aunque vengas de otro encuentro, puede salir en unos segundos.

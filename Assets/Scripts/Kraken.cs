@@ -12,6 +12,7 @@ using UnityEngine;
 // y la carta dice «aguas del kraken» mientras estás en ellas.
 // Rumor: el mercader cuenta dónde lo han visto (marca «Kraken avistado» en la carta). Cerca de esa marca
 // sale mucho más seguido; al vencerlo cerca de ella, la marca se quita.
+// Vencerlo también suma fama pirata (vale como 3 piratas vencidos).
 public class Kraken : MonoBehaviour
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -267,6 +268,7 @@ public class Kraken : MonoBehaviour
         {
             EmpezarHundirse(null);
             Notificaciones.Mostrar("¡El kraken, herido, suelta tu barco y se hunde en lo hondo! " + DarTinta(), Notificaciones.Tipo.Info, 5f);
+            Fama.KrakenVencido();   // la hazaña suma fama pirata (se guarda con la de los piratas vencidos)
             // Vencido junto a la marca del rumor: ya no hace falta en la carta
             Navegacion nav = Navegacion.Instancia;
             int k = victima != null ? MarcaCerca(victima.transform.position) : -1;
