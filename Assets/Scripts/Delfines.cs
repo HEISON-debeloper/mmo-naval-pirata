@@ -4,7 +4,7 @@ using UnityEngine;
 // Delfines: de día, navegando rápido en mar abierto, a veces una manada de 2 a 4 delfines se pone
 // junto a la proa y acompaña al barco un rato, nadando a su lado y saltando fuera del agua.
 // Los marineros los toman por buena suerte: al aparecer sube un poco la moral de la tripulación. Se van si frenas, si cae la noche, si sale el kraken,
-// si te acercas a tierra, si suenan cañonazos cerca o al rato, por su cuenta.
+// si te acercas a tierra, si suenan cañonazos cerca, si llega una tormenta o al rato, por su cuenta. Con tormenta no aparecen.
 // Sus posiciones se calculan desde el barco en cada cuadro, así el origen flotante no los afecta.
 // En el perfil gráfico Bajo no hay delfines.
 public class Delfines : MonoBehaviour
@@ -21,8 +21,8 @@ public class Delfines : MonoBehaviour
     const float TiempoLlegar = 3f;        // lo que tardan en ponerse a la par (y en irse)
     const float LibreDeTierra = 12f;      // sin roca ni isla a esta distancia de cada delfín
     const float FondoLibre = 5f;          // lo que está más hondo que esto (p. ej. un pecio) no cuenta como tierra
-    const float AnimoTripulacion = 5f;
-    const float RadioEspanto = 80f;       // un cañonazo a esta distancia del barco los espanta    // moral que gana la tripulación al verlos (buena suerte)
+    const float AnimoTripulacion = 5f;    // moral que gana la tripulación al verlos (buena suerte)
+    const float RadioEspanto = 80f;       // un cañonazo a esta distancia del barco los espanta
 
     enum Fase { Nada, Llegar, Acompanar, Irse }
 
@@ -56,10 +56,11 @@ public class Delfines : MonoBehaviour
         float vel = rb != null ? new Vector2(rb.linearVelocity.x, rb.linearVelocity.z).magnitude : 0f;
         bool kraken = Kraken.I != null && Kraken.I.Activo;
         bool bajo = PerfilGrafico.Actual == PerfilGrafico.Nivel.Bajo;
+        bool tormenta = Clima.Actual == Clima.Tiempo.Tormenta;   // con mar bravo se esconden en lo hondo
 
         if (fase == Fase.Nada)
         {
-            if (bajo || !enSuBarco || vida == null || vida.Hundido || kraken || CicloDia.EsDeNoche || vel < VelocidadMinima) return;
+            if (bajo || !enSuBarco || vida == null || vida.Hundido || kraken || tormenta || CicloDia.EsDeNoche || vel < VelocidadMinima) return;
             tChequeo -= dt;
             if (tChequeo > 0f) return;
             tChequeo = CadaChequeo;
@@ -81,7 +82,12 @@ public class Delfines : MonoBehaviour
                 tTierra -= dt;
                 bool tierra = false;
                 if (tTierra <= 0f) { tTierra = 1f; tierra = CercaDeTierra(); }   // una vez por segundo basta
-                if (tFase <= 0f || kraken || CicloDia.EsDeNoche || vel < VelocidadMinima * 0.6f || tierra)
+                if (tormenta)
+                {
+                    fase = Fase.Irse; tFase = TiempoLlegar;
+                    Notificaciones.Mostrar("Se acerca la tormenta: los delfines se sumergen y se van", Notificaciones.Tipo.Info, 3f, null, "delfines");
+                }
+                else if (tFase <= 0f || kraken || CicloDia.EsDeNoche || vel < VelocidadMinima * 0.6f || tierra)
                 { fase = Fase.Irse; tFase = TiempoLlegar; }
                 break;
             case Fase.Irse:
