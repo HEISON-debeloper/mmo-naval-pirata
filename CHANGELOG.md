@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.89.0 — Los cañonazos espantan delfines  (2026-12-12)
+- Si disparas los cañones (o te disparan) con delfines junto a tu barco, se asustan: se sumergen y se van.
+- Sale un aviso: «Los cañonazos espantan a los delfines». La moral que ya subieron no se pierde.
+
 ## 0.88.0 — Delfines de buena suerte  (2026-12-12)
 - Cuando una manada de delfines se pone junto a la proa, tu tripulación lo toma por buena suerte: la moral sube 5 (una vez por manada).
 - El aviso lo dice («moral +5»). Sin marineros, solo sale el aviso.

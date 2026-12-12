@@ -180,6 +180,7 @@ public class Canones : MonoBehaviour
     void Bala(Transform c)
     {
         SonidosMundo.Uno("canon_disparo", c.position, 1f, Random.Range(0.9f, 1.05f), 280f, 0.07f);   // un cañonazo se oye fuerte hasta ~35 m y de lejos aún retumba
+        Delfines.Estruendo(c.position);   // los delfines que acompañan tu barco se espantan con el estruendo
         Renderer rc = c.GetComponentInChildren<Renderer>();
         BalaCanon.Tomar().Lanzar(Salida(c), VelocidadInicial(c) + Random.insideUnitSphere * dispersion * velocidadBala,
                                  rc != null ? rc.sharedMaterial : null, propios, vida, dano * Pactos.DanoBala(gameObject));   // pactos malditos

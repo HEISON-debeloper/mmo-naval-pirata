@@ -98,5 +98,6 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.87.1) Los delfines tomaban los pecios hundidos por tierra (no salían o se iban sobre ellos).
 - [ ] Delfines: probar en Unity que no atraviesan islas cercanas y que el salto se ve bien en el celular.
 - [x] (0.88.0) Delfines de buena suerte: al aparecer suben 5 la moral de la tripulación.
+- [x] (0.89.0) Los cañonazos (propios o enemigos, a menos de 80 m del barco) espantan a los delfines.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

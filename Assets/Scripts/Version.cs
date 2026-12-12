@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.88.0";
-    public const string Nombre = "Delfines de buena suerte";
+    public const string Numero = "0.89.0";
+    public const string Nombre = "Los cañonazos espantan delfines";
     public static string Texto => "v" + Numero;
 }
