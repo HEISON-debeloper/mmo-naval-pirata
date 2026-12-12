@@ -10,6 +10,8 @@ using UnityEngine;
 // Paso 3: si lo vences (no si escapas o se cansa), deja tinta de kraken, botín raro que el mercader paga bien.
 // Paso 4: con un barómetro en la mochila, al cruzar a las aguas del kraken (o salir de ellas) llega un aviso,
 // y la carta dice «aguas del kraken» mientras estás en ellas.
+// Rumor: el mercader cuenta dónde lo han visto (marca «Kraken avistado» en la carta). Cerca de esa marca
+// sale mucho más seguido; al vencerlo cerca de ella, la marca se quita.
 public class Kraken : MonoBehaviour
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -32,6 +34,9 @@ public class Kraken : MonoBehaviour
     public const float DanoBala = 20f;     // cada cañonazo que da en un tentáculo
     public const float DanoEspada = 9f;    // cada tajo de espada
     const int TintaMin = 2, TintaMax = 4;  // tinta que deja al vencerlo
+    public const string MarcaAvistado = "Kraken avistado";
+    const float RadioAvistado = 600f;      // cerca de la marca del rumor sale mucho más seguido
+    const float ProbabilidadAvistado = 0.45f;
 
     enum Fase { Nada, Aviso, Ataque, Hundirse }
 
@@ -96,7 +101,9 @@ public class Kraken : MonoBehaviour
             tChequeo -= dt;
             if (tChequeo > 0f) return;
             tChequeo = CadaChequeo;
-            if (Random.value > (CicloDia.EsDeNoche ? ProbabilidadNoche : Probabilidad)) return;
+            float prob = CicloDia.EsDeNoche ? ProbabilidadNoche : Probabilidad;
+            if (MarcaCerca(b.transform.position) >= 0) prob = Mathf.Max(prob, ProbabilidadAvistado);
+            if (Random.value > prob) return;
             Empezar(b);
             return;
         }
@@ -259,10 +266,52 @@ public class Kraken : MonoBehaviour
         {
             EmpezarHundirse(null);
             Notificaciones.Mostrar("¡El kraken, herido, suelta tu barco y se hunde en lo hondo! " + DarTinta(), Notificaciones.Tipo.Info, 5f);
+            // Vencido junto a la marca del rumor: ya no hace falta en la carta
+            Navegacion nav = Navegacion.Instancia;
+            int k = victima != null ? MarcaCerca(victima.transform.position) : -1;
+            if (nav != null && k >= 0) nav.Marcas.RemoveAt(k);
             tChequeo = Random.Range(600f, 900f);   // escarmentado, tarda más en volver
         }
         else if (vidaKraken < VidaAtaque * 0.5f && vidaKraken + dano >= VidaAtaque * 0.5f)
             Notificaciones.Mostrar("¡El kraken sangra tinta! Sigue golpeando", Notificaciones.Tipo.Info, 2f, null, "kraken_herido");
+    }
+
+    // ---------- Rumor del mercader ----------
+    // Índice de la marca «Kraken avistado» a menos de RadioAvistado de esta posición (local), o -1.
+    static int MarcaCerca(Vector3 local)
+    {
+        Navegacion nav = Navegacion.Instancia;
+        if (nav == null) return -1;
+        for (int k = 0; k < nav.Marcas.Count; k++)
+        {
+            Navegacion.Marca mk = nav.Marcas[k];
+            if (mk == null || mk.nombre != MarcaAvistado) continue;
+            Vector3 d = mk.pos - local; d.y = 0f;
+            if (d.sqrMagnitude < RadioAvistado * RadioAvistado) return k;
+        }
+        return -1;
+    }
+
+    // ¿Ya hay una marca del kraken en la carta? (el mercader no vende otra hasta vencerlo o borrarla)
+    public static bool HayMarca()
+    {
+        Navegacion nav = Navegacion.Instancia;
+        if (nav == null) return false;
+        foreach (Navegacion.Marca mk in nav.Marcas) if (mk != null && mk.nombre == MarcaAvistado) return true;
+        return false;
+    }
+
+    // Sitio (local) donde «lo han visto»: en las aguas del kraken más cercanas al mercader, en su mismo rumbo
+    // desde el inicio y algo más adentro del límite, con un poco de azar.
+    public static Vector3 SitioParaRumor(Vector3 desdeLocal, System.Random rnd)
+    {
+        Vector3 w = OrigenFlotante.AMundo(desdeLocal);
+        Vector2 xz = new Vector2(w.x, w.z);
+        float ang = xz.sqrMagnitude > 1f ? Mathf.Atan2(xz.y, xz.x) : (float)rnd.NextDouble() * Mathf.PI * 2f;
+        ang += ((float)rnd.NextDouble() - 0.5f) * 0.6f;   // ±17° aprox.
+        float radio = Mathf.Max(DistanciaMinima + 400f, xz.magnitude + 800f) + (float)rnd.NextDouble() * 600f;
+        Vector3 sitio = new Vector3(Mathf.Cos(ang) * radio, 0f, Mathf.Sin(ang) * radio);
+        return OrigenFlotante.ALocal(sitio);
     }
 
     // Paso 3: vencido, deja tinta (botín raro que el mercader paga bien). Va a la mochila y, si no cabe, a la bodega del barco.

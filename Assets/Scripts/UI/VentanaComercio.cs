@@ -14,7 +14,7 @@ public class VentanaComercio : Ventana
     readonly VisualElement listaVender, listaComprar;
     readonly Label nota;   // la nota de arriba cambia si tu fama sube lo que te pagan
     readonly Label oro, isla, tripEstado, tripNota, rumorTexto, encargoTexto, sobornoTexto;
-    readonly Button contratar, despedir, rumor, rumorAltar, rumorCorona, encargo, soborno;
+    readonly Button contratar, despedir, rumor, rumorAltar, rumorCorona, rumorKraken, encargo, soborno;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -108,6 +108,13 @@ public class VentanaComercio : Ventana
         rumorCorona = Componentes.Boton("Ruta de la Corona (" + PrecioRumorCorona + " oro)", ComprarRumorCorona, "pergamino", Componentes.Variante.Normal, 36f);
         rumorCorona.style.marginTop = 8f; rumorCorona.style.alignSelf = Align.FlexStart;
         cr.Add(rumorCorona);
+        // Rumor del kraken: dónde lo han visto (cerca de esa marca sale mucho más seguido)
+        var rk = Estilo.Pequena("Los marineros viejos hablan del kraken. Por " + PrecioRumorKraken + " de oro te dicen dónde lo vieron por última vez: cerca de esa marca sale mucho más seguido. Llévate cañones (y su tinta se paga bien).");
+        rk.style.whiteSpace = WhiteSpace.Normal; rk.style.marginTop = 16f;
+        cr.Add(rk);
+        rumorKraken = Componentes.Boton("Rumor del kraken (" + PrecioRumorKraken + " oro)", ComprarRumorKraken, "pergamino", Componentes.Variante.Normal, 36f);
+        rumorKraken.style.marginTop = 8f; rumorKraken.style.alignSelf = Align.FlexStart;
+        cr.Add(rumorKraken);
         // Encargo de caza: el mercader señala un pirata que asola su ruta y paga si lo hundes o lo capturas
         var re = Estilo.Pequena("Hay piratas que asaltan a los mercaderes. Pide un encargo (gratis): te dicen cuál y te pagan una recompensa si lo hundes o lo capturas. En la brújula y en la carta sale con «se busca».");
         re.style.whiteSpace = WhiteSpace.Normal; re.style.marginTop = 16f;
@@ -178,6 +185,7 @@ public class VentanaComercio : Ventana
         PintarSoborno(oroTengo);
         rumorAltar.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorAltar);
         rumorCorona.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumorCorona);
+        rumorKraken.SetEnabled(!Kraken.HayMarca() && (ModoCreativo.Activo || oroTengo >= PrecioRumorKraken));
         Pecios.Pecio pend = Pecios.PecioDeRumor;
         Personaje yo = P;
         if (pend != null && yo != null)
@@ -222,6 +230,25 @@ public class VentanaComercio : Ventana
         Navegacion nav = Navegacion.Instancia;
         if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Fama.MarcaMercante, pos = centro });
         Notificaciones.Mostrar("«Un mercante de la Corona navega " + Lugar(centro - yo.transform.position) + ", con la bodega llena.» Quedó marcado en tu carta.",
+            Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
+        Actualizar();
+    }
+
+    const int PrecioRumorKraken = 35;
+    void ComprarRumorKraken()
+    {
+        Mercader m = M; Inventario inv = Inv; Personaje yo = P;
+        if (m == null || inv == null || yo == null) return;
+        if (Kraken.HayMarca())
+        { Notificaciones.Info("Ya sabes dónde vieron al kraken: está marcado en tu carta."); return; }   // no cobra
+        if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRumorKraken)
+        { Notificaciones.Alerta("Te falta oro: el rumor del kraken cuesta " + PrecioRumorKraken); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
+        if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioRumorKraken);
+        var rnd = new System.Random(m.semilla ^ System.Environment.TickCount);
+        Vector3 sitio = Kraken.SitioParaRumor(m.transform.position, rnd);
+        Navegacion nav = Navegacion.Instancia;
+        if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Kraken.MarcaAvistado, pos = sitio });
+        Notificaciones.Mostrar("«Un ballenero juró que vio sus tentáculos " + Lugar(sitio - yo.transform.position) + ". No volvió a salir a pescar.» Quedó marcado en tu carta.",
             Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
         Actualizar();
     }

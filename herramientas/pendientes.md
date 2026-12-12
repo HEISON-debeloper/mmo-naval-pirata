@@ -90,6 +90,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.83.0) Ámbar: a veces en cofres de pecios de aguas del kraken (1–2, unas 70 de oro).
 - [x] (0.81.0) Kraken, paso 4: el barómetro avisa al entrar y salir de las aguas del kraken, y la carta lo muestra.
 - [x] (0.82.0) Kraken: de noche sale casi el doble de seguido (y la carta lo dice).
-- [ ] Kraken: rumor del mercader sobre el kraken (dónde lo han visto).
+- [x] (0.84.0) Kraken: rumor del mercader sobre el kraken (dónde lo han visto); cerca de la marca sale mucho más seguido.
+- [ ] Rumor del kraken: probar en Unity que la marca sale bien en la carta y que se quita al vencerlo cerca.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

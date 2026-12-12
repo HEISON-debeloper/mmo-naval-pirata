@@ -6,6 +6,11 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.84.0 — Dónde vieron al kraken  (2026-12-11)
+- Nuevo rumor en el mercado: «Rumor del kraken» (35 de oro). Te dicen dónde lo vieron por última vez y queda marcado en la carta (y en la brújula) como «Kraken avistado».
+- Navegando a menos de 600 m de esa marca, el kraken sale mucho más seguido: ideal para ir a por su tinta.
+- Si lo vences cerca de la marca, se quita de la carta. Mientras tengas una, el mercader no vende otra.
+
 ## 0.83.0 — Ámbar del fondo  (2026-12-11)
 - Los cofres de pecios hundidos en aguas del kraken (a más de 6 km del inicio) a veces guardan 1 o 2 «Ámbar».
 - El ámbar es el botín más caro del mercado (unas 70 de oro cada uno, según la isla). El resto del cofre no cambia.
