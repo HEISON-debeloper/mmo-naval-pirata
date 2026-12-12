@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.87.0 — Delfines en la proa  (2026-12-12)
+- De día, navegando rápido en mar abierto, a veces una manada de 2 a 4 delfines se pone junto a la proa y acompaña tu barco un rato, saltando fuera del agua.
+- Se van si frenas, cae la noche, sale el kraken o te acercas a tierra. Son solo de ver (no hay en perfil gráfico Bajo).
+
 ## 0.86.0 — La leyenda del kraken  (2026-12-12)
 - Vencer al kraken ahora suma fama pirata: vale como 3 piratas vencidos y puede darte un título nuevo.
 - La hazaña se ve en la carta (con la cuenta de vencidos) y se guarda con la partida.

@@ -94,5 +94,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.85.0) Aviso al llegar a la marca del kraken; ahí ya no se hace esperar tras otro encuentro.
 - [x] (0.86.0) Vencer al kraken suma fama pirata (vale como 3 piratas vencidos).
 - [ ] Rumor del kraken: probar en Unity que la marca sale bien en la carta y que se quita al vencerlo cerca.
+- [x] (0.87.0) Delfines: de día, navegando rápido en mar abierto, una manada acompaña la proa saltando (apagados en perfil Bajo).
+- [ ] Delfines: probar en Unity que no atraviesan islas cercanas y que el salto se ve bien en el celular.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
