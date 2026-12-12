@@ -3,7 +3,7 @@ using UnityEngine;
 
 // Delfines: de día, navegando rápido en mar abierto, a veces una manada de 2 a 4 delfines se pone
 // junto a la proa y acompaña al barco un rato, nadando a su lado y saltando fuera del agua.
-// Es solo de ver (no ayudan ni estorban). Se van si frenas, si cae la noche, si sale el kraken,
+// Los marineros los toman por buena suerte: al aparecer sube un poco la moral de la tripulación. Se van si frenas, si cae la noche, si sale el kraken,
 // si te acercas a tierra o al rato, por su cuenta.
 // Sus posiciones se calculan desde el barco en cada cuadro, así el origen flotante no los afecta.
 // En el perfil gráfico Bajo no hay delfines.
@@ -21,6 +21,7 @@ public class Delfines : MonoBehaviour
     const float TiempoLlegar = 3f;        // lo que tardan en ponerse a la par (y en irse)
     const float LibreDeTierra = 12f;      // sin roca ni isla a esta distancia de cada delfín
     const float FondoLibre = 5f;          // lo que está más hondo que esto (p. ej. un pecio) no cuenta como tierra
+    const float AnimoTripulacion = 5f;    // moral que gana la tripulación al verlos (buena suerte)
 
     enum Fase { Nada, Llegar, Acompanar, Irse }
 
@@ -97,7 +98,15 @@ public class Delfines : MonoBehaviour
         for (int i = 0; i < cuantos; i++) manada.Add(Nuevo(i));
         fase = Fase.Llegar;
         tFase = TiempoLlegar;
-        Notificaciones.Mostrar("Unos delfines acompañan tu barco: los marineros dicen que traen buena suerte", Notificaciones.Tipo.Info, 4f, null, "delfines");
+        // Los marineros los toman por buena señal: sube un poco la moral (una vez por manada)
+        Tripulacion tr = Tripulacion.Mia;
+        if (tr != null && tr.marineros > 0)
+        {
+            tr.moral = Mathf.Min(100f, tr.moral + AnimoTripulacion);
+            Notificaciones.Mostrar("Unos delfines acompañan tu barco: los marineros dicen que traen buena suerte (moral +" + Mathf.RoundToInt(AnimoTripulacion) + ")", Notificaciones.Tipo.Info, 4f, null, "delfines");
+        }
+        else
+            Notificaciones.Mostrar("Unos delfines acompañan tu barco: dicen que traen buena suerte", Notificaciones.Tipo.Info, 4f, null, "delfines");
     }
 
     void Terminar()
