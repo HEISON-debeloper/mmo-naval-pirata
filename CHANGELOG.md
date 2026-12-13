@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.94.0 — Una ronda de ron  (2026-12-13)
+- En el mercado, pestaña Tripulación: nuevo botón «Invitar una ronda». La moral de la tripulación sube 15.
+- Cuesta 3 de oro por marinero (mínimo 6) y se puede una vez por día del juego.
+
 ## 0.93.0 — Anotar desde el catalejo  (2026-12-13)
 - Si mantienes una isla sin descubrir en el centro del catalejo un segundo y medio, queda anotada en la carta: «¡Tierra a la vista!».
 - Vale el mismo alcance que la marca verde de la brújula (unos 1500 m de la orilla, menos con bruma o de noche). Ya no hace falta acercarse para descubrirla.

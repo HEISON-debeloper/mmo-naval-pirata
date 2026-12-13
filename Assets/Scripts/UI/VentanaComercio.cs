@@ -14,7 +14,7 @@ public class VentanaComercio : Ventana
     readonly VisualElement listaVender, listaComprar;
     readonly Label nota;   // la nota de arriba cambia si tu fama sube lo que te pagan
     readonly Label oro, isla, tripEstado, tripNota, rumorTexto, encargoTexto, sobornoTexto;
-    readonly Button contratar, despedir, rumor, rumorAltar, rumorCorona, rumorKraken, encargo, soborno;
+    readonly Button contratar, despedir, ronda, rumor, rumorAltar, rumorCorona, rumorKraken, encargo, soborno;
     readonly List<Articulo> articulos = new List<Articulo>();
     string elegirTipo; bool elegirVender;
 
@@ -82,6 +82,22 @@ public class VentanaComercio : Ventana
         Tooltip.Asignar(contratar, () => Tripulacion.Mia?.PuedeContratar() ?? "Contratar un marinero");
         bt.Add(contratar); bt.Add(despedir);
         ct.Add(bt);
+        // Ronda de ron: una vez al día, invitar a la tripulación sube la moral
+        ronda = Componentes.Boton("Invitar una ronda", () =>
+        {
+            Tripulacion tr = Tripulacion.Mia;
+            if (tr == null) return;
+            string no = tr.PuedeInvitar();
+            if (no != null) { Notificaciones.Alerta(no); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
+            int cuesta = tr.PrecioRonda;
+            tr.Invitar();
+            Notificaciones.Mostrar("¡Ron para todos! La tripulación brinda por su capitán (moral +" + Mathf.RoundToInt(Tripulacion.MoralRonda) + ", " + cuesta + " oro)",
+                Notificaciones.Tipo.Comercio, 4f, "moneda");
+            Actualizar();
+        }, "moneda", Componentes.Variante.Normal, 36f);
+        ronda.style.marginTop = 10f; ronda.style.alignSelf = Align.FlexStart;
+        Tooltip.Asignar(ronda, () => Tripulacion.Mia?.PuedeInvitar() ?? "Invitar una ronda de ron: moral +" + Mathf.RoundToInt(Tripulacion.MoralRonda));
+        ct.Add(ronda);
 
         // Rumores: por unas monedas, el mercader cuenta dónde se hundió un barco con su cofre intacto
         var cr = Estilo.Columna(); cr.style.paddingTop = 8f; pr.Add(cr);
@@ -350,13 +366,16 @@ public class VentanaComercio : Ventana
         tripNota.text = "Cada marinero cuesta " + Tripulacion.PrecioContrato + " oro al contratarlo y cobra " + Tripulacion.Sueldo +
             " de oro al día" + (Fama.NivelActual > 0 ? " (tu fama de «" + Fama.Titulo + "» abarata el contrato)" : "") + ". Comen 1 coco o fruta por cada 2 cada 6 horas (de la bodega o de tu mochila).\n" +
             "Con un marinero por cada 2 cañones recargas hasta un 30 % más rápido; con el barco lleno, las velas empujan un 10 % más; y pelean contra los piratas que te abordan.\n" +
-            "Sin paga o sin comida baja la moral, y con la moral muy baja se van en el puerto." +
+            "Sin paga o sin comida baja la moral, y con la moral muy baja se van en el puerto. Una ronda de ron al día la sube " + Mathf.RoundToInt(Tripulacion.MoralRonda) + "." +
             (tr.marineros > 0 ? "\nAhora: recarga ×" + tr.FactorRecarga.ToString("0.00") + " · velas ×" + tr.FactorVelas.ToString("0.00") : "");
         Label lc = contratar.Q<Label>();   // el precio cambia con la fama
         if (lc != null) lc.text = "Contratar (" + Tripulacion.PrecioContrato + " oro)";
         string no = tr.PuedeContratar();
         contratar.SetEnabled(no == null);
         despedir.SetEnabled(tr.marineros > 0);
+        Label lr = ronda.Q<Label>();   // el precio cambia con los marineros
+        if (lr != null) lr.text = "Invitar una ronda (" + tr.PrecioRonda + " oro)";
+        ronda.SetEnabled(tr.PuedeInvitar() == null);
     }
 
     void Crear(string tipo, bool vender, VisualElement donde)

@@ -122,6 +122,32 @@ public class Tripulacion : MonoBehaviour
         return true;
     }
 
+    // ---------- Ronda de ron ----------
+    // En el puerto puedes invitar una ronda a la tripulación: sube la moral 15. Una por día del juego
+    // (no se guarda: al abrir el juego se puede invitar de nuevo)
+    public const int RondaPorMarinero = 3;
+    public const float MoralRonda = 15f;
+    float horasRonda = 99f;
+    public int PrecioRonda => Mathf.Max(6, marineros * RondaPorMarinero);
+
+    public string PuedeInvitar()
+    {
+        if (marineros <= 0) return "No tienes tripulación a quien invitar";
+        if (horasRonda < 24f) return "Ya les invitaste una ronda hoy (otra en " + Mathf.CeilToInt(24f - horasRonda) + " h del juego)";
+        if (moral >= 100f) return "La tripulación ya está de lo más contenta";
+        if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRonda) return "Te falta oro: la ronda cuesta " + PrecioRonda;
+        return null;
+    }
+
+    public bool Invitar()
+    {
+        if (PuedeInvitar() != null) return false;
+        if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioRonda);
+        moral = Mathf.Min(100f, moral + MoralRonda);
+        horasRonda = 0f;
+        return true;
+    }
+
     public bool Despedir()
     {
         if (marineros <= 0) return false;
@@ -163,7 +189,7 @@ public class Tripulacion : MonoBehaviour
 
         // Comida cada 6 horas y paga cada día
         float horas = dt / SegundosPorHora;
-        horasComida += horas; horasPaga += horas; horasSinFruta += horas;
+        horasComida += horas; horasPaga += horas; horasSinFruta += horas; horasRonda += horas;
         if (horasComida >= 6f) { horasComida -= 6f; Comer(); }
         if (horasPaga >= 24f) { horasPaga -= 24f; Pagar(); }
 
