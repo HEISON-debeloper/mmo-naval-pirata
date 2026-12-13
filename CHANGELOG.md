@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.97.0 — El kraken en la taberna  (2026-12-13)
+- En la ronda de ron, si ya tienes pendientes un pecio y un altar, el marinero viejo cuenta dónde vieron al kraken (gratis, queda en la carta; cerca de esa marca sale mucho más seguido).
+- Si ya tienes la marca del kraken, no cuenta nada nuevo. El texto de la pestaña Tripulación lo menciona.
+
 ## 0.96.0 — Altares en la taberna  (2026-12-13)
 - En la ronda de ron, si ya tienes un rumor de pecio pendiente, el marinero viejo cuenta en cambio en qué isla brilla un altar maldito (gratis, queda en la carta).
 - Si no encuentra sitio para un pecio, también prueba con un altar. El texto de la pestaña Tripulación lo dice.

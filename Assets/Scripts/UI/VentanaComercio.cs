@@ -94,7 +94,7 @@ public class VentanaComercio : Ventana
             Notificaciones.Mostrar("¡Ron para todos! La tripulación brinda por su capitán (moral +" + Mathf.RoundToInt(Tripulacion.MoralRonda) + ", " + cuesta + " oro)",
                 Notificaciones.Tipo.Comercio, 4f, "moneda");
             // Con el ron se suelta la lengua: a veces un marinero cuenta gratis dónde se hundió un barco
-            // (si ya tienes un pecio pendiente, cuenta de un altar maldito)
+            // (si ya tienes un pecio pendiente, cuenta de un altar maldito; si tampoco, de dónde vieron al kraken)
             Mercader mr = M; Personaje yo = P;
             if (mr != null && yo != null)
             {
@@ -102,7 +102,10 @@ public class VentanaComercio : Ventana
                 if (rnd.NextDouble() < ProbRumorRonda)
                 {
                     const string intro = "Con el ron, un marinero viejo suelta la lengua: ";
-                    if (Pecios.PecioDeRumor != null || !DarRumorPecio(mr, yo, rnd, intro)) DarRumorAltar(mr, yo, intro);
+                    // Primero un pecio; si ya tienes uno pendiente (o no hay sitio), un altar; y si tampoco, dónde vieron al kraken
+                    bool dado = Pecios.PecioDeRumor == null && DarRumorPecio(mr, yo, rnd, intro);
+                    if (!dado) dado = DarRumorAltar(mr, yo, intro);
+                    if (!dado) DarRumorKraken(mr, yo, rnd, intro);
                 }
             }
             Actualizar();
@@ -279,13 +282,20 @@ public class VentanaComercio : Ventana
         if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRumorKraken)
         { Notificaciones.Alerta("Te falta oro: el rumor del kraken cuesta " + PrecioRumorKraken); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
         if (!ModoCreativo.Activo) inv.Quitar(Inventario.Oro, PrecioRumorKraken);
-        var rnd = new System.Random(m.semilla ^ System.Environment.TickCount);
+        DarRumorKraken(m, yo, new System.Random(m.semilla ^ System.Environment.TickCount), "");
+        Actualizar();
+    }
+
+    // Marca en la carta dónde vieron al kraken y lo anuncia. Devuelve false si ya hay una marca del kraken.
+    bool DarRumorKraken(Mercader m, Personaje yo, System.Random rnd, string intro)
+    {
+        if (Kraken.HayMarca()) return false;
         Vector3 sitio = Kraken.SitioParaRumor(m.transform.position, rnd);
         Navegacion nav = Navegacion.Instancia;
         if (nav != null) nav.Marcas.Add(new Navegacion.Marca { nombre = Kraken.MarcaAvistado, pos = sitio });
-        Notificaciones.Mostrar("«Un ballenero juró que vio sus tentáculos " + Lugar(sitio - yo.transform.position) + ". No volvió a salir a pescar.» Quedó marcado en tu carta.",
+        Notificaciones.Mostrar(intro + "«Un ballenero juró que vio sus tentáculos " + Lugar(sitio - yo.transform.position) + ". No volvió a salir a pescar.» Quedó marcado en tu carta.",
             Notificaciones.Tipo.Descubrimiento, 7f, "pergamino");
-        Actualizar();
+        return true;
     }
 
     // ---------- Encargo de caza ----------
@@ -395,7 +405,7 @@ public class VentanaComercio : Ventana
         tripNota.text = "Cada marinero cuesta " + Tripulacion.PrecioContrato + " oro al contratarlo y cobra " + Tripulacion.Sueldo +
             " de oro al día" + (Fama.NivelActual > 0 ? " (tu fama de «" + Fama.Titulo + "» abarata el contrato)" : "") + ". Comen 1 coco o fruta por cada 2 cada 6 horas (de la bodega o de tu mochila).\n" +
             "Con un marinero por cada 2 cañones recargas hasta un 30 % más rápido; con el barco lleno, las velas empujan un 10 % más; y pelean contra los piratas que te abordan.\n" +
-            "Sin paga o sin comida baja la moral, y con la moral muy baja se van en el puerto. Una ronda de ron al día la sube " + Mathf.RoundToInt(Tripulacion.MoralRonda) + " (y con el ron, a veces alguien cuenta dónde se hundió un barco o dónde hay un altar)." +
+            "Sin paga o sin comida baja la moral, y con la moral muy baja se van en el puerto. Una ronda de ron al día la sube " + Mathf.RoundToInt(Tripulacion.MoralRonda) + " (y con el ron, a veces alguien cuenta dónde se hundió un barco, dónde hay un altar o dónde vieron al kraken)." +
             (tr.marineros > 0 ? "\nAhora: recarga ×" + tr.FactorRecarga.ToString("0.00") + " · velas ×" + tr.FactorVelas.ToString("0.00") : "");
         Label lc = contratar.Q<Label>();   // el precio cambia con la fama
         if (lc != null) lc.text = "Contratar (" + Tripulacion.PrecioContrato + " oro)";

@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.96.0";
-    public const string Nombre = "Altares en la taberna";
+    public const string Numero = "0.97.0";
+    public const string Nombre = "El kraken en la taberna";
     public static string Texto => "v" + Numero;
 }
