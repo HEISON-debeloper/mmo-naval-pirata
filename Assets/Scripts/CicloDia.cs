@@ -11,6 +11,8 @@ public class CicloDia : MonoBehaviour
     public const float SegundosPorDia = 3600f;
     public static float Hora = 9f;   // 0 a 24
     public static bool EsDeNoche => Hora < 5.5f || Hora > 19f;
+    // Cuánto deja ver el tiempo (1 = despejado, 0,45 = lluvia fuerte): no depende del perfil gráfico
+    public static float Visibilidad { get; private set; } = 1f;
     public static string Texto => Mathf.FloorToInt(Hora).ToString("00") + ":" + Mathf.FloorToInt((Hora % 1f) * 60f).ToString("00");
 
     Light sol;
@@ -79,7 +81,8 @@ public class CicloDia : MonoBehaviour
         float lluvia = Clima.LluviaFuerza;
         float perfil = PerfilGrafico.Ahora.niebla;   // en gama baja la niebla llega antes (y se dibuja menos)
         RenderSettings.fogStartDistance = nieblaInicio * perfil * Mathf.Lerp(1f, 0.25f, Mathf.Max(nubes * 0.5f, lluvia));
-        RenderSettings.fogEndDistance = nieblaFin * perfil * Mathf.Lerp(1f, 0.45f, Mathf.Max(nubes * 0.4f, lluvia));
+        Visibilidad = Mathf.Lerp(1f, 0.45f, Mathf.Max(nubes * 0.4f, lluvia));
+        RenderSettings.fogEndDistance = nieblaFin * perfil * Visibilidad;
 
         if (sol != null)
         {

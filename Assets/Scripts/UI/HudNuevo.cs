@@ -649,14 +649,11 @@ public class Brujula : VisualElement
             Marcador(n++, rumbo, RumboDe(v), "barco", Estilo.Oro, Mathf.RoundToInt(v.magnitude), " m · tu barco");
         }
         // Mirando por el catalejo se distinguen barcos más lejos (los que siguen despiertos, unos 900 m),
-        // salvo los que esconde la niebla o la lluvia
+        // salvo los que esconde la bruma de las nubes o la lluvia. Se usa el tiempo y no la niebla dibujada:
+        // esa termina a menos de 600 m (y más cerca en perfil Bajo), así que el catalejo nunca alcanzaba más
         float alcanceBarcos = DistanciaBarcos;
         if (CamaraBarco.Mirando)
-        {
-            alcanceBarcos = DistanciaCatalejo;
-            if (RenderSettings.fog && RenderSettings.fogMode == FogMode.Linear)
-                alcanceBarcos = Mathf.Clamp(RenderSettings.fogEndDistance, DistanciaBarcos, DistanciaCatalejo);
-        }
+            alcanceBarcos = Mathf.Max(DistanciaBarcos, DistanciaCatalejo * CicloDia.Visibilidad);
         foreach (IABarco e in enemigos)
         {
             if (e == null) continue;

@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.91.1 — El catalejo ve más lejos  (2026-12-12)
+- El catalejo no alcanzaba más que a simple vista (la niebla del dibujo lo cortaba a 600 m): ahora sí marca barcos hasta unos 900 m con cielo despejado.
+- Con nubes o lluvia el alcance baja (con lluvia fuerte, lo mismo que a simple vista). Igual en todos los perfiles gráficos.
+
 ## 0.91.0 — Barcos en el catalejo  (2026-12-12)
 - Mientras miras por el catalejo, la brújula marca los barcos hasta unos 900 m (a simple vista, 600 m).
 - Con niebla o lluvia el catalejo no ve más allá de lo que deja la bruma.
