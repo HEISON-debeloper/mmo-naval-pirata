@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.92.0";
-    public const string Nombre = "Tierra a la vista";
+    public const string Numero = "0.93.0";
+    public const string Nombre = "Anotar desde el catalejo";
     public static string Texto => "v" + Numero;
 }

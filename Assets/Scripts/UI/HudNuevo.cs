@@ -659,7 +659,7 @@ public class Brujula : VisualElement
         if (CamaraBarco.Mirando)
             alcanceBarcos = Mathf.Max(DistanciaBarcos, DistanciaCatalejo * lente);
         // ¡Tierra a la vista! Por el catalejo se distinguen islas que aún no descubriste (las que están cargadas,
-        // hasta unos 1500 m de su orilla; menos con bruma o de noche). Se descubren al acercarte, como siempre
+        // hasta unos 1500 m de su orilla; menos con bruma o de noche). Mirarlas ~1,5 s las anota (Navegacion)
         if (CamaraBarco.Mirando && nav != null)
         {
             float alcanceTierra = DistanciaTierra * lente;

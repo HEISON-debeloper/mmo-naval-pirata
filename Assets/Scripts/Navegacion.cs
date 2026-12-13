@@ -84,6 +84,40 @@ public class Navegacion : MonoBehaviour
 
     float tRevisar;
 
+    // Avistar con el catalejo: mantener una isla sin descubrir en el centro del catalejo ~1,5 s la anota en la carta
+    // (dentro del alcance de la brújula: unos 1500 m de su orilla, menos con bruma o de noche)
+    const float AlcanceAvistar = 1500f, GradosAvistar = 6f, TiempoAvistar = 1.5f;
+    string avistando;      // id de la isla que se está mirando
+    float tAvistando;
+
+    void AvistarConCatalejo(Personaje p)
+    {
+        if (!CamaraBarco.Mirando) { avistando = null; tAvistando = 0f; return; }
+        Camera cam = Camera.main;
+        if (cam == null) return;
+        float rumbo = Rumbo(Plano(cam.transform.forward));
+        float alcance = AlcanceAvistar * CicloDia.Visibilidad * (CicloDia.EsDeNoche ? 0.75f : 1f);
+        Isla mejor = null; float gMejor = GradosAvistar;
+        foreach (Isla isla in Isla.Todas)
+        {
+            if (isla == null || descubiertas.ContainsKey(isla.Id)) continue;
+            Vector3 v = Plano(isla.transform.position - p.transform.position);
+            float dist = v.magnitude;
+            if (dist - isla.orilla > alcance || dist < 1f) continue;
+            // Una isla grande se ve más ancha: vale apuntar a cualquier parte de ella (sin pasar de 6° extra)
+            float margen = Mathf.Min(6f, Mathf.Atan2(isla.orilla, dist) * Mathf.Rad2Deg);
+            float g = Mathf.Abs(Diferencia(Rumbo(v), rumbo)) - margen;
+            if (g < gMejor) { gMejor = g; mejor = isla; }
+        }
+        if (mejor == null || mejor.Id != avistando) { avistando = mejor != null ? mejor.Id : null; tAvistando = 0f; return; }
+        tAvistando += 0.25f;
+        if (tAvistando < TiempoAvistar) return;
+        bool mercado = mejor.GetComponentInChildren<Mercader>() != null;
+        descubiertas[mejor.Id] = new Conocida { nombre = mejor.name, centro = mejor.transform.position, orilla = mejor.orilla, mercado = mercado };
+        Notificaciones.Mostrar("¡Tierra a la vista! " + mejor.name + " queda anotada en la carta" + (mercado ? " · tiene mercader" : ""), Notificaciones.Tipo.Descubrimiento, 5f);
+        avistando = null; tAvistando = 0f;
+    }
+
     void Update()
     {
         Personaje p = Personaje.Instancia;
@@ -93,6 +127,7 @@ public class Navegacion : MonoBehaviour
         if (tRevisar > 0f) return;
         tRevisar = 0.25f;
         AnotarEstela(p);
+        AvistarConCatalejo(p);
         Vector3 pos = p.transform.position;
         foreach (Isla isla in Isla.Todas)
         {

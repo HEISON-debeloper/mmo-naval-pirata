@@ -105,5 +105,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.91.2) De noche el catalejo alcanza un 25 % menos (unos 675 m despejado).
 - [ ] Catalejo: probar en Unity que los marcadores lejanos salen y se van al soltar Ctrl.
 - [x] (0.92.0) Catalejo: marca en la brújula islas aún sin descubrir (hasta ~1500 m de la orilla, menos con bruma o de noche).
+- [x] (0.93.0) Catalejo: mantener una isla sin descubrir en el centro ~1,5 s la anota en la carta.
+- [ ] Catalejo: probar en Unity que anotar islas a lo lejos no choca con el nombre al acercarte (300 m).
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
