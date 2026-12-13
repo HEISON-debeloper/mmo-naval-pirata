@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.95.0 — El ron suelta la lengua  (2026-12-13)
+- Al invitar una ronda de ron, a veces (4 de cada 10) un marinero viejo cuenta gratis dónde se hundió un barco con su cofre: queda marcado en la carta.
+- Solo pasa si no tienes ya un rumor de pecio pendiente. El texto de la pestaña Tripulación lo menciona.
+
 ## 0.94.1 — La ronda no se olvida  (2026-12-13)
 - La ronda de ron se guarda con la partida: cerrar y abrir el juego ya no deja invitar otra el mismo día.
 - El nombre de la versión en pantalla estaba atrasado; ya dice el de esta.

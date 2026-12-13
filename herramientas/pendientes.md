@@ -110,5 +110,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.94.0) Taberna, paso 1: invitar una ronda de ron a la tripulación en el mercado (moral +15, una vez al día).
 - [x] (0.94.1) Guardar con la partida cuánto falta para la siguiente ronda de ron (antes se reiniciaba al abrir el juego).
 - [ ] Ronda de ron: probar en Unity que el botón se apaga tras invitar y vuelve al día siguiente.
+- [x] (0.95.0) Taberna, paso 2: con la ronda de ron, a veces un marinero cuenta gratis un rumor de pecio.
+- [ ] Rumor de la ronda: probar en Unity que salen las dos notificaciones (brindis y rumor) sin taparse.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
