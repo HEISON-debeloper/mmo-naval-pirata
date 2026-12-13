@@ -104,5 +104,6 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.91.1) El catalejo nunca pasaba de 600 m (la niebla dibujada acaba antes): ahora usa el tiempo (nubes/lluvia), no la niebla.
 - [x] (0.91.2) De noche el catalejo alcanza un 25 % menos (unos 675 m despejado).
 - [ ] Catalejo: probar en Unity que los marcadores lejanos salen y se van al soltar Ctrl.
+- [x] (0.92.0) Catalejo: marca en la brújula islas aún sin descubrir (hasta ~1500 m de la orilla, menos con bruma o de noche).
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

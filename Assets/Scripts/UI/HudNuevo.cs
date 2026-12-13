@@ -546,6 +546,8 @@ public class Brujula : VisualElement
 {
     const float Ancho = 440f, Alto = 36f, GradosVisibles = 180f, DistanciaIslas = 2500f, DistanciaMarcas = 3000f;
     const float DistanciaBarcos = 600f, DistanciaCatalejo = 900f;   // barcos a simple vista y con el catalejo
+    const float DistanciaTierra = 1500f;   // con el catalejo se ven islas aún sin descubrir (desde la orilla)
+    static readonly Color ColorTierra = new Color(0.66f, 0.78f, 0.6f);   // verde apagado: tierra sin descubrir
     static readonly Color ColorMarca = new Color(1f, 0.5f, 0.38f);
     static readonly Color ColorRendido = new Color(0.95f, 0.94f, 0.9f);   // blanco como su bandera
     static readonly Color ColorCorona = new Color(0.45f, 0.62f, 0.95f);   // azul como la bandera de la Corona
@@ -653,8 +655,23 @@ public class Brujula : VisualElement
         // esa termina a menos de 600 m (y más cerca en perfil Bajo), así que el catalejo nunca alcanzaba más
         float alcanceBarcos = DistanciaBarcos;
         // De noche la lente recoge poca luz: el catalejo alcanza un 25 % menos (nunca menos que a simple vista)
+        float lente = CicloDia.Visibilidad * (CicloDia.EsDeNoche ? 0.75f : 1f);
         if (CamaraBarco.Mirando)
-            alcanceBarcos = Mathf.Max(DistanciaBarcos, DistanciaCatalejo * CicloDia.Visibilidad * (CicloDia.EsDeNoche ? 0.75f : 1f));
+            alcanceBarcos = Mathf.Max(DistanciaBarcos, DistanciaCatalejo * lente);
+        // ¡Tierra a la vista! Por el catalejo se distinguen islas que aún no descubriste (las que están cargadas,
+        // hasta unos 1500 m de su orilla; menos con bruma o de noche). Se descubren al acercarte, como siempre
+        if (CamaraBarco.Mirando && nav != null)
+        {
+            float alcanceTierra = DistanciaTierra * lente;
+            foreach (Isla isla in Isla.Todas)
+            {
+                if (isla == null || nav.Descubierta(isla)) continue;
+                Vector3 v = Plano(isla.transform.position - p.transform.position);
+                float hastaOrilla = Mathf.Max(0f, v.magnitude - isla.orilla);
+                if (hastaOrilla > alcanceTierra) continue;
+                Marcador(n++, rumbo, RumboDe(v), "isla", ColorTierra, Mathf.RoundToInt(hastaOrilla), " m · tierra");
+            }
+        }
         foreach (IABarco e in enemigos)
         {
             if (e == null) continue;

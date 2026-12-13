@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.92.0 — Tierra a la vista  (2026-12-13)
+- Mirando por el catalejo, la brújula marca en verde las islas que aún no descubriste, hasta unos 1500 m de su orilla («tierra»).
+- Con nubes, lluvia o de noche se ven más cerca. Se siguen descubriendo al acercarte, como siempre.
+
 ## 0.91.2 — El catalejo de noche  (2026-12-12)
 - De noche el catalejo recoge menos luz: marca barcos hasta unos 675 m con cielo despejado (de día, 900 m).
 - Con nubes o lluvia de noche, ve lo mismo que a simple vista (600 m).
