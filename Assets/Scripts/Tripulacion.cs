@@ -124,11 +124,13 @@ public class Tripulacion : MonoBehaviour
 
     // ---------- Ronda de ron ----------
     // En el puerto puedes invitar una ronda a la tripulación: sube la moral 15. Una por día del juego
-    // (no se guarda: al abrir el juego se puede invitar de nuevo)
+    // (se guarda cuánto falta para la siguiente: cerrar y abrir el juego no la adelanta)
     public const int RondaPorMarinero = 3;
     public const float MoralRonda = 15f;
     float horasRonda = 99f;
     public int PrecioRonda => Mathf.Max(6, marineros * RondaPorMarinero);
+    public float HorasParaRonda => Mathf.Max(0f, 24f - horasRonda);
+    public void FijarRonda(float falta) { horasRonda = 24f - Mathf.Clamp(float.IsFinite(falta) ? falta : 0f, 0f, 24f); }
 
     public string PuedeInvitar()
     {
