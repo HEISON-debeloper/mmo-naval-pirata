@@ -112,5 +112,6 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [ ] Ronda de ron: probar en Unity que el botón se apaga tras invitar y vuelve al día siguiente.
 - [x] (0.95.0) Taberna, paso 2: con la ronda de ron, a veces un marinero cuenta gratis un rumor de pecio.
 - [ ] Rumor de la ronda: probar en Unity que salen las dos notificaciones (brindis y rumor) sin taparse.
+- [x] (0.96.0) Taberna, paso 3: si ya hay un pecio pendiente, el marinero de la ronda cuenta de un altar maldito.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

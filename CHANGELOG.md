@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.96.0 — Altares en la taberna  (2026-12-13)
+- En la ronda de ron, si ya tienes un rumor de pecio pendiente, el marinero viejo cuenta en cambio en qué isla brilla un altar maldito (gratis, queda en la carta).
+- Si no encuentra sitio para un pecio, también prueba con un altar. El texto de la pestaña Tripulación lo dice.
+
 ## 0.95.0 — El ron suelta la lengua  (2026-12-13)
 - Al invitar una ronda de ron, a veces (4 de cada 10) un marinero viejo cuenta gratis dónde se hundió un barco con su cofre: queda marcado en la carta.
 - Solo pasa si no tienes ya un rumor de pecio pendiente. El texto de la pestaña Tripulación lo menciona.
