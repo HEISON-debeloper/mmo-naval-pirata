@@ -652,8 +652,9 @@ public class Brujula : VisualElement
         // salvo los que esconde la bruma de las nubes o la lluvia. Se usa el tiempo y no la niebla dibujada:
         // esa termina a menos de 600 m (y más cerca en perfil Bajo), así que el catalejo nunca alcanzaba más
         float alcanceBarcos = DistanciaBarcos;
+        // De noche la lente recoge poca luz: el catalejo alcanza un 25 % menos (nunca menos que a simple vista)
         if (CamaraBarco.Mirando)
-            alcanceBarcos = Mathf.Max(DistanciaBarcos, DistanciaCatalejo * CicloDia.Visibilidad);
+            alcanceBarcos = Mathf.Max(DistanciaBarcos, DistanciaCatalejo * CicloDia.Visibilidad * (CicloDia.EsDeNoche ? 0.75f : 1f));
         foreach (IABarco e in enemigos)
         {
             if (e == null) continue;
