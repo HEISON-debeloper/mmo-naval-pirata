@@ -104,7 +104,7 @@ public class VentanaComercio : Ventana
                     const string intro = "Con el ron, un marinero viejo suelta la lengua: ";
                     // Primero un pecio; si ya tienes uno pendiente (o no hay sitio), un altar; y si tampoco, dónde vieron al kraken
                     bool dado = Pecios.PecioDeRumor == null && DarRumorPecio(mr, yo, rnd, intro);
-                    if (!dado) dado = DarRumorAltar(mr, yo, intro);
+                    if (!dado && !Pactos.HayMarcaAltar()) dado = DarRumorAltar(mr, yo, intro);   // un altar pendiente basta
                     if (!dado) DarRumorKraken(mr, yo, rnd, intro);
                 }
             }

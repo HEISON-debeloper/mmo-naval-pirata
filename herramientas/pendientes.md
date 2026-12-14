@@ -114,5 +114,6 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [ ] Rumor de la ronda: probar en Unity que salen las dos notificaciones (brindis y rumor) sin taparse.
 - [x] (0.96.0) Taberna, paso 3: si ya hay un pecio pendiente, el marinero de la ronda cuenta de un altar maldito.
 - [x] (0.97.0) Taberna, paso 4: si ya hay pecio y altar pendientes, el marinero de la ronda cuenta dónde vieron al kraken.
+- [x] (0.97.1) La ronda marcaba un segundo altar aunque ya hubiera uno pendiente (el kraken casi nunca salía).
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.

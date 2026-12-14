@@ -142,6 +142,15 @@ public class Pactos : MonoBehaviour
         return hay;
     }
 
+    // ¿Hay ya en la carta algún altar de rumor sin sellar? (la ronda de ron no cuenta otro mientras tanto)
+    public static bool HayMarcaAltar()
+    {
+        Navegacion nav = Navegacion.Instancia;
+        if (nav == null) return false;
+        foreach (Navegacion.Marca mk in nav.Marcas) if (mk != null && mk.nombre != null && mk.nombre.StartsWith(MarcaAltar)) return true;
+        return false;
+    }
+
     // Rumores del mercader: el altar encendido más cercano a "desde" (entre 500 m y 3 km) que no esté ya marcado en la carta.
     // Se calcula con el plano del mundo, así que sirve para islas que aún no se han creado. centro es local (origen flotante).
     public static bool AltarParaRumor(Vector3 desde, out string nombre, out Vector3 centro)
