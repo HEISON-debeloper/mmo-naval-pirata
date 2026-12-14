@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.99.0 — La Corona en la taberna  (2026-12-14)
+- En la ronda de ron, si ya sabes del pecio, del altar y del kraken, el marinero viejo cuenta por dónde navega un mercante de la Corona (gratis, queda en la carta).
+- Antes, con todo eso sabido, la ronda no contaba nada. El texto de la pestaña Tripulación lo menciona.
+
 ## 0.98.1 — Rutas que ya sabes  (2026-12-14)
 - En el mercado, pestaña Rumores: también dice dónde navega cada mercante de la Corona cuya ruta ya compraste (distancia y rumbo).
 - Así no pagas dos veces la misma ruta de la Corona.

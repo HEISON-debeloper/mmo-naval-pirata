@@ -117,6 +117,7 @@ La tarea automática de cada noche toma una por hora y la marca con [x] al subir
 - [x] (0.97.1) La ronda marcaba un segundo altar aunque ya hubiera uno pendiente (el kraken casi nunca salía).
 - [x] (0.98.0) La pestaña Rumores muestra los altares marcados sin sellar y la marca del kraken.
 - [x] (0.98.1) La pestaña Rumores muestra también las rutas de la Corona compradas (mercante aún sin hundir ni capturar).
+- [x] (0.99.0) Taberna, paso 5: si ya sabes del pecio, altar y kraken, el marinero de la ronda cuenta de un mercante de la Corona.
 - [ ] Rumores pendientes: probar en Unity que el texto cabe bien en el celular con varias líneas.
 - [ ] Tabernas en islas con puerto (contratar tripulación, rumores, misiones).
 - [ ] Escalada: trepar acantilados y los palos del barco.
