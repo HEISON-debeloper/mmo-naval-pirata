@@ -219,15 +219,45 @@ public class VentanaComercio : Ventana
         rumorKraken.SetEnabled(!Kraken.HayMarca() && (ModoCreativo.Activo || oroTengo >= PrecioRumorKraken));
         Pecios.Pecio pend = Pecios.PecioDeRumor;
         Personaje yo = P;
+        string texto = "";
         if (pend != null && yo != null)
         {
-            rumorTexto.text = "Ya te contaron del pecio de " + Estilo.Col(pend.nombre, Estilo.Oro) + ": " + Lugar(pend.pos - yo.transform.position) +
+            texto = "Ya te contaron del pecio de " + Estilo.Col(pend.nombre, Estilo.Oro) + ": " + Lugar(pend.pos - yo.transform.position) +
                 ". Vacía su cofre antes de pagar por otro rumor.";
             rumor.SetEnabled(false);
-            return;
         }
-        rumorTexto.text = "";
-        rumor.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumor);
+        else rumor.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumor);
+        // Lo demás que ya sabes (altares sin sellar y la marca del kraken), para no pagar a ciegas
+        if (yo != null) texto = SumarLinea(texto, RumoresPendientes(yo));
+        rumorTexto.text = texto;
+    }
+
+    static string SumarLinea(string a, string b)
+    {
+        if (string.IsNullOrEmpty(b)) return a;
+        return string.IsNullOrEmpty(a) ? b : a + "\n" + b;
+    }
+
+    // Una línea por altar marcado sin sellar y otra si ya sabes dónde vieron al kraken
+    static string RumoresPendientes(Personaje yo)
+    {
+        Navegacion nav = Navegacion.Instancia;
+        if (nav == null) return "";
+        string t = "";
+        foreach (Navegacion.Marca mk in nav.Marcas)
+        {
+            if (mk == null || mk.nombre == null) continue;
+            if (mk.nombre.StartsWith(Pactos.MarcaAltar))
+            {
+                // La marca se llama «Altar maldito (Isla)»: saca el nombre de la isla de los paréntesis
+                int a = mk.nombre.IndexOf('('), b = mk.nombre.LastIndexOf(')');
+                string isla = a >= 0 && b > a + 1 ? " en " + Estilo.Col(mk.nombre.Substring(a + 1, b - a - 1), Estilo.Oro) : "";
+                t = SumarLinea(t, "Sabes de un altar maldito sin sellar" + isla + ", " + Lugar(mk.pos - yo.transform.position) + ".");
+            }
+            else if (mk.nombre == Kraken.MarcaAvistado)
+                t = SumarLinea(t, "Vieron al " + Estilo.Col("kraken", Estilo.Oro) + " " + Lugar(mk.pos - yo.transform.position) + ".");
+        }
+        return t;
     }
 
     const int PrecioRumorAltar = 40;

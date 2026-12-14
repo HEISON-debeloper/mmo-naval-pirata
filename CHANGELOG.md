@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.98.0 — Lo que ya sabes  (2026-12-13)
+- En el mercado, pestaña Rumores: ahora dice también qué altares malditos tienes marcados sin sellar (isla, distancia y rumbo) y dónde vieron al kraken, si lo sabes.
+- Así no pagas a ciegas otro rumor de algo que ya te contaron (en el mercado o en la ronda de ron).
+
 ## 0.97.1 — Un altar a la vez  (2026-12-13)
 - En la ronda de ron, si ya tienes un altar maldito marcado sin sellar, el marinero no cuenta otro: pasa al kraken, como decía la 0.97.0.
 - Antes podía marcar un segundo altar y el rumor del kraken casi nunca salía.
