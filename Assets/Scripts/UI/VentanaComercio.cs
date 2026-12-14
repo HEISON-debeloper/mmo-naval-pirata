@@ -227,7 +227,7 @@ public class VentanaComercio : Ventana
             rumor.SetEnabled(false);
         }
         else rumor.SetEnabled(ModoCreativo.Activo || oroTengo >= PrecioRumor);
-        // Lo demás que ya sabes (altares sin sellar y la marca del kraken), para no pagar a ciegas
+        // Lo demás que ya sabes (altares sin sellar, rutas de la Corona y la marca del kraken), para no pagar a ciegas
         if (yo != null) texto = SumarLinea(texto, RumoresPendientes(yo));
         rumorTexto.text = texto;
     }
@@ -238,7 +238,7 @@ public class VentanaComercio : Ventana
         return string.IsNullOrEmpty(a) ? b : a + "\n" + b;
     }
 
-    // Una línea por altar marcado sin sellar y otra si ya sabes dónde vieron al kraken
+    // Una línea por altar marcado sin sellar, por cada ruta de la Corona comprada y otra si ya sabes dónde vieron al kraken
     static string RumoresPendientes(Personaje yo)
     {
         Navegacion nav = Navegacion.Instancia;
@@ -256,6 +256,8 @@ public class VentanaComercio : Ventana
             }
             else if (mk.nombre == Kraken.MarcaAvistado)
                 t = SumarLinea(t, "Vieron al " + Estilo.Col("kraken", Estilo.Oro) + " " + Lugar(mk.pos - yo.transform.position) + ".");
+            else if (mk.nombre == Fama.MarcaMercante)
+                t = SumarLinea(t, "Un " + Estilo.Col("mercante de la Corona", Estilo.Oro) + " navega " + Lugar(mk.pos - yo.transform.position) + ".");
         }
         return t;
     }

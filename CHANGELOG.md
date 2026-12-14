@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.98.1 — Rutas que ya sabes  (2026-12-14)
+- En el mercado, pestaña Rumores: también dice dónde navega cada mercante de la Corona cuya ruta ya compraste (distancia y rumbo).
+- Así no pagas dos veces la misma ruta de la Corona.
+
 ## 0.98.0 — Lo que ya sabes  (2026-12-13)
 - En el mercado, pestaña Rumores: ahora dice también qué altares malditos tienes marcados sin sellar (isla, distancia y rumbo) y dónde vieron al kraken, si lo sabes.
 - Así no pagas a ciegas otro rumor de algo que ya te contaron (en el mercado o en la ronda de ron).
