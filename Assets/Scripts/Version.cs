@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.99.0";
-    public const string Nombre = "La Corona en la taberna";
+    public const string Numero = "0.99.1";
+    public const string Nombre = "Ron aunque estén contentos";
     public static string Texto => "v" + Numero;
 }

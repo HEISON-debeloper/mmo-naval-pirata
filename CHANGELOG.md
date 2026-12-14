@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.99.1 — Ron aunque estén contentos  (2026-12-14)
+- Con la moral de la tripulación al máximo ya se puede invitar la ronda de ron: la moral no sube más, pero el marinero viejo puede contar su rumor.
+- Antes el botón se apagaba y, con la tripulación contenta, la taberna nunca daba rumores.
+
 ## 0.99.0 — La Corona en la taberna  (2026-12-14)
 - En la ronda de ron, si ya sabes del pecio, del altar y del kraken, el marinero viejo cuenta por dónde navega un mercante de la Corona (gratis, queda en la carta).
 - Antes, con todo eso sabido, la ronda no contaba nada. El texto de la pestaña Tripulación lo menciona.

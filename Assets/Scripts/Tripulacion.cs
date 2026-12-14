@@ -136,7 +136,7 @@ public class Tripulacion : MonoBehaviour
     {
         if (marineros <= 0) return "No tienes tripulación a quien invitar";
         if (horasRonda < 24f) return "Ya les invitaste una ronda hoy (otra en " + Mathf.CeilToInt(24f - horasRonda) + " h del juego)";
-        if (moral >= 100f) return "La tripulación ya está de lo más contenta";
+        // Con la moral al máximo también se puede: no sube más, pero el ron suelta la lengua (rumores)
         if (!ModoCreativo.Activo && inv.Cantidad(Inventario.Oro) < PrecioRonda) return "Te falta oro: la ronda cuesta " + PrecioRonda;
         return null;
     }

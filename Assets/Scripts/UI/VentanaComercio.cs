@@ -90,8 +90,9 @@ public class VentanaComercio : Ventana
             string no = tr.PuedeInvitar();
             if (no != null) { Notificaciones.Alerta(no); Sonidos.Reproducir(Sonidos.Tipo.Error); return; }
             int cuesta = tr.PrecioRonda;
+            bool llena = tr.moral >= 100f;   // ya estaban contentos: la moral no sube, pero igual brindan
             tr.Invitar();
-            Notificaciones.Mostrar("¡Ron para todos! La tripulación brinda por su capitán (moral +" + Mathf.RoundToInt(Tripulacion.MoralRonda) + ", " + cuesta + " oro)",
+            Notificaciones.Mostrar("¡Ron para todos! La tripulación brinda por su capitán (" + (llena ? "la moral ya está al máximo" : "moral +" + Mathf.RoundToInt(Tripulacion.MoralRonda)) + ", " + cuesta + " oro)",
                 Notificaciones.Tipo.Comercio, 4f, "moneda");
             // Con el ron se suelta la lengua: a veces un marinero cuenta gratis dónde se hundió un barco
             // (si ya tienes un pecio pendiente, cuenta de un altar maldito; si tampoco, de dónde vieron al kraken;
@@ -421,7 +422,7 @@ public class VentanaComercio : Ventana
         Actualizar();
     }
 
-    // Probabilidad de que, al invitar una ronda, un marinero cuente gratis un rumor de pecio
+    // Probabilidad de que, al invitar una ronda, un marinero cuente gratis un rumor (pecio, altar, kraken o Corona)
     const double ProbRumorRonda = 0.4;
 
     // Crea un pecio de rumor cerca del puerto, lo marca en la carta y lo anuncia. Devuelve false si no hay sitio.
