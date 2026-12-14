@@ -6,6 +6,10 @@ Cada versión del juego queda guardada aquí y en GitHub, en la rama `versiones/
 > El código de esas versiones no se guardó por separado: todo lo que traían está dentro de la versión 0.17.0.
 > La 0.1.0 (prototipo web) sí tiene su código original. Desde la 0.17.0, cada versión tiene su propio código en GitHub.
 
+## 0.99.2 — El reloj del ron  (2026-12-14)
+- La espera para la siguiente ronda de ron ahora corre aunque te quedes sin tripulación.
+- Antes, si se ahogaban todos y contratabas otros, la ronda seguía bloqueada con las mismas horas que faltaban.
+
 ## 0.99.1 — Ron aunque estén contentos  (2026-12-14)
 - Con la moral de la tripulación al máximo ya se puede invitar la ronda de ron: la moral no sube más, pero el marinero viejo puede contar su rumor.
 - Antes el botón se apagaba y, con la tripulación contenta, la taberna nunca daba rumores.

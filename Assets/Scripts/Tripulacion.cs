@@ -163,7 +163,11 @@ public class Tripulacion : MonoBehaviour
     // ---------- Vida a bordo ----------
     void Update()
     {
-        if (p == null || inv == null || MenuPrincipal.Visible || marineros <= 0) { hundidoAntes = false; return; }
+        if (p == null || inv == null || MenuPrincipal.Visible) { hundidoAntes = false; return; }
+        // El reloj de la ronda corre aunque te quedes sin tripulación (si se ahogan todos y contratas
+        // otros, la siguiente ronda no se queda congelada en las horas que faltaban)
+        if (horasRonda < 24f) horasRonda += Time.deltaTime / SegundosPorHora;
+        if (marineros <= 0) { hundidoAntes = false; return; }
         ControlBarco b = Barco;
         float dt = Time.deltaTime;
 
@@ -191,7 +195,7 @@ public class Tripulacion : MonoBehaviour
 
         // Comida cada 6 horas y paga cada día
         float horas = dt / SegundosPorHora;
-        horasComida += horas; horasPaga += horas; horasSinFruta += horas; horasRonda += horas;
+        horasComida += horas; horasPaga += horas; horasSinFruta += horas;
         if (horasComida >= 6f) { horasComida -= 6f; Comer(); }
         if (horasPaga >= 24f) { horasPaga -= 24f; Pagar(); }
 

@@ -5,7 +5,7 @@
 // Al llegar a la primera versión jugable completa (para publicar) pasará a 1.0.0.
 public static class Version
 {
-    public const string Numero = "0.99.1";
-    public const string Nombre = "Ron aunque estén contentos";
+    public const string Numero = "0.99.2";
+    public const string Nombre = "El reloj del ron";
     public static string Texto => "v" + Numero;
 }
